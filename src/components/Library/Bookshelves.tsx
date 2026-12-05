@@ -1,0 +1,202 @@
+"use client";
+
+import { useMemo } from "react";
+import { Instanced, type Placement } from "./Instanced";
+import { mulberry32 } from "./textures";
+import { GALLERY, HALL } from "./constants";
+
+// Estantes com livros. Cada "trecho" de estante é descrito por um segmento de parede
+// e gerado por uma função só: serve para as paredes retas e também para as
+// estantes diagonais dos cantos (que substituem as escadas da planta original).
+//
+// Tudo vira apenas 4 InstancedMesh (fundos, tábuas, divisórias e livros),
+// ou seja, 4 chamadas de desenho para dezenas de milhares de peças.
+
+const WOOD_FRAME = "#4a2c18";
+const WOOD_BACK = "#24160d";
+
+// Cores das capas: borgonha, verde, azul-marinho, marrons, ouro velho, preto, roxo
+const BOOK_COLORS = [
+  "#6a1f2b",
+  "#7a2433",
+  "#1f3b2c",
+  "#2c4a38",
+  "#14264a",
+  "#1f3a6a",
+  "#4a2c18",
+  "#6b4426",
+  "#8a6a2a",
+  "#2a2a30",
+  "#5c3a5e",
+  "#a88a52",
+  "#3d1f1f",
+];
+
+const HW = HALL.width / 2; // 12: metade da largura
+const HL = HALL.length / 2; // 20: metade do comprimento
+const R2 = Math.SQRT1_2; // 0,7071: usado nas diagonais de 45°
+const SHELF_DEPTH = 0.5; // profundidade das estantes
+
+// Dois andares de estantes: o térreo (sob a galeria) e o superior (acima dela).
+// rowH = distância entre prateleiras. Valores maiores = menos livros = mais leve.
+const LEVELS = [
+  { baseY: 0, rows: 11, rowH: 0.5 }, // topo em 5,5 m, logo abaixo da galeria (5,8 m)
+  { baseY: GALLERY.y + 0.25, rows: 18, rowH: 0.55 }, // de 6,25 m até ~16,15 m
+] as const;
+
+// Descrição de um trecho de parede:
+//   origin = ponto da parede onde u = 0
+//   along  = direção ao longo da parede (vetor de comprimento 1)
+//   normal = direção que sai da parede em direção ao salão (vetor de comprimento 1)
+//   from/to = em que trecho (valores de u) a estante existe
+type Wall = {
+  origin: [number, number];
+  along: [number, number];
+  normal: [number, number];
+  from: number;
+  to: number;
+};
+
+const WALLS: Wall[] = [
+  // Paredes laterais (u = coordenada z)
+  { origin: [-HW, 0], along: [0, 1], normal: [1, 0], from: -16.3, to: 16.3 },
+  { origin: [HW, 0], along: [0, 1], normal: [-1, 0], from: -16.3, to: 16.3 },
+  // Parede do fundo: dos dois lados do vitral (u = coordenada x)
+  { origin: [0, -HL], along: [1, 0], normal: [0, 1], from: 6, to: 8.5 },
+  { origin: [0, -HL], along: [1, 0], normal: [0, 1], from: -8.5, to: -6 },
+  // Parede da entrada: deixa 6,4 m livres no centro para a porta
+  { origin: [0, HL], along: [1, 0], normal: [0, -1], from: 3.2, to: 8.5 },
+  { origin: [0, HL], along: [1, 0], normal: [0, -1], from: -8.5, to: -3.2 },
+  // Os 4 cantos: uma estante a 45° cortando cada canto
+  ...[-1, 1].flatMap((sx) =>
+    [-1, 1].map(
+      (sz): Wall => ({
+        origin: [sx * HW, sz * 16.5],
+        along: [-sx * R2, sz * R2],
+        normal: [-sx * R2, -sz * R2],
+        from: 0.2,
+        to: 4.75,
+      }),
+    ),
+  ),
+];
+
+type Spec = Wall & { baseY: number; rows: number; rowH: number; depth: number; seed: number };
+type Built = { books: Placement[]; boards: Placement[]; dividers: Placement[]; backs: Placement[] };
+
+function buildShelves(w: Spec, out: Built) {
+  const rand = mulberry32(w.seed);
+  const [ox, oz] = w.origin;
+  const [ax, az] = w.along;
+  const [nx, nz] = w.normal;
+
+  // (u, v) -> posição no salão: u anda ao longo da parede, v se afasta dela
+  const at = (u: number, v: number): [number, number] => [ox + ax * u + nx * v, oz + az * u + nz * v];
+
+  // Todas as caixas são giradas para ficar alinhadas com a parede.
+  // Assim a mesma conta serve para paredes retas e para as diagonais.
+  const rotation: [number, number, number] = [0, Math.atan2(-az, ax), 0];
+
+  const length = w.to - w.from;
+  const mid = (w.from + w.to) / 2;
+  const height = w.rows * w.rowH;
+
+  // Painel de fundo
+  const [bx, bz] = at(mid, 0.025);
+  out.backs.push({ position: [bx, w.baseY + height / 2, bz], rotation, scale: [length, height, 0.05] });
+
+  // Tábuas: uma embaixo de cada fileira e uma no topo
+  const [px, pz] = at(mid, w.depth / 2);
+  for (let r = 0; r <= w.rows; r++) {
+    out.boards.push({
+      position: [px, w.baseY + r * w.rowH + 0.02, pz],
+      rotation,
+      scale: [length, 0.04, w.depth],
+    });
+  }
+
+  // Divisórias verticais a cada ~1,2 m
+  const n = Math.max(1, Math.round(length / 1.2));
+  const dividerU: number[] = [];
+  for (let i = 0; i <= n; i++) {
+    const u = w.from + (i * length) / n;
+    dividerU.push(u);
+    const [dx, dz] = at(u, w.depth / 2);
+    out.dividers.push({
+      position: [dx, w.baseY + height / 2, dz],
+      rotation,
+      scale: [0.05, height, w.depth],
+    });
+  }
+
+  // Livros: em cada fileira, vamos "encostando" um livro ao lado do outro
+  for (let r = 0; r < w.rows; r++) {
+    const rowY = w.baseY + r * w.rowH + 0.04; // topo da tábua
+    let u = w.from + 0.04;
+    while (u < w.to - 0.04) {
+      const t = 0.035 + rand() * 0.04; // espessura da lombada
+
+      // Se o livro bateria numa divisória, pula para depois dela
+      const hit = dividerU.find((d) => u + t > d - 0.03 && u < d + 0.03);
+      if (hit !== undefined) {
+        u = hit + 0.03;
+        continue;
+      }
+      if (u + t > w.to - 0.03) break;
+
+      // De vez em quando deixa um vão vazio (estante real nunca é perfeita)
+      if (rand() < 0.04) {
+        u += 0.1 + rand() * 0.3;
+        continue;
+      }
+
+      const h = (w.rowH - 0.06) * (0.62 + rand() * 0.36); // altura varia entre livros
+      const d = (w.depth - 0.08) * (0.7 + rand() * 0.28); // profundidade também
+      const [wx, wz] = at(u + t / 2, 0.06 + d / 2);
+      out.books.push({
+        position: [wx, rowY + h / 2, wz],
+        rotation,
+        scale: [t, h, d],
+        color: BOOK_COLORS[Math.floor(rand() * BOOK_COLORS.length)],
+      });
+      u += t + 0.002;
+    }
+  }
+}
+
+export default function Bookshelves() {
+  // Gerado uma única vez. O gerador de números tem semente fixa, então a estante
+  // é idêntica a cada carregamento.
+  const built = useMemo(() => {
+    const out: Built = { books: [], boards: [], dividers: [], backs: [] };
+    let seed = 100;
+    for (const level of LEVELS) {
+      for (const wall of WALLS) {
+        buildShelves({ ...wall, ...level, depth: SHELF_DEPTH, seed: seed++ }, out);
+      }
+    }
+    return out;
+  }, []);
+
+  return (
+    <group>
+      <Instanced placements={built.backs}>
+        <boxGeometry args={[1, 1, 1]} />
+        <meshStandardMaterial color={WOOD_BACK} roughness={0.9} />
+      </Instanced>
+      <Instanced placements={built.boards}>
+        <boxGeometry args={[1, 1, 1]} />
+        <meshStandardMaterial color={WOOD_FRAME} roughness={0.7} />
+      </Instanced>
+      <Instanced placements={built.dividers}>
+        <boxGeometry args={[1, 1, 1]} />
+        <meshStandardMaterial color={WOOD_FRAME} roughness={0.7} />
+      </Instanced>
+      {/* Livros: material branco, para a cor de cada capa vir da própria instância */}
+      <Instanced placements={built.books}>
+        <boxGeometry args={[1, 1, 1]} />
+        <meshStandardMaterial roughness={0.75} />
+      </Instanced>
+    </group>
+  );
+}

@@ -7,6 +7,9 @@ export type Placement = {
   position: [number, number, number];
   rotation?: [number, number, number]; // radianos (x, y, z)
   scale?: [number, number, number] | number;
+  // Cor própria desta cópia (ex.: "#6a1f2b"). Só funciona se o material for branco
+  // (o padrão): o Three.js multiplica a cor do material pela cor da instância.
+  color?: string;
 };
 
 /**
@@ -39,6 +42,7 @@ export function Instanced({
     const mesh = ref.current;
     if (!mesh) return;
     const dummy = new THREE.Object3D();
+    const color = new THREE.Color();
     placements.forEach((p, i) => {
       dummy.position.set(...p.position);
       dummy.rotation.set(...(p.rotation ?? [0, 0, 0]));
@@ -46,8 +50,13 @@ export function Instanced({
       else dummy.scale.set(...(p.scale ?? [1, 1, 1]));
       dummy.updateMatrix();
       mesh.setMatrixAt(i, dummy.matrix);
+      if (p.color) {
+        color.set(p.color);
+        mesh.setColorAt(i, color);
+      }
     });
     mesh.instanceMatrix.needsUpdate = true;
+    if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
   }, [placements]);
 
   return (

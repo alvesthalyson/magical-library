@@ -1,40 +1,38 @@
 "use client";
 
-import { useRef } from "react";
-import { Canvas, useFrame } from "@react-three/fiber";
-import type { Mesh } from "three";
+import { Canvas } from "@react-three/fiber";
+import { OrbitControls } from "@react-three/drei";
+import Hall from "./Hall";
+import MagicWindow from "./MagicWindow";
+import Chandelier from "./Chandelier";
 
-// Objeto de teste da Fase 1: um cubo dourado que gira.
-// Serve só para provar que Next.js + React Three Fiber + Three.js funcionam juntos.
-function SpinningCube() {
-  const ref = useRef<Mesh>(null);
-
-  // useFrame roda a cada quadro; delta = segundos desde o quadro anterior.
-  // Multiplicar por delta mantém a velocidade igual em 60 Hz ou 144 Hz.
-  useFrame((_, delta) => {
-    if (!ref.current) return;
-    ref.current.rotation.y += delta * 0.6;
-    ref.current.rotation.x += delta * 0.3;
-  });
-
-  return (
-    <mesh ref={ref}>
-      <boxGeometry args={[1.5, 1.5, 1.5]} />
-      <meshStandardMaterial color="#c9973f" metalness={0.6} roughness={0.35} />
-    </mesh>
-  );
-}
-
-// O Canvas cria a cena, a câmera e o loop de renderização.
-// dpr limita a resolução interna (1x a 1.5x) para poupar a GPU.
-// As luzes já usam a dupla da referência: azul frio + dourado quente.
+// Cena principal. Cada parte da biblioteca é um componente próprio;
+// aqui só montamos a composição, as luzes gerais e a câmera.
 export default function LibraryScene() {
   return (
-    <Canvas camera={{ position: [0, 0, 5], fov: 50 }} dpr={[1, 1.5]}>
+    <Canvas
+      camera={{ position: [0, 2.4, 16], fov: 60, near: 0.1, far: 100 }}
+      dpr={[1, 1.5]}
+      gl={{ powerPreference: "high-performance" }}
+    >
+      {/* Fundo e névoa na mesma cor: o que está longe se dissolve em azul-escuro */}
       <color attach="background" args={["#0a1220"]} />
-      <ambientLight intensity={0.25} color="#4a7bd0" />
-      <pointLight position={[3, 3, 3]} intensity={40} color="#ffb454" />
-      <SpinningCube />
+      <fog attach="fog" args={["#0a1220", 18, 70]} />
+
+      {/* Luz ambiente "de hemisfério": azul vindo de cima, marrom quente vindo do chão */}
+      <hemisphereLight args={["#4a7bd0", "#3a2210", 0.5]} />
+
+      <Hall />
+      <MagicWindow />
+
+      {/* Três lustres ao longo do salão (cada um traz uma luz dourada) */}
+      <Chandelier position={[0, 13, -10]} />
+      <Chandelier position={[0, 13, 2]} />
+      <Chandelier position={[0, 13, 14]} />
+
+      {/* TEMPORÁRIO: câmera orbital só para inspecionar o salão por todos os lados.
+          Na Fase 3 será substituída pelos controles em primeira pessoa (WASD + mouse). */}
+      <OrbitControls makeDefault target={[0, 6, -12]} maxDistance={30} />
     </Canvas>
   );
 }

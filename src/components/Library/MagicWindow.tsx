@@ -1,0 +1,59 @@
+"use client";
+
+import { useMemo } from "react";
+import { createStainedGlassTexture } from "./textures";
+import { Instanced, type Placement } from "./Instanced";
+import { HALL } from "./constants";
+
+const RADIUS = 4;
+const BRONZE = "#9a7430";
+
+/**
+ * O vitral circular com a árvore da vida, na parede do fundo.
+ * É geometria real (disco + aro + raios), não uma imagem de fundo.
+ */
+export default function MagicWindow() {
+  const glass = useMemo(() => createStainedGlassTexture(), []);
+
+  // 6 barras compridas atravessando o centro = 12 raios de bronze
+  const spokes = useMemo<Placement[]>(
+    () =>
+      Array.from({ length: 6 }, (_, i) => ({
+        position: [0, 0, 0.04] as [number, number, number],
+        rotation: [0, 0, (i / 6) * Math.PI] as [number, number, number],
+      })),
+    [],
+  );
+
+  return (
+    // 3 cm na frente da parede, para não "brigar" com ela na GPU (z-fighting)
+    <group position={[0, 11, -HALL.length / 2 + 0.03]}>
+      {/* O vidro: emissive = o material "emite" a própria cor, como vidro com luz atrás */}
+      <mesh>
+        <circleGeometry args={[RADIUS, 64]} />
+        <meshStandardMaterial
+          map={glass}
+          emissiveMap={glass}
+          emissive="#ffffff"
+          emissiveIntensity={1.3}
+          roughness={0.3}
+        />
+      </mesh>
+
+      {/* Aro externo de bronze */}
+      <mesh position={[0, 0, 0.05]}>
+        <torusGeometry args={[RADIUS + 0.1, 0.2, 12, 64]} />
+        <meshStandardMaterial color={BRONZE} metalness={0.8} roughness={0.35} />
+      </mesh>
+
+      {/* Raios de bronze */}
+      <Instanced placements={spokes}>
+        <boxGeometry args={[0.08, RADIUS * 2, 0.1]} />
+        <meshStandardMaterial color={BRONZE} metalness={0.8} roughness={0.35} />
+      </Instanced>
+
+      {/* Luz azul-ciano na frente do vitral: é ela que banha o salão em azul */}
+      <pointLight position={[0, 0, 3]} color="#5ab8ff" intensity={300} distance={40} />
+    </group>
+  );
+}

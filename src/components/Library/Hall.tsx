@@ -8,9 +8,9 @@ import { GALLERY, HALL } from "./constants";
 const SIDES = [-1, 1] as const; // -1 = parede esquerda, 1 = parede direita
 
 // Cores da paleta de referência: nogueira escura, bronze antigo, pedra azulada
-const WOOD_DARK = "#2b1a0f";
+const WOOD_DARK = "#3a2415";
 const BRONZE = "#9a7430";
-const STONE = "#4a4d5c";
+const STONE = "#6b6f82";
 
 function Floor() {
   // useMemo: a textura é criada uma vez só, não a cada renderização.
@@ -47,7 +47,7 @@ function Shell() {
       {/* Teto: um plano virado para baixo (+90° no X) */}
       <mesh position={[0, HALL.height, 0]} rotation={[Math.PI / 2, 0, 0]}>
         <planeGeometry args={[HALL.width, HALL.length]} />
-        <meshStandardMaterial color="#1c1410" roughness={1} />
+        <meshStandardMaterial color="#2a1d15" roughness={1} />
       </mesh>
     </group>
   );
@@ -67,7 +67,7 @@ function Columns() {
     <Instanced placements={placements}>
       {/* 16 lados bastam: colunas redondas sem gastar triângulos à toa */}
       <cylinderGeometry args={[0.55, 0.7, HALL.height, 16]} />
-      <meshStandardMaterial color="#5a5a68" roughness={0.8} />
+      <meshStandardMaterial color="#7a7a8c" roughness={0.8} />
     </Instanced>
   );
 }

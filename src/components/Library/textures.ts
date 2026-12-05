@@ -10,7 +10,7 @@ import * as THREE from "three";
 
 // Gerador de números "aleatórios" com semente: sempre produz a mesma sequência.
 // Assim a textura é idêntica a cada carregamento (Math.random mudaria toda vez).
-function mulberry32(seed: number) {
+export function mulberry32(seed: number) {
   return () => {
     seed |= 0;
     seed = (seed + 0x6d2b79f5) | 0;
@@ -20,7 +20,7 @@ function mulberry32(seed: number) {
   };
 }
 
-function makeCanvas(size: number) {
+export function makeCanvas(size: number) {
   const canvas = document.createElement("canvas");
   canvas.width = size;
   canvas.height = size;
@@ -46,7 +46,7 @@ export function createWoodTexture(repeatX: number, repeatY: number) {
 
     // Cada tábua tem um tom um pouco diferente (variação natural da madeira)
     const shade = 0.75 + rand() * 0.5;
-    ctx.fillStyle = `rgb(${Math.round(74 * shade)},${Math.round(44 * shade)},${Math.round(22 * shade)})`;
+    ctx.fillStyle = `rgb(${Math.round(104 * shade)},${Math.round(64 * shade)},${Math.round(34 * shade)})`;
     ctx.fillRect(x0, 0, plankW, size);
 
     // Veios: curvas finas e escuras de ponta a ponta. O ponto final tem o mesmo x
@@ -94,8 +94,8 @@ export function createStainedGlassTexture() {
 
   // 1) Fundo: azul profundo nas bordas, ciano luminoso no centro
   const bg = ctx.createRadialGradient(c, c, 0, c, c, c);
-  bg.addColorStop(0, "#9ff0ff");
-  bg.addColorStop(0.5, "#3f8cff");
+  bg.addColorStop(0, "#5fd0ff");
+  bg.addColorStop(0.5, "#2f6fe8");
   bg.addColorStop(1, "#10267a");
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, size, size);
@@ -148,7 +148,7 @@ export function createStainedGlassTexture() {
     }
     const x2 = x + Math.cos(angle) * len;
     const y2 = y + Math.sin(angle) * len;
-    ctx.lineWidth = depth * 1.6;
+    ctx.lineWidth = depth * 2.4;
     ctx.strokeStyle = "#e8b84a";
     ctx.beginPath();
     ctx.moveTo(x, y);

@@ -2,7 +2,7 @@
 
 import { useMemo } from "react";
 import { Instanced, type Placement } from "./Instanced";
-import { HALL } from "./constants";
+import { HALL, LIGHTING } from "./constants";
 
 const BRONZE = "#9a7430";
 
@@ -15,7 +15,7 @@ type Props = {
  * Lustre: corrente + aro de bronze + 8 lanternas que brilham + uma luz dourada.
  * As lanternas usam meshBasicMaterial: ignoram a iluminação e sempre "acendem".
  */
-export default function Chandelier({ position, intensity = 220 }: Props) {
+export default function Chandelier({ position, intensity = LIGHTING.chandelier }: Props) {
   const chainLength = HALL.height - position[1]; // a corrente vai até o teto
 
   const lanterns = useMemo<Placement[]>(
@@ -44,7 +44,7 @@ export default function Chandelier({ position, intensity = 220 }: Props) {
         <meshBasicMaterial color="#ffd28a" toneMapped={false} />
       </Instanced>
 
-      <pointLight position={[0, -0.6, 0]} color="#ffb454" intensity={intensity} distance={26} />
+      <pointLight position={[0, -0.6, 0]} color="#ffb454" intensity={intensity} distance={34} />
     </group>
   );
 }

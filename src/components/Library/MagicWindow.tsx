@@ -3,9 +3,9 @@
 import { useMemo } from "react";
 import { createStainedGlassTexture } from "./textures";
 import { Instanced, type Placement } from "./Instanced";
-import { HALL } from "./constants";
+import { HALL, LIGHTING } from "./constants";
 
-const RADIUS = 4;
+const RADIUS = 5.5; // vitral maior, como na referência (era 4)
 const BRONZE = "#9a7430";
 
 /**
@@ -35,7 +35,7 @@ export default function MagicWindow() {
           map={glass}
           emissiveMap={glass}
           emissive="#ffffff"
-          emissiveIntensity={1.3}
+          emissiveIntensity={0.9}
           roughness={0.3}
         />
       </mesh>
@@ -53,7 +53,7 @@ export default function MagicWindow() {
       </Instanced>
 
       {/* Luz azul-ciano na frente do vitral: é ela que banha o salão em azul */}
-      <pointLight position={[0, 0, 3]} color="#5ab8ff" intensity={300} distance={40} />
+      <pointLight position={[0, 0, 3]} color="#5ab8ff" intensity={LIGHTING.window} distance={40} />
     </group>
   );
 }

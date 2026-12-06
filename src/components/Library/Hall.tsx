@@ -123,7 +123,9 @@ function Gallery() {
           {/* Laje da galeria */}
           <mesh position={[s * slabX, GALLERY.y, 0]}>
             <boxGeometry args={[GALLERY.depth, 0.4, HALL.length]} />
-            <meshStandardMaterial color={WOOD_DARK} roughness={0.6} />
+            {/* emissive: um brilho próprio fraco, para a parte de baixo da laje (que os
+                lustres não alcançam) não virar uma faixa preta */}
+            <meshStandardMaterial color={WOOD_DARK} roughness={0.6} emissive="#3a2210" />
           </mesh>
           {/* Corrimão de bronze (em trechos, para deixar a passagem da escada) */}
           {railSegments(s).map(([from, to]) => (

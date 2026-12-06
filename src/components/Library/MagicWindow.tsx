@@ -28,16 +28,12 @@ export default function MagicWindow() {
   return (
     // 3 cm na frente da parede, para não "brigar" com ela na GPU (z-fighting)
     <group position={[0, 11, -HALL.length / 2 + 0.03]}>
-      {/* O vidro: emissive = o material "emite" a própria cor, como vidro com luz atrás */}
+      {/* O vidro: material "básico" não recebe luz, só mostra a própria imagem, como um
+          vitral iluminado por trás. toneMapped={false} impede que a exposição global
+          desbote as cores (era isso que deixava o vitral branco). */}
       <mesh>
         <circleGeometry args={[RADIUS, 64]} />
-        <meshStandardMaterial
-          map={glass}
-          emissiveMap={glass}
-          emissive="#ffffff"
-          emissiveIntensity={0.9}
-          roughness={0.3}
-        />
+        <meshBasicMaterial map={glass} toneMapped={false} />
       </mesh>
 
       {/* Aro externo de bronze */}

@@ -94,9 +94,9 @@ export function createStainedGlassTexture() {
 
   // 1) Fundo: azul profundo nas bordas, ciano luminoso no centro
   const bg = ctx.createRadialGradient(c, c, 0, c, c, c);
-  bg.addColorStop(0, "#5fd0ff");
-  bg.addColorStop(0.5, "#2f6fe8");
-  bg.addColorStop(1, "#10267a");
+  bg.addColorStop(0, "#2f8fe0");
+  bg.addColorStop(0.5, "#1f5fd0");
+  bg.addColorStop(1, "#0c1f6a");
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, size, size);
 
@@ -135,25 +135,20 @@ export function createStainedGlassTexture() {
     ctx.stroke();
   }
 
-  // 4) Árvore da vida: galhos que se dividem recursivamente
+  // 4) Árvore da vida: galhos que se dividem recursivamente.
+  // Primeiro só guardamos os segmentos; depois desenhamos TODOS os contornos escuros
+  // e, por cima, TODO o dourado. Assim a árvore se destaca do fundo do vidro.
   ctx.lineCap = "round";
+  const segments: { x: number; y: number; x2: number; y2: number; w: number }[] = [];
+  const leaves: { x: number; y: number; r: number }[] = [];
   const branch = (x: number, y: number, angle: number, len: number, depth: number) => {
     if (depth === 0 || len < 6) {
-      // Ponta do galho: uma folha dourada
-      ctx.fillStyle = "#ffd36a";
-      ctx.beginPath();
-      ctx.arc(x, y, 5 + rand() * 3, 0, Math.PI * 2);
-      ctx.fill();
+      leaves.push({ x, y, r: 5 + rand() * 3 }); // ponta do galho: uma folha
       return;
     }
     const x2 = x + Math.cos(angle) * len;
     const y2 = y + Math.sin(angle) * len;
-    ctx.lineWidth = depth * 2.4;
-    ctx.strokeStyle = "#e8b84a";
-    ctx.beginPath();
-    ctx.moveTo(x, y);
-    ctx.lineTo(x2, y2);
-    ctx.stroke();
+    segments.push({ x, y, x2, y2, w: depth * 2.4 });
 
     branch(x2, y2, angle - 0.45 + (rand() - 0.5) * 0.2, len * 0.72, depth - 1);
     branch(x2, y2, angle + 0.45 + (rand() - 0.5) * 0.2, len * 0.72, depth - 1);
@@ -163,6 +158,31 @@ export function createStainedGlassTexture() {
   branch(c, baseY, -Math.PI / 2, 150, 7); // copa (cresce para cima: -90°)
   branch(c, baseY, Math.PI / 2 + 0.5, 80, 4); // raízes
   branch(c, baseY, Math.PI / 2 - 0.5, 80, 4);
+
+  // Duas passadas: contorno escuro (mais grosso) e depois o dourado
+  for (const [color, extra] of [
+    ["#1a1440", 7],
+    ["#ffcf5a", 0],
+  ] as const) {
+    ctx.strokeStyle = color;
+    for (const s of segments) {
+      ctx.lineWidth = s.w + extra;
+      ctx.beginPath();
+      ctx.moveTo(s.x, s.y);
+      ctx.lineTo(s.x2, s.y2);
+      ctx.stroke();
+    }
+  }
+  for (const l of leaves) {
+    ctx.fillStyle = "#1a1440";
+    ctx.beginPath();
+    ctx.arc(l.x, l.y, l.r + 3, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#ffe08a";
+    ctx.beginPath();
+    ctx.arc(l.x, l.y, l.r, 0, Math.PI * 2);
+    ctx.fill();
+  }
 
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;

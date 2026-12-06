@@ -3,7 +3,7 @@
 import { useMemo } from "react";
 import { createWoodTexture } from "./textures";
 import { Instanced, type Placement } from "./Instanced";
-import { GALLERY, HALL } from "./constants";
+import { GALLERY, GALLERY_OPENING, HALL } from "./constants";
 
 const SIDES = [-1, 1] as const; // -1 = parede esquerda, 1 = parede direita
 
@@ -89,12 +89,28 @@ function Gallery() {
   const slabX = HALL.width / 2 - GALLERY.depth / 2; // centro da laje
   const edgeX = HALL.width / 2 - GALLERY.depth; // borda voltada para o salão
 
-  // Balaústres: uma barrinha a cada 40 cm, nos dois lados
+  // Trechos do corrimão de cada lado. Onde a escada chega, o corrimão é interrompido
+  // (a "passagem"): o lado esquerdo vira dois trechos, o direito continua inteiro.
+  const railSegments = (s: number): [number, number][] => {
+    const start = -HALL.length / 2;
+    const end = HALL.length / 2;
+    if (s !== GALLERY_OPENING.side) return [[start, end]];
+    const a = GALLERY_OPENING.z - GALLERY_OPENING.width / 2;
+    const b = GALLERY_OPENING.z + GALLERY_OPENING.width / 2;
+    return [
+      [start, a],
+      [b, end],
+    ];
+  };
+
+  // Balaústres: uma barrinha a cada 40 cm, nos dois lados (menos dentro da passagem)
   const balusters = useMemo<Placement[]>(() => {
     const list: Placement[] = [];
     for (const s of SIDES) {
       for (let z = -HALL.length / 2 + 0.4; z < HALL.length / 2; z += 0.4) {
-        list.push({ position: [s * edgeX, GALLERY.y + 0.2 + 0.425, z] });
+        const inOpening =
+          s === GALLERY_OPENING.side && Math.abs(z - GALLERY_OPENING.z) < GALLERY_OPENING.width / 2;
+        if (!inOpening) list.push({ position: [s * edgeX, GALLERY.y + 0.2 + 0.425, z] });
       }
     }
     return list;
@@ -109,11 +125,13 @@ function Gallery() {
             <boxGeometry args={[GALLERY.depth, 0.4, HALL.length]} />
             <meshStandardMaterial color={WOOD_DARK} roughness={0.6} />
           </mesh>
-          {/* Corrimão de bronze */}
-          <mesh position={[s * edgeX, GALLERY.y + 1.1, 0]}>
-            <boxGeometry args={[0.16, 0.12, HALL.length]} />
-            <meshStandardMaterial color={BRONZE} metalness={0.7} roughness={0.4} />
-          </mesh>
+          {/* Corrimão de bronze (em trechos, para deixar a passagem da escada) */}
+          {railSegments(s).map(([from, to]) => (
+            <mesh key={from} position={[s * edgeX, GALLERY.y + 1.1, (from + to) / 2]}>
+              <boxGeometry args={[0.16, 0.12, to - from]} />
+              <meshStandardMaterial color={BRONZE} metalness={0.7} roughness={0.4} />
+            </mesh>
+          ))}
         </group>
       ))}
       <Instanced placements={balusters}>

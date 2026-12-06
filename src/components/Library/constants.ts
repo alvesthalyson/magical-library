@@ -24,3 +24,21 @@ export const GALLERY = {
   y: 6, // altura do piso da galeria (primeiro andar elevado)
   depth: 3, // quanto a galeria avança a partir da parede lateral
 } as const;
+
+// Escada em espiral (x, z = centro dela no piso). Fica no lado esquerdo, perto da
+// entrada, como na imagem de referência 1, e sobe até a galeria esquerda.
+export const SPIRAL = {
+  x: -5.6,
+  z: 14.6,
+  rOuter: 2.2, // raio externo (borda dos degraus)
+  rInner: 0.35, // raio da coluna central
+  steps: 30, // número de degraus (altura de cada um ≈ 21 cm)
+  turnDeg: 330, // quanto ela gira do primeiro ao último degrau
+} as const;
+
+// Passagem no corrimão da galeria, onde a escada desemboca
+export const GALLERY_OPENING = {
+  side: -1, // -1 = galeria esquerda
+  z: SPIRAL.z,
+  width: 2.4,
+} as const;

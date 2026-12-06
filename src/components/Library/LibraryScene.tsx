@@ -10,6 +10,7 @@ import FloorDecor from "./FloorDecor";
 import Furniture from "./Furniture";
 import Armillary from "./Armillary";
 import Bookshelves from "./Bookshelves";
+import Staircase from "./Staircase";
 import { LIGHTING } from "./constants";
 
 // Cena principal. Cada parte da biblioteca é um componente próprio;
@@ -40,6 +41,7 @@ export default function LibraryScene() {
       <FloorDecor />
       <Furniture />
       <Bookshelves />
+      <Staircase />
       <Armillary position={[0, 0, 0]} />
 
       {/* Três lustres ao longo do salão (cada um traz uma luz dourada) */}

@@ -42,3 +42,39 @@ export const GALLERY_OPENING = {
   z: SPIRAL.z,
   width: 2.4,
 } as const;
+
+// Trechos do corrimão de cada lado da galeria (valores de z: de, até).
+// Onde a escada chega o corrimão é interrompido: o lado esquerdo vira dois trechos,
+// o direito continua inteiro. O visual (Hall) e a colisão usam esta mesma função.
+export function railSegments(side: number): [number, number][] {
+  const start = -HALL.length / 2;
+  const end = HALL.length / 2;
+  if (side !== GALLERY_OPENING.side) return [[start, end]];
+  const a = GALLERY_OPENING.z - GALLERY_OPENING.width / 2;
+  const b = GALLERY_OPENING.z + GALLERY_OPENING.width / 2;
+  return [
+    [start, a],
+    [b, end],
+  ];
+}
+
+// Colunas do salão: duas fileiras (x = ±COLUMNS.x), nas posições z listadas
+export const COLUMNS = {
+  x: HALL.width / 2 - 3.3,
+  z: [-16, -8, 0, 8, 16] as number[],
+  radius: 0.7,
+};
+
+// O visitante: uma cápsula (cilindro com pontas arredondadas) de 1,7 m de altura.
+// halfHeight = metade da parte reta; a altura total = 2 * (halfHeight + radius).
+export const PLAYER = {
+  radius: 0.3,
+  halfHeight: 0.55,
+  eye: 1.65, // altura dos olhos acima do chão
+  walk: 3.2, // m/s: passo calmo, "cinematográfico"
+  run: 5.4, // m/s: com Shift
+  spawn: [0, 0, 17] as [number, number, number], // onde o visitante nasce (pés no chão)
+};
+
+// Coloque true para ver os colisores como linhas na tela (ótimo para depurar)
+export const DEBUG_PHYSICS = false;

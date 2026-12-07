@@ -3,7 +3,7 @@
 import { useMemo } from "react";
 import { createWoodTexture } from "./textures";
 import { Instanced, type Placement } from "./Instanced";
-import { GALLERY, GALLERY_OPENING, HALL } from "./constants";
+import { COLUMNS, GALLERY, GALLERY_OPENING, HALL, railSegments } from "./constants";
 
 const SIDES = [-1, 1] as const; // -1 = parede esquerda, 1 = parede direita
 
@@ -57,8 +57,8 @@ function Columns() {
   const placements = useMemo<Placement[]>(() => {
     const list: Placement[] = [];
     for (const s of SIDES) {
-      for (const z of [-16, -8, 0, 8, 16]) {
-        list.push({ position: [s * (HALL.width / 2 - 3.3), HALL.height / 2, z] });
+      for (const z of COLUMNS.z) {
+        list.push({ position: [s * COLUMNS.x, HALL.height / 2, z] });
       }
     }
     return list;
@@ -88,20 +88,6 @@ function Beams() {
 function Gallery() {
   const slabX = HALL.width / 2 - GALLERY.depth / 2; // centro da laje
   const edgeX = HALL.width / 2 - GALLERY.depth; // borda voltada para o salão
-
-  // Trechos do corrimão de cada lado. Onde a escada chega, o corrimão é interrompido
-  // (a "passagem"): o lado esquerdo vira dois trechos, o direito continua inteiro.
-  const railSegments = (s: number): [number, number][] => {
-    const start = -HALL.length / 2;
-    const end = HALL.length / 2;
-    if (s !== GALLERY_OPENING.side) return [[start, end]];
-    const a = GALLERY_OPENING.z - GALLERY_OPENING.width / 2;
-    const b = GALLERY_OPENING.z + GALLERY_OPENING.width / 2;
-    return [
-      [start, a],
-      [b, end],
-    ];
-  };
 
   // Balaústres: uma barrinha a cada 40 cm, nos dois lados (menos dentro da passagem)
   const balusters = useMemo<Placement[]>(() => {

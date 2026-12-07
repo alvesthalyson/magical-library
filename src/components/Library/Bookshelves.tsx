@@ -35,11 +35,11 @@ const BOOK_COLORS = [
 const HW = HALL.width / 2; // 12: metade da largura
 const HL = HALL.length / 2; // 20: metade do comprimento
 const R2 = Math.SQRT1_2; // 0,7071: usado nas diagonais de 45°
-const SHELF_DEPTH = 0.5; // profundidade das estantes
+export const SHELF_DEPTH = 0.5; // profundidade das estantes
 
 // Dois andares de estantes: o térreo (sob a galeria) e o superior (acima dela).
 // rowH = distância entre prateleiras. Valores maiores = menos livros = mais leve.
-const LEVELS = [
+export const LEVELS = [
   { baseY: 0, rows: 11, rowH: 0.5 }, // topo em 5,5 m, logo abaixo da galeria (5,8 m)
   { baseY: GALLERY.y + 0.25, rows: 18, rowH: 0.55 }, // de 6,25 m até ~16,15 m
 ] as const;
@@ -57,7 +57,7 @@ type Wall = {
   to: number;
 };
 
-const WALLS: Wall[] = [
+export const WALLS: Wall[] = [
   // Paredes laterais (u = coordenada z)
   { origin: [-HW, 0], along: [0, 1], normal: [1, 0], from: -16.3, to: 16.3 },
   { origin: [HW, 0], along: [0, 1], normal: [-1, 0], from: -16.3, to: 16.3 },
@@ -80,6 +80,17 @@ const WALLS: Wall[] = [
     ),
   ),
 ];
+
+// Retângulo que a estante ocupa no chão (usado pela colisão): centro, giro e comprimento
+export function wallBox(w: Wall) {
+  const mid = (w.from + w.to) / 2;
+  return {
+    x: w.origin[0] + w.along[0] * mid + (w.normal[0] * SHELF_DEPTH) / 2,
+    z: w.origin[1] + w.along[1] * mid + (w.normal[1] * SHELF_DEPTH) / 2,
+    angle: Math.atan2(-w.along[1], w.along[0]),
+    length: w.to - w.from,
+  };
+}
 
 type Spec = Wall & { baseY: number; rows: number; rowH: number; depth: number; seed: number };
 type Built = { books: Placement[]; boards: Placement[]; dividers: Placement[]; backs: Placement[] };

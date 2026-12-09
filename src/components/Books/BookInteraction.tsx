@@ -24,6 +24,7 @@ const READ_DISTANCE = 0.5; // distância do livro à câmera durante a leitura (
 const READ_FOV = 48; // zoom suave ao ler (o normal é 60)
 const READ_TILT = -0.12; // inclinação do livro para trás (rad), como numa mesa de leitura
 const READ_LIGHT = 1.0; // intensidade da luz de leitura
+const READ_AMBIENT = 0.9; // luz ambiente na cena do livro
 const SPEED = { pose: 1.3, cover: 1.8, leaf: 2.2 }; // "progresso por segundo" de cada animação
 
 const CENTER = new THREE.Vector2(0, 0); // centro da tela
@@ -87,10 +88,22 @@ export default function BookInteraction() {
   const book = useMemo(() => new OpenBook(LEAVES), []);
   const raycaster = useMemo(() => new THREE.Raycaster(), []);
 
+  // O livro lido é desenhado numa SEGUNDA cena, por cima da principal (com a profundidade
+  // zerada). Assim ele nunca atravessa estante ou parede, mesmo com o visitante colado
+  // nelas: é como um objeto segurado na mão. Ela tem as próprias luzes: um ambiente
+  // quente suave e a luz de leitura (lamp).
+  const overlay = useMemo(() => {
+    const scene = new THREE.Scene();
+    scene.add(new THREE.HemisphereLight("#fff0d8", "#6b4a2a", READ_AMBIENT));
+    const lamp = new THREE.PointLight("#ffe2b0", 0, 0, 2);
+    scene.add(lamp);
+    scene.add(book.group);
+    return { scene, lamp };
+  }, [book]);
+
   const meshes = useRef<Array<THREE.Mesh | null>>([]);
   const groups = useRef<Array<THREE.Group | null>>([]);
   const glow = useRef<THREE.Mesh>(null);
-  const light = useRef<THREE.PointLight>(null);
 
   // Estado da animação (muda 60x por segundo, por isso fica num ref e não no React)
   const anim = useRef({
@@ -138,15 +151,34 @@ export default function BookInteraction() {
         }
       }
     };
+    // Clique esquerdo também abre o livro apontado. Só vale com o mouse já preso à cena:
+    // o primeiro clique (que entra na biblioteca) não abre nada. Usamos "click" porque ele
+    // roda depois do PointerLockControls, então o exitPointerLock() final é o que vale.
+    const onClick = (e: MouseEvent) => {
+      if (e.button !== 0) return;
+      const st = bookStore.get();
+      if (st.phase === "idle" && st.focusedId !== null && document.pointerLockElement) {
+        bookStore.open(st.focusedId);
+        document.exitPointerLock();
+      }
+    };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    window.addEventListener("click", onClick);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("click", onClick);
+    };
   }, []);
 
   // Libera a memória da placa de vídeo ao sair
   useEffect(() => {
     const a = anim.current;
+    // No modo de desenvolvimento o React monta, desmonta e monta de novo: por isso o livro é
+    // (re)colocado na cena aqui, e não só na criação dela.
+    overlay.scene.add(book.group);
     return () => {
       a.textures?.dispose();
+      overlay.scene.remove(book.group);
       book.dispose();
       resources.shelfGeo.dispose();
       resources.glowGeo.dispose();
@@ -158,7 +190,7 @@ export default function BookInteraction() {
         m.spine.dispose();
       });
     };
-  }, [book, resources]);
+  }, [book, resources, overlay]);
 
   useFrame((_, rawDt) => {
     const dt = Math.min(rawDt, 1 / 30);
@@ -204,7 +236,7 @@ export default function BookInteraction() {
         A.builtFor = null;
       }
       book.group.visible = false;
-      if (light.current) light.current.intensity = 0;
+      overlay.lamp.intensity = 0;
       return;
     }
 
@@ -268,10 +300,8 @@ export default function BookInteraction() {
       camera.fov = fov;
       camera.updateProjectionMatrix();
     }
-    if (light.current) {
-      light.current.position.copy(T.center).addScaledVector(T.up, 0.28).addScaledVector(T.forward, -0.32);
-      light.current.intensity = READ_LIGHT * e;
-    }
+    overlay.lamp.position.copy(T.center).addScaledVector(T.up, 0.28).addScaledVector(T.forward, -0.32);
+    overlay.lamp.intensity = READ_LIGHT * e;
 
     // --- 4) Terminou de fechar? ---
     if (st.phase === "closing" && A.p <= 0.001 && A.cover <= 0.001 && leavesFlat) {
@@ -290,6 +320,19 @@ export default function BookInteraction() {
       }
     }
   });
+
+  // Prioridade 1: o R3F deixa de desenhar sozinho e quem desenha somos nós, em duas passadas:
+  // 1) a biblioteca; 2) só o livro, depois de zerar a profundidade (fica sempre por cima).
+  useFrame(({ gl, scene, camera: cam }) => {
+    gl.render(scene, cam);
+    if (book.group.visible) {
+      const autoClear = gl.autoClear;
+      gl.autoClear = false; // não apagar a imagem da biblioteca
+      gl.clearDepth();
+      gl.render(overlay.scene, cam);
+      gl.autoClear = autoClear;
+    }
+  }, 1);
 
   return (
     <group>
@@ -315,8 +358,6 @@ export default function BookInteraction() {
 
       <mesh ref={glow} geometry={resources.glowGeo} material={resources.glowMat} visible={false} />
 
-      <primitive object={book.group} />
-      <pointLight ref={light} color="#ffe2b0" intensity={0} decay={2} />
     </group>
   );
 }

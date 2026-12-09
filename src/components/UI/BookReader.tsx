@@ -58,6 +58,11 @@ export default function BookReader() {
         <div style={{ fontSize: "0.9rem", opacity: 0.65, marginTop: "0.35rem" }}>{book.description}</div>
       </div>
 
+      {/* Marca de versão da leitura (para conferir que a branch está atualizada) */}
+      <div style={{ position: "absolute", right: "1rem", bottom: "0.6rem", fontSize: "0.7rem", opacity: 0.4 }}>
+        leitura v2 · {s.phase}
+      </div>
+
       {/* Fechar */}
       <button
         style={{ ...button(true), position: "absolute", top: "1.2rem", right: "1.2rem" }}

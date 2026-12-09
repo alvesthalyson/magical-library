@@ -39,6 +39,12 @@ export default function BookReader() {
         ...font,
         opacity: closing ? 0 : 1,
         transition: "opacity 400ms ease",
+        cursor: "pointer",
+      }}
+      // Clicar na metade direita da tela vira para a frente, na esquerda volta
+      onClick={(e) => {
+        if (e.target !== e.currentTarget) return; // cliques nos botões têm ação própria
+        bookStore.turn(e.clientX > window.innerWidth / 2 ? 1 : -1);
       }}
     >
       {/* Título */}

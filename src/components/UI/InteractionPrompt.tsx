@@ -62,7 +62,7 @@ export default function InteractionPrompt() {
             >
               E
             </span>
-            Ler «{book.title}»
+            ou clique · Ler «{book.title}»
           </div>
           <div style={{ fontSize: "0.85rem", opacity: 0.75, marginTop: "0.25rem" }}>
             {book.author} · {book.section}

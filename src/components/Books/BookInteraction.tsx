@@ -198,6 +198,11 @@ export default function BookInteraction() {
     const T = tmp.current;
     const st = bookStore.get();
 
+    // Durante a leitura o mouse TEM que estar solto (senão os cliques vão para a cena e não
+    // para os botões). O clique que abre o livro pode fazer o PointerLockControls prender o
+    // mouse de novo na mesma hora; então, se isso acontecer, soltamos de novo.
+    if (st.phase !== "idle" && document.pointerLockElement) document.exitPointerLock();
+
     // --- 1) Mira: qual livro está no centro da tela? ---
     if (st.phase === "idle") {
       if (document.pointerLockElement) {

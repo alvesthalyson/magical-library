@@ -16,6 +16,10 @@ import Armillary from "./Armillary";
 import Colliders from "./Colliders";
 import Player from "../Player/Player";
 import BookInteraction from "../Books/BookInteraction";
+import Particles from "../Atmosphere/Particles";
+import Sconces from "../Atmosphere/Sconces";
+import AudioManager from "../Audio/AudioManager";
+import SoundHint from "../UI/SoundHint";
 import Instructions from "../UI/Instructions";
 import InteractionPrompt from "../UI/InteractionPrompt";
 import BookReader from "../UI/BookReader";
@@ -52,6 +56,9 @@ export default function LibraryScene() {
         <Furniture />
         <Bookshelves />
         <BookInteraction />
+        <Sconces />
+        <Particles />
+        <AudioManager />
         <Staircase />
         <Armillary position={[0, 0, 0]} />
 
@@ -76,6 +83,7 @@ export default function LibraryScene() {
       <Instructions />
       <InteractionPrompt />
       <BookReader />
+      <SoundHint />
     </div>
   );
 }

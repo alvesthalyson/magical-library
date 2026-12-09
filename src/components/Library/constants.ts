@@ -78,3 +78,10 @@ export const PLAYER = {
 
 // Coloque true para ver os colisores como linhas na tela (ótimo para depurar)
 export const DEBUG_PHYSICS = false;
+
+// Atmosfera (Fase 5). Menos partículas = mais leve para a placa de vídeo.
+export const ATMOSPHERE = {
+  dust: 450, // partículas flutuantes (ouro e azul) em todo o salão
+  dustSize: 5, // tamanho base (pixels a ~12 m de distância)
+  sconceY: 3.3, // altura das arandelas nas colunas
+} as const;

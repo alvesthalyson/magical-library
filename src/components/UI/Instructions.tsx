@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useBookState } from "../Books/bookStore";
 
 // Tela de boas-vindas. Aparece enquanto o mouse NÃO está preso à cena
 // (no início e depois de apertar ESC) e some assim que o visitante clica para entrar.
@@ -9,14 +10,21 @@ import { useEffect, useState } from "react";
 // movimento do mouse, como num jogo. O ESC sempre solta (regra do próprio navegador).
 export default function Instructions() {
   const [locked, setLocked] = useState(false);
+  const [entered, setEntered] = useState(false); // já entrou alguma vez?
+  const book = useBookState();
 
   useEffect(() => {
-    const onChange = () => setLocked(document.pointerLockElement !== null);
+    const onChange = () => {
+      const isLocked = document.pointerLockElement !== null;
+      setLocked(isLocked);
+      if (isLocked) setEntered(true);
+    };
     document.addEventListener("pointerlockchange", onChange);
     return () => document.removeEventListener("pointerlockchange", onChange);
   }, []);
 
-  if (locked) return null;
+  // Durante a leitura quem fala é o BookReader
+  if (locked || book.phase !== "idle") return null;
 
   const key = {
     display: "inline-block",
@@ -47,14 +55,16 @@ export default function Instructions() {
         <h1 style={{ fontSize: "2.4rem", fontWeight: 400, letterSpacing: "0.08em" }}>
           Livraria Mágica
         </h1>
-        <p style={{ margin: "0.6rem 0 1.6rem", fontSize: "1.2rem" }}>Clique para entrar</p>
+        <p style={{ margin: "0.6rem 0 1.6rem", fontSize: "1.2rem" }}>
+          {entered ? "Clique para continuar" : "Clique para entrar"}
+        </p>
         <p style={{ lineHeight: 2.2 }}>
           <span style={key}>W</span>
           <span style={key}>A</span>
           <span style={key}>S</span>
           <span style={key}>D</span> andar &nbsp;·&nbsp; <span style={key}>Mouse</span> olhar
           &nbsp;·&nbsp; <span style={key}>Shift</span> correr &nbsp;·&nbsp;{" "}
-          <span style={key}>Esc</span> sair
+          <span style={key}>E</span> ler livro &nbsp;·&nbsp; <span style={key}>Esc</span> sair
         </p>
       </div>
     </div>

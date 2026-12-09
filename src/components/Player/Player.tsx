@@ -6,6 +6,7 @@ import { CapsuleCollider, useRapier, type RapierCollider } from "@react-three/ra
 import * as THREE from "three";
 import { PLAYER } from "../Library/constants";
 import { useKeys } from "./useKeys";
+import { bookStore } from "../Books/bookStore";
 
 // Distância do centro da cápsula até os pés
 const FEET_TO_CENTER = PLAYER.halfHeight + PLAYER.radius;
@@ -65,8 +66,9 @@ export default function Player() {
     const dt = Math.min(rawDelta, 1 / 30);
     const v = vectors.current;
 
-    // 1) Velocidade desejada. Só anda com o mouse "preso" (depois de clicar na tela).
-    const locked = document.pointerLockElement !== null;
+    // 1) Velocidade desejada. Só anda com o mouse "preso" (depois de clicar na tela)
+    //    e sem um livro aberto na mão.
+    const locked = document.pointerLockElement !== null && bookStore.get().phase === "idle";
     const k = keys.current;
     const ahead = locked ? Number(k.forward) - Number(k.back) : 0;
     const side = locked ? Number(k.right) - Number(k.left) : 0;

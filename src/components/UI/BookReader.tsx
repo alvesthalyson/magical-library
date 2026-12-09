@@ -1,0 +1,96 @@
+"use client";
+
+import type { CSSProperties } from "react";
+import { BOOKS, LEAVES } from "../../data/books";
+import { bookStore, useBookState } from "../Books/bookStore";
+
+// Interface HTML por cima da cena durante a leitura: título, botões para virar a página
+// e para fechar. O livro em si é 3D (BookInteraction). Esta camada cobre a tela toda
+// para que um clique acidental não "prenda" o mouse de novo no meio da leitura.
+export default function BookReader() {
+  const s = useBookState();
+  if (s.phase === "idle" || s.activeId === null) return null;
+
+  const book = BOOKS[s.activeId];
+  const closing = s.phase === "closing";
+  const reading = s.phase === "reading";
+  const spreads = LEAVES + 1;
+
+  const font: CSSProperties = { fontFamily: "Georgia, 'Times New Roman', serif", color: "#f3e3c0" };
+  const button = (enabled: boolean): CSSProperties => ({
+    ...font,
+    padding: "0.5rem 1.1rem",
+    fontSize: "1rem",
+    background: "rgba(20,14,8,0.7)",
+    border: "1px solid rgba(243,227,192,0.55)",
+    borderRadius: "0.4rem",
+    cursor: enabled ? "pointer" : "default",
+    opacity: enabled ? 1 : 0.35,
+  });
+
+  return (
+    <div
+      style={{
+        position: "absolute",
+        inset: 0,
+        pointerEvents: "auto",
+        background:
+          "radial-gradient(ellipse at center, rgba(0,0,0,0) 35%, rgba(4,6,12,0.7) 100%)",
+        ...font,
+        opacity: closing ? 0 : 1,
+        transition: "opacity 400ms ease",
+      }}
+    >
+      {/* Título */}
+      <div style={{ position: "absolute", top: "1.2rem", left: 0, right: 0, textAlign: "center", padding: "0 5rem" }}>
+        <div style={{ fontSize: "1.5rem", letterSpacing: "0.04em", textShadow: "0 2px 8px #000" }}>
+          {book.title}
+        </div>
+        <div style={{ fontSize: "0.95rem", opacity: 0.8, marginTop: "0.2rem", fontStyle: "italic" }}>
+          {book.author} · {book.section}
+        </div>
+        <div style={{ fontSize: "0.9rem", opacity: 0.65, marginTop: "0.35rem" }}>{book.description}</div>
+      </div>
+
+      {/* Fechar */}
+      <button
+        style={{ ...button(true), position: "absolute", top: "1.2rem", right: "1.2rem" }}
+        onClick={() => bookStore.requestClose(true)}
+      >
+        Fechar <span style={{ opacity: 0.6 }}>(Esc)</span>
+      </button>
+
+      {/* Virar páginas */}
+      <div
+        style={{
+          position: "absolute",
+          bottom: "1.4rem",
+          left: 0,
+          right: 0,
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+          gap: "1.2rem",
+        }}
+      >
+        <button
+          style={button(reading && s.turned > 0)}
+          disabled={!reading || s.turned === 0}
+          onClick={() => bookStore.turn(-1)}
+        >
+          ‹ Anterior <span style={{ opacity: 0.6 }}>(A)</span>
+        </button>
+        <span style={{ fontSize: "0.95rem", opacity: 0.8, minWidth: "7rem", textAlign: "center" }}>
+          Página {s.turned + 1} de {spreads}
+        </span>
+        <button
+          style={button(reading && s.turned < LEAVES)}
+          disabled={!reading || s.turned === LEAVES}
+          onClick={() => bookStore.turn(1)}
+        >
+          Próxima <span style={{ opacity: 0.6 }}>(D)</span> ›
+        </button>
+      </div>
+    </div>
+  );
+}

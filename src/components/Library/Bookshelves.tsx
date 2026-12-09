@@ -92,8 +92,43 @@ export function wallBox(w: Wall) {
   };
 }
 
-type Spec = Wall & { baseY: number; rows: number; rowH: number; depth: number; seed: number };
-type Built = { books: Placement[]; boards: Placement[]; dividers: Placement[]; backs: Placement[] };
+// Livros que podem ser lidos (ver Books/BookInteraction.tsx). Em vez de entrarem no
+// InstancedMesh, ficam como objetos individuais, para poderem ser selecionados e abertos.
+export const SHELF_BOOK = { t: 0.06, h: 0.32, d: 0.23 }; // espessura, altura e largura (m)
+
+export type ShelfSlot = {
+  id: number;
+  origin: [number, number, number]; // ponto da lombada, no pé do livro
+  normal: [number, number]; // para onde a lombada aponta (para o salão)
+};
+
+// Onde ficam os 12 livros: nas duas paredes laterais do térreo, nas prateleiras 2 e 3
+// (altura de olhos), 3 livros por prateleira. `u` é a posição ao longo da parede (z).
+const PICKS = [0, 1].flatMap((wall) =>
+  [
+    { row: 2, us: [-12, -2, 8] },
+    { row: 3, us: [-7, 3, 13] },
+  ].flatMap(({ row, us }, ri) =>
+    us.map((u, k) => ({ wall, row, u, id: wall * 6 + ri * 3 + k })),
+  ),
+);
+
+type Pick = { id: number; row: number; u: number };
+type Spec = Wall & {
+  baseY: number;
+  rows: number;
+  rowH: number;
+  depth: number;
+  seed: number;
+  picks?: Pick[];
+};
+type Built = {
+  books: Placement[];
+  boards: Placement[];
+  dividers: Placement[];
+  backs: Placement[];
+  interactive: ShelfSlot[];
+};
 
 function buildShelves(w: Spec, out: Built) {
   const rand = mulberry32(w.seed);
@@ -143,9 +178,15 @@ function buildShelves(w: Spec, out: Built) {
   // Livros: em cada fileira, vamos "encostando" um livro ao lado do outro
   for (let r = 0; r < w.rows; r++) {
     const rowY = w.baseY + r * w.rowH + 0.04; // topo da tábua
+    // livros interativos desta fileira, do começo para o fim da parede
+    const todo = (w.picks ?? []).filter((p) => p.row === r).sort((a, b) => a.u - b.u);
     let u = w.from + 0.04;
     while (u < w.to - 0.04) {
-      const t = 0.035 + rand() * 0.04; // espessura da lombada
+      // Os números aleatórios são sorteados sempre na mesma ordem, escolhido ou não,
+      // para a estante continuar parecida com a de antes.
+      const tRand = 0.035 + rand() * 0.04; // espessura da lombada
+      const pick = todo.length > 0 && u >= todo[0].u ? todo[0] : undefined;
+      const t = pick ? SHELF_BOOK.t : tRand;
 
       // Se o livro bateria numa divisória, pula para depois dela
       const hit = dividerU.find((d) => u + t > d - 0.03 && u < d + 0.03);
@@ -156,38 +197,58 @@ function buildShelves(w: Spec, out: Built) {
       if (u + t > w.to - 0.03) break;
 
       // De vez em quando deixa um vão vazio (estante real nunca é perfeita)
-      if (rand() < 0.04) {
+      if (rand() < 0.04 && !pick) {
         u += 0.1 + rand() * 0.3;
         continue;
       }
 
-      const h = (w.rowH - 0.06) * (0.62 + rand() * 0.36); // altura varia entre livros
-      const d = (w.depth - 0.08) * (0.7 + rand() * 0.28); // profundidade também
-      const [wx, wz] = at(u + t / 2, 0.06 + d / 2);
-      out.books.push({
-        position: [wx, rowY + h / 2, wz],
-        rotation,
-        scale: [t, h, d],
-        color: BOOK_COLORS[Math.floor(rand() * BOOK_COLORS.length)],
-      });
+      const hRand = (w.rowH - 0.06) * (0.62 + rand() * 0.36); // altura varia entre livros
+      const dRand = (w.depth - 0.08) * (0.7 + rand() * 0.28); // profundidade também
+      const color = BOOK_COLORS[Math.floor(rand() * BOOK_COLORS.length)];
+
+      if (pick) {
+        todo.shift();
+        // A lombada fica virada para o salão (v = 0,06 + largura). A capa de trás fica
+        // do lado "u" ou "u + t", dependendo do sentido da parede (ver BookInteraction).
+        const zx = nz; // eixo z do livro = (-normal) x cima = (nz, 0, -nx)
+        const zz = -nx;
+        const backAtU = zx * ax + zz * az > 0;
+        const [ox2, oz2] = at(backAtU ? u : u + t, 0.06 + SHELF_BOOK.d);
+        out.interactive.push({ id: pick.id, origin: [ox2, rowY, oz2], normal: [nx, nz] });
+      } else {
+        const [wx, wz] = at(u + t / 2, 0.06 + dRand / 2);
+        out.books.push({
+          position: [wx, rowY + hRand / 2, wz],
+          rotation,
+          scale: [t, hRand, dRand],
+          color,
+        });
+      }
       u += t + 0.002;
     }
   }
 }
 
+// Gerado uma única vez (o gerador de números tem semente fixa, então a estante é
+// idêntica a cada carregamento). A estante e o BookInteraction usam o mesmo resultado.
+let cache: Built | null = null;
+export function getShelves(): Built {
+  if (cache) return cache;
+  const out: Built = { books: [], boards: [], dividers: [], backs: [], interactive: [] };
+  let seed = 100;
+  LEVELS.forEach((level, li) => {
+    WALLS.forEach((wall, wi) => {
+      const picks = li === 0 ? PICKS.filter((p) => p.wall === wi) : undefined;
+      buildShelves({ ...wall, ...level, depth: SHELF_DEPTH, seed: seed++, picks }, out);
+    });
+  });
+  out.interactive.sort((a, b) => a.id - b.id);
+  cache = out;
+  return out;
+}
+
 export default function Bookshelves() {
-  // Gerado uma única vez. O gerador de números tem semente fixa, então a estante
-  // é idêntica a cada carregamento.
-  const built = useMemo(() => {
-    const out: Built = { books: [], boards: [], dividers: [], backs: [] };
-    let seed = 100;
-    for (const level of LEVELS) {
-      for (const wall of WALLS) {
-        buildShelves({ ...wall, ...level, depth: SHELF_DEPTH, seed: seed++ }, out);
-      }
-    }
-    return out;
-  }, []);
+  const built = useMemo(() => getShelves(), []);
 
   return (
     <group>

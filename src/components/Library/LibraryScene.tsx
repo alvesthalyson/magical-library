@@ -15,7 +15,10 @@ import Staircase from "./Staircase";
 import Armillary from "./Armillary";
 import Colliders from "./Colliders";
 import Player from "../Player/Player";
+import BookInteraction from "../Books/BookInteraction";
 import Instructions from "../UI/Instructions";
+import InteractionPrompt from "../UI/InteractionPrompt";
+import BookReader from "../UI/BookReader";
 import { DEBUG_PHYSICS, LIGHTING } from "./constants";
 
 // Cena principal. Cada parte da biblioteca é um componente próprio;
@@ -48,6 +51,7 @@ export default function LibraryScene() {
         <FloorDecor />
         <Furniture />
         <Bookshelves />
+        <BookInteraction />
         <Staircase />
         <Armillary position={[0, 0, 0]} />
 
@@ -70,6 +74,8 @@ export default function LibraryScene() {
       </Canvas>
 
       <Instructions />
+      <InteractionPrompt />
+      <BookReader />
     </div>
   );
 }

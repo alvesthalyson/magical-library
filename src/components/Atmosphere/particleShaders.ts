@@ -12,6 +12,7 @@ uniform float uTime;
 uniform float uSize;
 uniform float uHeight;
 uniform float uPixelRatio;
+uniform float uBlue; // acima deste valor de aSeed.w a partícula é azul (0.6 = 40%, 0.97 = quase nenhuma)
 attribute vec4 aSeed; // quatro números aleatórios fixos por partícula
 varying vec3 vColor;
 varying float vAlpha;
@@ -26,7 +27,7 @@ void main() {
   float fade = smoothstep(0.0, 1.5, p.y) * (1.0 - smoothstep(uHeight - 4.0, uHeight, p.y));
   float twinkle = 0.55 + 0.45 * sin(uTime * (0.8 + aSeed.w * 1.6) + aSeed.x * 40.0);
   vAlpha = fade * twinkle;
-  vColor = aSeed.w > 0.6 ? vec3(0.35, 0.65, 1.0) : vec3(1.0, 0.78, 0.38); // azul ou dourado
+  vColor = aSeed.w > uBlue ? vec3(0.35, 0.65, 1.0) : vec3(1.0, 0.78, 0.38); // azul ou dourado
 
   vec4 mv = modelViewMatrix * vec4(p, 1.0);
   gl_Position = projectionMatrix * mv;

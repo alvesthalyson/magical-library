@@ -66,6 +66,9 @@ export default function Instructions() {
           &nbsp;·&nbsp; <span style={key}>Shift</span> correr &nbsp;·&nbsp;{" "}
           <span style={key}>E</span> ler livro &nbsp;·&nbsp; <span style={key}>Esc</span> sair
         </p>
+        <p style={{ marginTop: "1rem", fontSize: "0.95rem", opacity: 0.75 }}>
+          O portal ao fundo da entrada leva à floresta encantada.
+        </p>
       </div>
     </div>
   );

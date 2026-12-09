@@ -166,3 +166,23 @@ export function playChime(ctx: BaseAudioContext, dest: AudioNode, when = ctx.cur
     osc.stop(when + dur + 0.05);
   });
 }
+
+/** Travessia de portal: sopro que sobe dos graves aos agudos + duas notas de sino. */
+export function playPortal(ctx: BaseAudioContext, dest: AudioNode, when = ctx.currentTime) {
+  burst(ctx, dest, when, { type: "bandpass", from: 250, to: 4200, q: 1.4, gain: 0.35, dur: 0.9, attack: 0.5 });
+  thump(ctx, dest, when, 70, 40, 0.3, 0.6);
+  [659.25, 987.77].forEach((f, i) => {
+    const t = when + 0.55 + i * 0.12;
+    const osc = ctx.createOscillator();
+    osc.type = "sine";
+    osc.frequency.value = f;
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.08, t + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 2.2);
+    osc.connect(g);
+    g.connect(dest);
+    osc.start(t);
+    osc.stop(t + 2.3);
+  });
+}

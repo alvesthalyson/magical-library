@@ -20,6 +20,14 @@ import Particles from "../Atmosphere/Particles";
 import Sconces from "../Atmosphere/Sconces";
 import AudioManager from "../Audio/AudioManager";
 import SoundHint from "../UI/SoundHint";
+import FadeOverlay from "../UI/FadeOverlay";
+import ZoneGroup from "../World/ZoneGroup";
+import ZoneEnvironment from "../World/ZoneEnvironment";
+import PortalManager from "../World/PortalManager";
+import Portal from "../World/Portal";
+import Forest, { Sky } from "../Forest/Forest";
+import ForestColliders from "../Forest/ForestColliders";
+import { LIBRARY_PORTAL } from "../World/constants";
 import Instructions from "../UI/Instructions";
 import InteractionPrompt from "../UI/InteractionPrompt";
 import BookReader from "../UI/BookReader";
@@ -46,32 +54,44 @@ export default function LibraryScene() {
         <color attach="background" args={["#0a1220"]} />
         <fog attach="fog" args={["#0a1220", 22, 80]} />
 
-        {/* Luz ambiente "de hemisfério": azul vindo de cima, marrom quente vindo do chão */}
-        <hemisphereLight args={["#6f94e0", "#4a2e18", LIGHTING.hemisphere]} />
+        {/* Luz ambiente, cor do fundo e névoa mudam conforme a zona (biblioteca ou floresta) */}
+        <ZoneEnvironment />
 
-        <Hall />
-        <MagicWindow />
-        <Dais />
-        <FloorDecor />
-        <Furniture />
-        <Bookshelves />
+        {/* Biblioteca: só é desenhada enquanto o visitante está nela */}
+        <ZoneGroup zone="library">
+          <Hall />
+          <MagicWindow />
+          <Dais />
+          <FloorDecor />
+          <Furniture />
+          <Bookshelves />
+          <Sconces />
+          <Particles />
+          <Staircase />
+          <Armillary position={[0, 0, 0]} />
+          {/* Três lustres ao longo do salão (cada um traz uma luz dourada) */}
+          <Chandelier position={[0, 13, -10]} />
+          <Chandelier position={[0, 13, 2]} />
+          <Chandelier position={[0, 13, 14]} />
+          <Portal position={[0, 0, LIBRARY_PORTAL.z]} />
+        </ZoneGroup>
+
+        {/* Floresta encantada (a 400 m dali): só é desenhada quando o visitante está nela */}
+        <ZoneGroup zone="forest">
+          <Forest />
+          <Sky />
+        </ZoneGroup>
+
         <BookInteraction />
-        <Sconces />
-        <Particles />
         <AudioManager />
-        <Staircase />
-        <Armillary position={[0, 0, 0]} />
-
-        {/* Três lustres ao longo do salão (cada um traz uma luz dourada) */}
-        <Chandelier position={[0, 13, -10]} />
-        <Chandelier position={[0, 13, 2]} />
-        <Chandelier position={[0, 13, 14]} />
+        <PortalManager />
 
         {/* Física: o Rapier carrega de forma assíncrona, por isso o Suspense.
             Gravidade zerada no mundo: o visitante cuida da própria queda (Player.tsx). */}
         <Suspense fallback={null}>
           <Physics gravity={[0, 0, 0]} colliders={false} debug={DEBUG_PHYSICS}>
             <Colliders />
+            <ForestColliders />
             <Player />
           </Physics>
         </Suspense>
@@ -84,6 +104,7 @@ export default function LibraryScene() {
       <InteractionPrompt />
       <BookReader />
       <SoundHint />
+      <FadeOverlay />
     </div>
   );
 }

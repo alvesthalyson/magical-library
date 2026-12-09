@@ -4,7 +4,8 @@ import { useEffect, useRef } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import { bookStore } from "../Books/bookStore";
 import { soundStore } from "./soundStore";
-import { playBookThud, playChime, playPageTurn, playStep, startAmbience } from "./synth";
+import { worldStore } from "../World/worldStore";
+import { playBookThud, playChime, playPageTurn, playPortal, playStep, startAmbience } from "./synth";
 
 const MASTER = 0.6; // volume geral
 const STEP_DISTANCE = 0.75; // um passo a cada 0,75 m andados (correndo, passos mais rápidos)
@@ -62,6 +63,15 @@ export default function AudioManager() {
       prev = next;
     });
 
+    // Som da travessia de portal (quando o fade para preto começa)
+    let wasFading = worldStore.get().fading;
+    const unsubWorld = worldStore.subscribe(() => {
+      const fading = worldStore.get().fading;
+      const a = audio.current;
+      if (fading && !wasFading && a && soundStore.get().enabled) playPortal(a.ctx, a.master);
+      wasFading = fading;
+    });
+
     // Sininho mágico a cada 14-30 s
     let timer: ReturnType<typeof setTimeout>;
     const scheduleChime = () => {
@@ -86,6 +96,7 @@ export default function AudioManager() {
       window.removeEventListener("keydown", init);
       window.removeEventListener("keydown", onKey);
       unsubBook();
+      unsubWorld();
       unsubSound();
       clearTimeout(timer);
       audio.current?.stop();

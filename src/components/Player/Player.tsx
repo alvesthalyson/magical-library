@@ -7,6 +7,7 @@ import * as THREE from "three";
 import { PLAYER } from "../Library/constants";
 import { useKeys } from "./useKeys";
 import { bookStore } from "../Books/bookStore";
+import { playerBridge } from "./playerBridge";
 
 // Distância do centro da cápsula até os pés
 const FEET_TO_CENTER = PLAYER.halfHeight + PLAYER.radius;
@@ -56,6 +57,21 @@ export default function Player() {
       controller.current = null;
     };
   }, [world]);
+
+  // Teletransporte (usado pelos portais): põe a cápsula no novo lugar e zera o movimento
+  useEffect(() => {
+    playerBridge.teleport = (x, y, z, yaw) => {
+      collider.current?.setTranslation({ x, y: y + FEET_TO_CENTER + 0.05, z });
+      velocity.current.set(0, 0, 0);
+      fallSpeed.current = 0;
+      eyeY.current = null; // a altura dos olhos "nasce" já no lugar certo, sem deslizar
+      camera.position.set(x, y + PLAYER.eye, z);
+      camera.rotation.set(0, yaw, 0);
+    };
+    return () => {
+      playerBridge.teleport = null;
+    };
+  }, [camera]);
 
   useFrame((_, rawDelta) => {
     const body = collider.current;

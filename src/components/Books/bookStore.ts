@@ -19,9 +19,10 @@ export type BookState = {
   phase: Phase;
   turned: number; // quantas folhas já foram viradas (0 a LEAVES)
   relock: boolean; // ao terminar de fechar, prender o mouse de novo?
+  read: number[]; // ids dos livros já abertos alguma vez (salvo no navegador)
 };
 
-let state: BookState = { focusedId: null, activeId: null, phase: "idle", turned: 0, relock: false };
+let state: BookState = { focusedId: null, activeId: null, phase: "idle", turned: 0, relock: false, read: [] };
 const listeners = new Set<() => void>();
 
 function set(patch: Partial<BookState>) {
@@ -42,7 +43,17 @@ export const bookStore = {
   },
   open(id: number) {
     if (state.phase !== "idle") return;
-    set({ activeId: id, focusedId: null, phase: "opening", turned: 0, relock: false });
+    set({
+      activeId: id,
+      focusedId: null,
+      phase: "opening",
+      turned: 0,
+      relock: false,
+      read: state.read.includes(id) ? state.read : [...state.read, id],
+    });
+  },
+  hydrate(read: number[]) {
+    set({ read: Array.from(new Set([...state.read, ...read])) });
   },
   startReading() {
     if (state.phase === "opening") set({ phase: "reading" });

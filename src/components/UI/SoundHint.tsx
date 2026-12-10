@@ -30,7 +30,7 @@ export default function SoundHint() {
         textShadow: "0 1px 4px rgba(0,0,0,0.9)",
       }}
     >
-      M · som {sound.enabled ? "ligado" : "desligado"}
+      M · som {sound.enabled ? "ligado" : "desligado"} &nbsp;·&nbsp; Q · qualidade &nbsp;·&nbsp; P · desempenho
     </div>
   );
 }

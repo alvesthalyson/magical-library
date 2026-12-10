@@ -1,36 +1,78 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Livraria Mágica 3D
 
-## Getting Started
+Uma biblioteca mágica em 3D que roda no navegador. Você anda em primeira pessoa pelo salão,
+pega livros das estantes, abre, vira as páginas e lê. Um portal na entrada leva a uma
+floresta encantada à noite.
 
-First, run the development server:
+Feito com Next.js, React Three Fiber (three.js), Rapier (física) e TypeScript.
+
+## Como rodar
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install     # só na primeira vez
+npm run dev     # abre em http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Controles
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Tecla / mouse | O que faz |
+| --- | --- |
+| Clique na tela | Entra na biblioteca (prende o mouse) |
+| `W` `A` `S` `D` | Andar |
+| `Shift` | Correr |
+| Mouse | Olhar em volta |
+| `E` ou clique | Pegar e ler o livro apontado |
+| `A` / `D`, setas ou clique nas metades da tela | Virar página (durante a leitura) |
+| `Esc` | Fechar o livro / soltar o mouse |
+| `M` | Liga/desliga o som |
+| `Q` | Qualidade gráfica: auto → alta → média → baixa |
+| `P` | Painel de desempenho (FPS, draw calls) |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+O portal azul no fundo da entrada leva à floresta; o portal dourado de lá traz de volta.
+O jogo lembra, neste navegador, os livros que você já leu, a posição no salão, o som e a
+qualidade escolhida.
 
-## Learn More
+## Onde fica cada coisa
 
-To learn more about Next.js, take a look at the following resources:
+```
+src/
+  data/books.ts            os 12 livros (títulos, autores e textos): edite à vontade
+  components/
+    Library/               o salão: paredes, estantes, escada, lustres, colisores
+    Books/                 selecionar, abrir e virar o livro em 3D
+    Player/                andar em primeira pessoa com colisão (Rapier)
+    World/                 portais, zonas (biblioteca / floresta) e fade
+    Forest/                a floresta noturna
+    Atmosphere/            poeira mágica, arandelas
+    Audio/                 sons gerados por código (nenhum arquivo de áudio)
+    Quality/               qualidade adaptativa e painel de FPS
+    Progress/              progresso salvo no navegador
+    UI/                    telas e textos por cima da cena
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Desempenho
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Pensado para um PC modesto (GTX 1650, 8 GB de RAM):
 
-## Deploy on Vercel
+- Os ~40 mil livros das estantes são desenhados em 4 chamadas (instanciamento).
+- Só a zona em que você está é desenhada: dentro da floresta, a biblioteca é ignorada.
+- Partículas são animadas na GPU; as chamas das arandelas são halos, não luzes reais.
+- Texturas são desenhadas por código; as do livro aberto só existem enquanto ele está aberto.
+- A qualidade se ajusta sozinha pelo FPS (abaixo de 40 desce, acima de 58 sobe). Aperte
+  `P` para ver os números e `Q` para escolher um nível fixo.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Publicar na internet (Vercel)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Antes, confira que o build de produção funciona no seu computador:
+   ```bash
+   npm run build
+   npm run start
+   ```
+2. Envie o projeto para o GitHub (já está em `alvesthalyson/magical-library`).
+3. Em [vercel.com](https://vercel.com), entre com o GitHub, escolha **Add New → Project**,
+   importe o repositório e clique em **Deploy**. Não é preciso configurar nada.
+
+## Ideias para depois
+
+Livros escondidos e passagens secretas, mais livros e seções, hera e arcos góticos no
+salão, sons de ambiente da floresta, mais zonas ligadas por portais.

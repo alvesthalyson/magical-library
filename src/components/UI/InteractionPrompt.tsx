@@ -66,6 +66,7 @@ export default function InteractionPrompt() {
           </div>
           <div style={{ fontSize: "0.85rem", opacity: 0.75, marginTop: "0.25rem" }}>
             {book.author} · {book.section}
+            {s.read.includes(book.id) ? " · já lido ✓" : ""}
           </div>
         </div>
       )}

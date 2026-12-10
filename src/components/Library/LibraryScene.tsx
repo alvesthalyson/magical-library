@@ -21,6 +21,10 @@ import Sconces from "../Atmosphere/Sconces";
 import AudioManager from "../Audio/AudioManager";
 import SoundHint from "../UI/SoundHint";
 import FadeOverlay from "../UI/FadeOverlay";
+import StatsPanel from "../UI/StatsPanel";
+import QualityControls from "../Quality/QualityControls";
+import { useQuality } from "../Quality/qualityStore";
+import ProgressManager from "../Progress/ProgressManager";
 import ZoneGroup from "../World/ZoneGroup";
 import ZoneEnvironment from "../World/ZoneEnvironment";
 import PortalManager from "../World/PortalManager";
@@ -31,19 +35,20 @@ import { LIBRARY_PORTAL } from "../World/constants";
 import Instructions from "../UI/Instructions";
 import InteractionPrompt from "../UI/InteractionPrompt";
 import BookReader from "../UI/BookReader";
-import { DEBUG_PHYSICS, LIGHTING } from "./constants";
+import { ATMOSPHERE, DEBUG_PHYSICS, LIGHTING } from "./constants";
 
 // Cena principal. Cada parte da biblioteca é um componente próprio;
 // aqui só montamos a composição, as luzes gerais, a física e o jogador.
 // Organização inspirada na planta (mapa_biblioteca_3d.jpg): vitral e palco ao norte
 // (fundo), balcão e mesas pelo salão, medalhão e astrolábio no centro, entrada ao sul.
 export default function LibraryScene() {
+  const quality = useQuality();
   return (
     // O contêiner "relative" deixa a tela de instruções (HTML) ficar por cima do Canvas
     <div style={{ position: "relative", width: "100%", height: "100%" }}>
       <Canvas
         camera={{ position: [0, 1.65, 17], fov: 60, near: 0.1, far: 100 }}
-        dpr={[1, 1.5]}
+        dpr={quality.dpr}
         gl={{ powerPreference: "high-performance" }}
         // Exposição = brilho global da imagem. Ajuste em constants.ts (LIGHTING.exposure)
         onCreated={({ gl }) => {
@@ -66,7 +71,7 @@ export default function LibraryScene() {
           <Furniture />
           <Bookshelves />
           <Sconces />
-          <Particles />
+          <Particles count={Math.round(ATMOSPHERE.dust * quality.particles)} />
           <Staircase />
           <Armillary position={[0, 0, 0]} />
           {/* Três lustres ao longo do salão (cada um traz uma luz dourada) */}
@@ -85,6 +90,8 @@ export default function LibraryScene() {
         <BookInteraction />
         <AudioManager />
         <PortalManager />
+        <QualityControls />
+        <ProgressManager />
 
         {/* Física: o Rapier carrega de forma assíncrona, por isso o Suspense.
             Gravidade zerada no mundo: o visitante cuida da própria queda (Player.tsx). */}
@@ -105,6 +112,7 @@ export default function LibraryScene() {
       <BookReader />
       <SoundHint />
       <FadeOverlay />
+      <StatsPanel />
     </div>
   );
 }

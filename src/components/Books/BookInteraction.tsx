@@ -329,6 +329,9 @@ export default function BookInteraction() {
   // Prioridade 1: o R3F deixa de desenhar sozinho e quem desenha somos nós, em duas passadas:
   // 1) a biblioteca; 2) só o livro, depois de zerar a profundidade (fica sempre por cima).
   useFrame(({ gl, scene, camera: cam }) => {
+    // Os contadores do painel (P) somam as duas passadas, em vez de zerar a cada render()
+    gl.info.autoReset = false;
+    gl.info.reset();
     gl.render(scene, cam);
     if (book.group.visible) {
       const autoClear = gl.autoClear;

@@ -10,6 +10,7 @@ import { FOREST } from "../World/constants";
 import { GIANT, buildForest } from "./forestData";
 import { createGroundTexture, createMoonTexture, createRuneTexture } from "./forestTextures";
 import { mulberry32 } from "../Library/textures";
+import { useQuality } from "../Quality/qualityStore";
 
 // Paleta noturna da referência 2: marinho profundo, ciano e dourado dos vaga-lumes.
 const BARK = "#2a2230";
@@ -17,6 +18,7 @@ const CANOPY = ["#0f4a52", "#135a63", "#0b3a48"]; // três tons de copa
 
 /** Floresta encantada. Tudo aqui é relativo ao centro (FOREST.center), onde o grupo fica. */
 export default function Forest() {
+  const quality = useQuality();
   const { trees } = useMemo(() => buildForest(), []);
 
   const { trunks, cone1, cone2, cone3 } = useMemo(() => {
@@ -105,7 +107,7 @@ export default function Forest() {
       <pointLight position={[0, 48, 0]} color="#7fa8ff" intensity={2600} distance={140} />
 
       {/* Vaga-lumes dourados (poucos azuis) */}
-      <Particles count={260} width={FOREST.radius * 1.8} depth={FOREST.radius * 1.8} height={8} size={9} blue={0.97} seed={99} />
+      <Particles count={Math.round(260 * quality.particles)} width={FOREST.radius * 1.8} depth={FOREST.radius * 1.8} height={8} size={9} blue={0.97} seed={99} />
 
       {/* Portal de volta à biblioteca */}
       <Portal position={[0, 0, FOREST.portalZ]} colorA="#7a4a08" colorB="#ffd07a" lightColor="#ffc060" />

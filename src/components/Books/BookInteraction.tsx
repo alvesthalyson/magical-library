@@ -77,8 +77,17 @@ export default function BookInteraction() {
     const paper = new THREE.MeshStandardMaterial({ color: "#d9c79a", roughness: 0.95 });
     const spines = BOOKS.map((b) => createSpineTexture(b, anisotropy));
     const mats = BOOKS.map((b, i) => {
-      const cover = new THREE.MeshStandardMaterial({ color: b.color, roughness: 0.7 });
-      const spine = new THREE.MeshStandardMaterial({ map: spines[i], roughness: 0.6 });
+      const cover = new THREE.MeshStandardMaterial({
+        color: b.color,
+        roughness: 0.7,
+        // o livro secreto tem um brilho dourado discreto, para quem procura com atenção
+        ...(b.secret ? { emissive: "#c9902a", emissiveIntensity: 0.45 } : {}),
+      });
+      const spine = new THREE.MeshStandardMaterial({
+        map: spines[i],
+        roughness: 0.6,
+        ...(b.secret ? { emissive: "#ffffff", emissiveMap: spines[i], emissiveIntensity: 0.4 } : {}),
+      });
       // ordem das faces: +x (borda das folhas), -x (lombada), +y, -y, +z, -z
       return { list: [paper, spine, cover, cover, cover, cover], cover, spine };
     });

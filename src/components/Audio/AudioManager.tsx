@@ -65,11 +65,15 @@ export default function AudioManager() {
 
     // Som da travessia de portal (quando o fade para preto começa)
     let wasFading = worldStore.get().fading;
+    let wasSecret = worldStore.get().secret;
     const unsubWorld = worldStore.subscribe(() => {
       const fading = worldStore.get().fading;
       const a = audio.current;
       if (fading && !wasFading && a && soundStore.get().enabled) playPortal(a.ctx, a.master);
       wasFading = fading;
+      const secret = worldStore.get().secret;
+      if (secret && !wasSecret && a && soundStore.get().enabled) playPortal(a.ctx, a.master);
+      wasSecret = secret;
     });
 
     // Sininho mágico a cada 14-30 s

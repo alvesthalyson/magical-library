@@ -3,6 +3,7 @@
 // basta editar este arquivo: nenhum outro código precisa mudar.
 //
 // O "id" é a posição do livro nas estantes (0 a 11, ver Bookshelves.tsx).
+// O livro 12 é o livro secreto (SECRET_BOOK_ID).
 
 export type ArtKind = "tree" | "stars" | "compass" | "waves" | "bridge" | "key" | "gear" | "quill";
 
@@ -17,11 +18,15 @@ export type BookData = {
   color: string; // cor da capa e da lombada
   art: ArtKind; // ilustração da capa e da folha de rosto
   pages: [BookPage, BookPage, BookPage, BookPage]; // 4 páginas de texto
+  secret?: boolean; // livro escondido: brilha de leve na estante e, lido até o fim, abre o portal secreto
 };
 
 // Quantas folhas (cada folha tem frente e verso) o livro tem:
 // folha de rosto + 4 páginas de texto + "Fim" = 6 páginas = 3 folhas.
 export const LEAVES = 3;
+
+// Livro que, lido até a última página, abre o portal secreto no salão.
+export const SECRET_BOOK_ID = 12;
 
 export const BOOKS: BookData[] = [
   {
@@ -309,6 +314,31 @@ export const BOOKS: BookData[] = [
       },
       {
         text: "Foi embora ao amanhecer,\ndeixando na janela\num pouco de geada\ne a vontade de partir.",
+      },
+    ],
+  },
+  {
+    id: 12,
+    title: "A Chave sem Fechadura",
+    author: "Ordem dos Guardiões",
+    section: "Segredos",
+    description: "Um volume discreto, que parece esperar por alguém paciente.",
+    color: "#3b2466",
+    art: "key",
+    secret: true,
+    pages: [
+      {
+        text: "Nem toda porta tem maçaneta. Algumas esperam que alguém leia até o fim, com paciência, e só então se lembram de existir.",
+        art: "key",
+      },
+      {
+        text: "Quando o último livro for fechado, procure do lado esquerdo do salão, rumo ao palco do fundo, onde o ar fica um pouco mais frio.",
+      },
+      {
+        text: "Do outro lado há uma sala sem teto, onde as estrelas fazem o papel de lustres e o tempo anda mais devagar.",
+      },
+      {
+        text: "Não toque no que brilha demais. Apenas olhe para cima e agradeça. Esta é a única regra da casa.",
       },
     ],
   },

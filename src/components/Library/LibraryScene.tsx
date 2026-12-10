@@ -29,6 +29,11 @@ import ZoneGroup from "../World/ZoneGroup";
 import ZoneEnvironment from "../World/ZoneEnvironment";
 import PortalManager from "../World/PortalManager";
 import Portal from "../World/Portal";
+import SecretManager from "../World/SecretManager";
+import SecretGate from "../World/SecretGate";
+import SecretRoom from "../World/SecretRoom";
+import SecretColliders from "../World/SecretColliders";
+import Toast from "../UI/Toast";
 import Forest, { Sky } from "../Forest/Forest";
 import ForestColliders from "../Forest/ForestColliders";
 import { LIBRARY_PORTAL } from "../World/constants";
@@ -79,6 +84,8 @@ export default function LibraryScene() {
           <Chandelier position={[0, 13, 2]} />
           <Chandelier position={[0, 13, 14]} />
           <Portal position={[0, 0, LIBRARY_PORTAL.z]} />
+          {/* Portal secreto: só aparece depois de ler o livro secreto até o fim */}
+          <SecretGate />
         </ZoneGroup>
 
         {/* Floresta encantada (a 400 m dali): só é desenhada quando o visitante está nela */}
@@ -87,7 +94,13 @@ export default function LibraryScene() {
           <Sky />
         </ZoneGroup>
 
+        {/* Sala secreta (a -400 m): observatório sob as estrelas */}
+        <ZoneGroup zone="secret">
+          <SecretRoom />
+        </ZoneGroup>
+
         <BookInteraction />
+        <SecretManager />
         <AudioManager />
         <PortalManager />
         <QualityControls />
@@ -99,6 +112,7 @@ export default function LibraryScene() {
           <Physics gravity={[0, 0, 0]} colliders={false} debug={DEBUG_PHYSICS}>
             <Colliders />
             <ForestColliders />
+            <SecretColliders />
             <Player />
           </Physics>
         </Suspense>
@@ -112,6 +126,7 @@ export default function LibraryScene() {
       <BookReader />
       <SoundHint />
       <FadeOverlay />
+      <Toast />
       <StatsPanel />
     </div>
   );

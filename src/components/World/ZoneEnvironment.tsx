@@ -10,6 +10,7 @@ import { worldStore, type Zone } from "./worldStore";
 // preta nesse momento, por causa do fade, então a troca não aparece).
 const LOOKS: Record<Zone, { bg: string; fogNear: number; fogFar: number; sky: string; ground: string; intensity: number }> = {
   library: { bg: "#0a1220", fogNear: 22, fogFar: 80, sky: "#6f94e0", ground: "#4a2e18", intensity: LIGHTING.hemisphere },
+  secret: { bg: "#080720", fogNear: 14, fogFar: 60, sky: "#6a5ad0", ground: "#1a1030", intensity: 0.55 },
   forest: { bg: "#071426", fogNear: 6, fogFar: 56, sky: "#2a5a8a", ground: "#0c1a22", intensity: 0.6 },
 };
 

@@ -102,9 +102,9 @@ export type ShelfSlot = {
   normal: [number, number]; // para onde a lombada aponta (para o salão)
 };
 
-// Onde ficam os 12 livros: nas duas paredes laterais do térreo, nas prateleiras 2 e 3
+// Onde ficam os 12 livros (mais o secreto, logo abaixo): nas duas paredes laterais do térreo, nas prateleiras 2 e 3
 // (altura de olhos), 3 livros por prateleira. `u` é a posição ao longo da parede (z).
-const PICKS = [0, 1].flatMap((wall) =>
+const PICKS: { wall: number; row: number; u: number; id: number }[] = [0, 1].flatMap((wall) =>
   [
     { row: 2, us: [-12, -2, 8] },
     { row: 3, us: [-7, 3, 13] },
@@ -112,6 +112,9 @@ const PICKS = [0, 1].flatMap((wall) =>
     us.map((u, k) => ({ wall, row, u, id: wall * 6 + ri * 3 + k })),
   ),
 );
+
+// Livro secreto (id 12): parede direita, prateleira 4 (acima da altura dos olhos), discreto.
+PICKS.push({ wall: 1, row: 4, u: -5, id: 12 });
 
 type Pick = { id: number; row: number; u: number };
 type Spec = Wall & {

@@ -30,17 +30,26 @@ export default function ProgressManager() {
     saved.current = loadProgress();
     const s = saved.current;
     if (s.read) bookStore.hydrate(s.read);
+    if (s.secret) worldStore.set({ secret: true });
     if (s.sound !== undefined) soundStore.set({ enabled: s.sound });
     if (s.quality) qualityStore.hydrate(s.quality);
 
     // Qualquer mudança nesses estados é gravada na hora
     let lastRead = bookStore.get().read;
+    let lastSecret = worldStore.get().secret;
     const unsubs = [
       bookStore.subscribe(() => {
         const read = bookStore.get().read;
         if (read !== lastRead) {
           lastRead = read;
           saveProgress({ read });
+        }
+      }),
+      worldStore.subscribe(() => {
+        const secret = worldStore.get().secret;
+        if (secret !== lastSecret) {
+          lastSecret = secret;
+          saveProgress({ secret });
         }
       }),
       soundStore.subscribe(() => saveProgress({ sound: soundStore.get().enabled })),

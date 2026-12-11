@@ -5,6 +5,8 @@
 // O "id" é a posição do livro nas estantes (0 a 11, ver Bookshelves.tsx).
 // O livro 12 é o livro secreto (SECRET_BOOK_ID).
 
+import { LMS_BOOKS, type Genre } from "./lmsBooks";
+
 export type ArtKind = "tree" | "stars" | "compass" | "waves" | "bridge" | "key" | "gear" | "quill";
 
 export type BookPage = { text: string; art?: ArtKind };
@@ -343,3 +345,53 @@ export const BOOKS: BookData[] = [
     ],
   },
 ];
+
+// ---------------------------------------------------------------------------------------------
+// Livros do lms-project (ids 13 em diante): gerados a partir de lmsBooks.ts.
+// Cada um tem 4 páginas: resumo, sobre o autor/obra, ficha e uma despedida da estante.
+// ---------------------------------------------------------------------------------------------
+const ART_BY_GENRE: Record<Genre, ArtKind> = {
+  Ficção: "quill",
+  Romance: "waves",
+  Aventura: "compass",
+  Fantasia: "stars",
+  Poesia: "waves",
+  História: "bridge",
+  Biografia: "quill",
+  Filosofia: "tree",
+  Ciência: "stars",
+  Arte: "tree",
+  Programação: "gear",
+};
+
+const CLOSING: Record<Genre, string> = {
+  Ficção: "Se gostou desta história, as outras desta baia levam a países e épocas bem diferentes.",
+  Romance: "Amores de épocas e lugares distantes moram nesta estante. Escolha o próximo com calma.",
+  Aventura: "Mapas, bandos e estradas: mais aventuras esperam nas prateleiras ao lado.",
+  Fantasia: "Entre épicos e lendas, a imaginação ganha asas. Há mais por aqui.",
+  Poesia: "Poesia se lê devagar, em voz baixa. Volte a este livro quando quiser.",
+  História: "O passado tem muitas versões. Compare esta com as outras desta estante.",
+  Biografia: "Toda vida conta uma história. Veja o que as outras estantes guardam.",
+  Filosofia: "Boas perguntas valem mais que respostas rápidas. Continue perguntando.",
+  Ciência: "A curiosidade é o melhor telescópio. Há mais para descobrir logo ao lado.",
+  Arte: "Olhar também se aprende. Passe os olhos pelas outras obras desta baia.",
+  Programação: "Código bom é escrito para pessoas. Releia e pratique um pouco a cada dia.",
+};
+
+// Cores de capa (variam de livro para livro, mas sempre escuras e discretas)
+const COVER_COLORS = ["#6a1f2b", "#1f3b2c", "#14264a", "#4a2c18", "#5c3a5e", "#2a3a4a", "#7a2433", "#2c4a38", "#1f3a6a", "#6b4426"];
+
+LMS_BOOKS.forEach(([title, author, country, genre, year, blurb, about], i) => {
+  const art = ART_BY_GENRE[genre];
+  const ficha = `Autor: ${author}\nGênero: ${genre}\nPaís: ${country}${year ? ` · Ano: ${year}` : ""}`;
+  BOOKS.push({
+    id: 13 + i,
+    title,
+    author,
+    section: genre,
+    description: blurb,
+    color: COVER_COLORS[(i * 7) % COVER_COLORS.length],
+    art,
+    pages: [{ text: blurb, art }, { text: about }, { text: ficha }, { text: CLOSING[genre] }],
+  });
+});

@@ -76,3 +76,9 @@ Pensado para um PC modesto (GTX 1650, 8 GB de RAM):
 
 Livros escondidos e passagens secretas, mais livros e seções, hera e arcos góticos no
 salão, sons de ambiente da floresta, mais zonas ligadas por portais.
+
+## Acervo e categorias
+
+- Há **88 livros que podem ser lidos** nas estantes do térreo (paredes laterais). Os 12 primeiros e o livro secreto são originais deste projeto; os outros 75 vêm do catálogo do projeto `lms-project`, com resumos escritos aqui (nada é copiado dos livros).
+- Cada categoria (Ficção, Romance, História…) tem uma **baia** própria com uma **placa dourada** pendurada em cima. Prateleiras 1 a 4 guardam os livros lidos; o livro secreto fica uma prateleira acima.
+- Para acrescentar um livro: adicione uma linha em `src/data/lmsBooks.ts`. As estantes e as placas se reorganizam sozinhas (`src/components/Library/shelfLayout.ts`).

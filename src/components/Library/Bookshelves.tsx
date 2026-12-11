@@ -4,6 +4,8 @@ import { useMemo } from "react";
 import { Instanced, type Placement } from "./Instanced";
 import { mulberry32 } from "./textures";
 import { GALLERY, HALL } from "./constants";
+import { SIDE_WALL, buildLayout } from "./shelfLayout";
+import ShelfSigns from "./shelfSigns";
 
 // Estantes com livros. Cada "trecho" de estante é descrito por um segmento de parede
 // e gerado por uma função só: serve para as paredes retas e também para as
@@ -59,8 +61,8 @@ type Wall = {
 
 export const WALLS: Wall[] = [
   // Paredes laterais (u = coordenada z)
-  { origin: [-HW, 0], along: [0, 1], normal: [1, 0], from: -16.3, to: 16.3 },
-  { origin: [HW, 0], along: [0, 1], normal: [-1, 0], from: -16.3, to: 16.3 },
+  { origin: [-HW, 0], along: [0, 1], normal: [1, 0], from: SIDE_WALL.from, to: SIDE_WALL.to },
+  { origin: [HW, 0], along: [0, 1], normal: [-1, 0], from: SIDE_WALL.from, to: SIDE_WALL.to },
   // Parede do fundo: dos dois lados do vitral (u = coordenada x)
   { origin: [0, -HL], along: [1, 0], normal: [0, 1], from: 6, to: 8.5 },
   { origin: [0, -HL], along: [1, 0], normal: [0, 1], from: -8.5, to: -6 },
@@ -102,19 +104,11 @@ export type ShelfSlot = {
   normal: [number, number]; // para onde a lombada aponta (para o salão)
 };
 
-// Onde ficam os 12 livros (mais o secreto, logo abaixo): nas duas paredes laterais do térreo, nas prateleiras 2 e 3
-// (altura de olhos), 3 livros por prateleira. `u` é a posição ao longo da parede (z).
-const PICKS: { wall: number; row: number; u: number; id: number }[] = [0, 1].flatMap((wall) =>
-  [
-    { row: 2, us: [-12, -2, 8] },
-    { row: 3, us: [-7, 3, 13] },
-  ].flatMap(({ row, us }, ri) =>
-    us.map((u, k) => ({ wall, row, u, id: wall * 6 + ri * 3 + k })),
-  ),
-);
-
-// Livro secreto (id 12): parede direita, prateleira 4 (acima da altura dos olhos), discreto.
-PICKS.push({ wall: 1, row: 4, u: -5, id: 12 });
+// Onde ficam os livros que podem ser lidos e as placas das categorias: ver shelfLayout.ts.
+// (Cada categoria tem uma baia nas paredes laterais do térreo, com a placa por cima.)
+const LAYOUT = buildLayout();
+const PICKS = LAYOUT.picks;
+export const SHELF_SIGNS = LAYOUT.signs;
 
 type Pick = { id: number; row: number; u: number };
 type Spec = Wall & {
@@ -272,6 +266,8 @@ export default function Bookshelves() {
         <boxGeometry args={[1, 1, 1]} />
         <meshStandardMaterial roughness={0.75} />
       </Instanced>
+      {/* Placas com o nome de cada categoria */}
+      <ShelfSigns signs={SHELF_SIGNS} walls={WALLS} depth={SHELF_DEPTH} />
     </group>
   );
 }

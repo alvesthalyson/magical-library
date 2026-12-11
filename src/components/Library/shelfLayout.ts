@@ -18,7 +18,7 @@ export const READ_ROWS = [1, 2, 3, 4] as const; // prateleiras com livros que po
 export const SECRET_ROW = 5; // o livro secreto fica uma prateleira acima
 
 export const SECTION_ORDER = [
-  "Ficção", "Romance", "Aventura", "Fantasia", "Poesia", "História",
+  "Ficção", "Romance", "Aventura", "Mistério", "Fantasia", "Poesia", "História",
   "Biografia", "Filosofia", "Ciência", "Arte", "Programação",
 ];
 

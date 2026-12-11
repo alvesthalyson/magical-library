@@ -5,7 +5,7 @@
 
 export type Genre =
   | "Ficção" | "Romance" | "Aventura" | "Fantasia" | "Poesia" | "História"
-  | "Biografia" | "Filosofia" | "Ciência" | "Arte" | "Programação";
+  | "Biografia" | "Filosofia" | "Ciência" | "Arte" | "Programação" | "Mistério";
 
 // [título, autor, país, gênero, ano (0 = não informado), resumo, sobre o autor/obra]
 export type LmsEntry = [string, string, string, Genre, number, string, string];

@@ -1,6 +1,6 @@
 "use client";
 
-import type { CSSProperties } from "react";
+import { useEffect, type CSSProperties } from "react";
 import { BOOKS, LEAVES } from "../../data/books";
 import { bookStore, useBookState } from "../Books/bookStore";
 
@@ -9,12 +9,27 @@ import { bookStore, useBookState } from "../Books/bookStore";
 // para que um clique acidental não "prenda" o mouse de novo no meio da leitura.
 export default function BookReader() {
   const s = useBookState();
+
+  // R reserva (ou cancela a reserva) do livro aberto
+  useEffect(() => {
+    if (s.phase !== "reading") return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.code === "KeyR" && !e.repeat) {
+        const id = bookStore.get().activeId;
+        if (id !== null) bookStore.toggleReserve(id);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [s.phase]);
+
   if (s.phase === "idle" || s.activeId === null) return null;
 
   const book = BOOKS[s.activeId];
   const closing = s.phase === "closing";
   const reading = s.phase === "reading";
   const spreads = LEAVES + 1;
+  const reserved = s.reserved.includes(book.id);
 
   const font: CSSProperties = { fontFamily: "Georgia, 'Times New Roman', serif", color: "#f3e3c0" };
   const button = (enabled: boolean): CSSProperties => ({
@@ -60,7 +75,7 @@ export default function BookReader() {
 
       {/* Marca de versão da leitura (para conferir que a branch está atualizada) */}
       <div style={{ position: "absolute", right: "1rem", bottom: "0.6rem", fontSize: "0.7rem", opacity: 0.4 }}>
-        leitura v2 · {s.phase}
+        leitura v3 · {s.phase}
       </div>
 
       {/* Fechar */}
@@ -70,6 +85,23 @@ export default function BookReader() {
       >
         Fechar <span style={{ opacity: 0.6 }}>(Esc)</span>
       </button>
+
+      {/* Reservar: depois de ler a sinopse, o visitante pode reservar o livro */}
+      <div style={{ position: "absolute", bottom: "4.6rem", left: 0, right: 0, display: "flex", justifyContent: "center" }}>
+        <button
+          style={{
+            ...button(reading),
+            padding: "0.6rem 1.5rem",
+            background: reserved ? "rgba(30,90,60,0.85)" : "rgba(90,60,10,0.8)",
+            border: `1px solid ${reserved ? "#6fe3a1" : "#f0cd7a"}`,
+            textShadow: "0 1px 4px #000",
+          }}
+          disabled={!reading}
+          onClick={() => bookStore.toggleReserve(book.id)}
+        >
+          {reserved ? "★ Reservado · cancelar" : "☆ Reservar este livro"} <span style={{ opacity: 0.6 }}>(R)</span>
+        </button>
+      </div>
 
       {/* Virar páginas */}
       <div

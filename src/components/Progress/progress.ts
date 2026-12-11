@@ -7,6 +7,7 @@ const KEY = "livraria-magica:v1";
 
 export type Saved = {
   read?: number[]; // ids dos livros já lidos
+  reserved?: number[]; // ids dos livros reservados
   secret?: boolean; // o portal secreto já foi aberto?
   sound?: boolean;
   quality?: { auto: boolean; level: QualityLevel };
@@ -20,7 +21,8 @@ export function sanitize(raw: unknown): Saved {
   const out: Saved = {};
   if (typeof raw !== "object" || raw === null) return out;
   const r = raw as Record<string, unknown>;
-  if (Array.isArray(r.read)) out.read = r.read.filter((n): n is number => Number.isInteger(n) && n >= 0 && n < 100);
+  if (Array.isArray(r.read)) out.read = r.read.filter((n): n is number => Number.isInteger(n) && n >= 0 && n < 1000);
+  if (Array.isArray(r.reserved)) out.reserved = r.reserved.filter((n): n is number => Number.isInteger(n) && n >= 0 && n < 1000);
   if (typeof r.secret === "boolean") out.secret = r.secret;
   if (typeof r.sound === "boolean") out.sound = r.sound;
   const q = r.quality as { auto?: unknown; level?: unknown } | undefined;

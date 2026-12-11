@@ -77,8 +77,9 @@ Pensado para um PC modesto (GTX 1650, 8 GB de RAM):
 Livros escondidos e passagens secretas, mais livros e seções, hera e arcos góticos no
 salão, sons de ambiente da floresta, mais zonas ligadas por portais.
 
-## Acervo e categorias
+## Acervo, categorias e reservas
 
-- Há **137 livros que podem ser lidos** nas estantes do térreo (paredes laterais). Os 12 primeiros e o livro secreto são originais deste projeto; 75 vêm do catálogo do projeto `lms-project` e 49 são clássicos universais, todos com resumos escritos aqui (nada é copiado dos livros).
-- Cada categoria (Ficção, Romance, História…) tem uma **baia** própria com uma **placa dourada** pendurada em cima. Prateleiras 1 a 4 guardam os livros lidos; o livro secreto fica uma prateleira acima.
-- Para acrescentar um livro: adicione uma linha em `src/data/lmsBooks.ts` (ou `classicos.ts`). As estantes e as placas se reorganizam sozinhas (`src/components/Library/shelfLayout.ts`).
+- Há **206 livros que podem ser lidos** nas estantes do térreo (paredes laterais). Os 12 primeiros e o livro secreto são originais deste projeto; os outros vêm do catálogo do projeto `lms-project` e de listas de clássicos (`src/data/lmsBooks.ts`, `classicos.ts`, `acervoExtra.ts`), todos com resumos escritos aqui (nada é copiado dos livros).
+- Cada categoria (Ficção, Romance, História…) tem uma **baia** própria com uma **placa dourada** por cima. Cada compartimento guarda até 3 livros legíveis por prateleira (prateleiras 1 a 4). Livros legíveis têm uma **aura**: dourada (novo), azul (já lido), verde (reservado) e violeta (o livro secreto, na baia "Segredos", perto da entrada).
+- **Reservas:** dentro de um livro, o botão "Reservar este livro" (ou a tecla **R**) reserva ou cancela. Fora da leitura, **R** abre o painel "Minhas reservas" (cancelar e copiar a lista). As reservas ficam salvas no navegador.
+- Para acrescentar um livro: adicione uma linha em um dos arquivos de `src/data`. As estantes e as placas se reorganizam sozinhas (`src/components/Library/shelfLayout.ts`).

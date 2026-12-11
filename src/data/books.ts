@@ -7,6 +7,7 @@
 
 import { LMS_BOOKS, type Genre } from "./lmsBooks";
 import { CLASSICOS } from "./classicos";
+import { EXTRAS } from "./acervoExtra";
 
 export type ArtKind = "tree" | "stars" | "compass" | "waves" | "bridge" | "key" | "gear" | "quill";
 
@@ -384,7 +385,7 @@ const CLOSING: Record<Genre, string> = {
 // Cores de capa (variam de livro para livro, mas sempre escuras e discretas)
 const COVER_COLORS = ["#6a1f2b", "#1f3b2c", "#14264a", "#4a2c18", "#5c3a5e", "#2a3a4a", "#7a2433", "#2c4a38", "#1f3a6a", "#6b4426"];
 
-[...LMS_BOOKS, ...CLASSICOS].forEach(([title, author, country, genre, year, blurb, about], i) => {
+[...LMS_BOOKS, ...CLASSICOS, ...EXTRAS].forEach(([title, author, country, genre, year, blurb, about], i) => {
   const art = ART_BY_GENRE[genre];
   const ficha = `Autor: ${author}\nGênero: ${genre}\nPaís: ${country}${year ? ` · Ano: ${year}` : ""}`;
   BOOKS.push({

@@ -32,7 +32,7 @@ export default function SoundHint() {
       }}
     >
       M · som {sound.enabled ? "ligado" : "desligado"} &nbsp;·&nbsp; Q · qualidade &nbsp;·&nbsp; P · desempenho
-      &nbsp;·&nbsp; Livros lidos: {book.read.length}/{BOOKS.length}
+      &nbsp;·&nbsp; R · reservas ({book.reserved.length}) &nbsp;·&nbsp; Livros lidos: {book.read.length}/{BOOKS.length}
     </div>
   );
 }

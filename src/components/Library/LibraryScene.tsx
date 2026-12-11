@@ -34,6 +34,7 @@ import SecretGate from "../World/SecretGate";
 import SecretRoom from "../World/SecretRoom";
 import SecretColliders from "../World/SecretColliders";
 import Toast from "../UI/Toast";
+import ReservationsPanel from "../UI/ReservationsPanel";
 import Forest, { Sky } from "../Forest/Forest";
 import ForestColliders from "../Forest/ForestColliders";
 import { LIBRARY_PORTAL } from "../World/constants";
@@ -127,6 +128,7 @@ export default function LibraryScene() {
       <SoundHint />
       <FadeOverlay />
       <Toast />
+      <ReservationsPanel />
       <StatsPanel />
     </div>
   );

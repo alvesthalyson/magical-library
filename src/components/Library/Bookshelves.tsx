@@ -143,6 +143,8 @@ function buildShelves(w: Spec, out: Built) {
   const length = w.to - w.from;
   const mid = (w.from + w.to) / 2;
   const height = w.rows * w.rowH;
+  // chance de uma posição receber um livro de enfeite
+  const fillerKeep = (row: number) => (w.picks && w.picks.length > 0 && row >= 1 && row <= 4 ? 0.3 : 0.6);
 
   // Painel de fundo
   const [bx, bz] = at(mid, 0.025);
@@ -202,6 +204,13 @@ function buildShelves(w: Spec, out: Built) {
       const hRand = (w.rowH - 0.06) * (0.62 + rand() * 0.36); // altura varia entre livros
       const dRand = (w.depth - 0.08) * (0.7 + rand() * 0.28); // profundidade também
       const color = BOOK_COLORS[Math.floor(rand() * BOOK_COLORS.length)];
+
+      // Livros de enfeite: só uma parte das posições recebe livro. Nas fileiras dos livros
+      // legíveis (1 a 4) sobram poucos, para os legíveis se destacarem.
+      if (!pick && rand() > fillerKeep(r)) {
+        u += t + 0.002;
+        continue;
+      }
 
       if (pick) {
         todo.shift();

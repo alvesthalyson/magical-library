@@ -5,7 +5,7 @@ import { BOOKS, SECRET_BOOK_ID } from "../../data/books";
 //
 // Ideia: cada parede lateral é dividida em "compartimentos" (colunas de 1,2 m entre duas
 // divisórias). Cada categoria ocupa uma "baia" de colunas vizinhas, e dentro dela os livros
-// ficam um por compartimento, nas prateleiras 1 a 4 (da altura da cintura até um pouco acima
+// ficam até 3 por compartimento, nas prateleiras 1 a 4 (da altura da cintura até um pouco acima
 // dos olhos). Em cima de cada baia pendura-se uma placa com o nome da categoria.
 
 export const SIDE_WALL = { from: -16.3, to: 16.3 }; // trecho de estante das paredes laterais (z)
@@ -15,7 +15,8 @@ export const COL_W = (SIDE_WALL.to - SIDE_WALL.from) / COMPARTMENTS;
 const FIRST_COL = 1; // deixa as pontas livres (perto dos cantos)
 const LAST_COL = COMPARTMENTS - 2;
 export const READ_ROWS = [1, 2, 3, 4] as const; // prateleiras com livros que podem ser lidos
-export const SECRET_ROW = 5; // o livro secreto fica uma prateleira acima
+export const CELL_OFFSETS = [0.3, 0.42, 0.54]; // onde cada um dos 3 livros fica dentro do compartimento (m)
+export const SECRET_ROW = 3; // o livro secreto fica na altura dos olhos, em uma baia só dele
 
 export const SECTION_ORDER = [
   "Ficção", "Romance", "Aventura", "Mistério", "Fantasia", "Poesia", "História",
@@ -36,7 +37,7 @@ export function buildLayout(books: { id: number; section: string }[] = BOOKS, se
   );
   const groups = names.map((label) => {
     const ids = regular.filter((b) => b.section === label).map((b) => b.id).sort((a, b) => a - b);
-    return { label, ids, cols: Math.max(2, Math.ceil(ids.length / READ_ROWS.length)) };
+    return { label, ids, cols: Math.max(2, Math.ceil(ids.length / (READ_ROWS.length * CELL_OFFSETS.length))) };
   });
 
   const total = groups.reduce((n, g) => n + g.cols, 0);
@@ -55,8 +56,10 @@ export function buildLayout(books: { id: number; section: string }[] = BOOKS, se
     let k = 0;
     for (let c = col; c < col + g.cols; c++) {
       for (const row of READ_ROWS) {
-        if (k >= g.ids.length) break;
-        picks.push({ id: g.ids[k++], wall, row, u: colStart(c) + 0.5 });
+        for (const off of CELL_OFFSETS) {
+          if (k >= g.ids.length) break;
+          picks.push({ id: g.ids[k++], wall, row, u: colStart(c) + off });
+        }
       }
     }
     signs.push({ wall, u: colStart(col) + (g.cols * COL_W) / 2, width: g.cols * COL_W - 0.14, label: g.label });
@@ -64,9 +67,12 @@ export function buildLayout(books: { id: number; section: string }[] = BOOKS, se
     used += g.cols;
   }
 
-  // Livro secreto: parede direita, uma prateleira acima dos outros, perto de u = -5
-  const sc = Math.round((-5 - SIDE_WALL.from) / COL_W - 0.5);
-  picks.push({ id: secretId, wall: 1, row: SECRET_ROW, u: colStart(sc) + 0.5 });
+  // Livro secreto: baia própria, com placa, no fim da parede direita (perto da entrada do salão)
+  const secretCol = LAST_COL - 1;
+  if (wall !== 1 || col > secretCol) throw new Error("Sem espaço para a baia dos Segredos");
+  const secret = books.find((b) => b.id === secretId);
+  picks.push({ id: secretId, wall: 1, row: SECRET_ROW, u: colStart(secretCol) + CELL_OFFSETS[1] });
+  signs.push({ wall: 1, u: colStart(secretCol) + COL_W, width: 2 * COL_W - 0.14, label: secret?.section ?? "Segredos" });
 
   return { picks, signs };
 }

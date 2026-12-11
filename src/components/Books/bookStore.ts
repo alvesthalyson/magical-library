@@ -20,9 +20,10 @@ export type BookState = {
   turned: number; // quantas folhas já foram viradas (0 a LEAVES)
   relock: boolean; // ao terminar de fechar, prender o mouse de novo?
   read: number[]; // ids dos livros já abertos alguma vez (salvo no navegador)
+  reserved: number[]; // ids dos livros reservados pelo visitante (salvo no navegador)
 };
 
-let state: BookState = { focusedId: null, activeId: null, phase: "idle", turned: 0, relock: false, read: [] };
+let state: BookState = { focusedId: null, activeId: null, phase: "idle", turned: 0, relock: false, read: [], reserved: [] };
 const listeners = new Set<() => void>();
 
 function set(patch: Partial<BookState>) {
@@ -54,6 +55,13 @@ export const bookStore = {
   },
   hydrate(read: number[]) {
     set({ read: Array.from(new Set([...state.read, ...read])) });
+  },
+  hydrateReserved(ids: number[]) {
+    set({ reserved: Array.from(new Set([...state.reserved, ...ids])) });
+  },
+  /** Reserva o livro; se já estava reservado, cancela a reserva. */
+  toggleReserve(id: number) {
+    set({ reserved: state.reserved.includes(id) ? state.reserved.filter((r) => r !== id) : [...state.reserved, id] });
   },
   startReading() {
     if (state.phase === "opening") set({ phase: "reading" });

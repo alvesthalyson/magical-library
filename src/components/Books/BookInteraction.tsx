@@ -1,5 +1,6 @@
 "use client";
 
+import BookHalos from "./BookHalos";
 import { useEffect, useMemo, useRef } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
@@ -372,6 +373,9 @@ export default function BookInteraction() {
           />
         </group>
       ))}
+
+      {/* Aura em todos os livros que podem ser lidos (dourada = novo, azul = já lido) */}
+      <BookHalos poses={poses} />
 
       <mesh ref={glow} geometry={resources.glowGeo} material={resources.glowMat} visible={false} />
 

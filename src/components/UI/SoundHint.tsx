@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useBookState } from "../Books/bookStore";
 import { useSoundState } from "../Audio/soundStore";
+import { BOOKS } from "../../data/books";
 
 // Lembrete discreto no canto da tela: tecla M liga/desliga o som.
 export default function SoundHint() {
@@ -31,6 +32,7 @@ export default function SoundHint() {
       }}
     >
       M · som {sound.enabled ? "ligado" : "desligado"} &nbsp;·&nbsp; Q · qualidade &nbsp;·&nbsp; P · desempenho
+      &nbsp;·&nbsp; Livros lidos: {book.read.length}/{BOOKS.length}
     </div>
   );
 }

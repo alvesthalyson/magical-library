@@ -130,7 +130,7 @@ export const CLASSICOS: LmsEntry[] = [
   ["O Diário de Anne Frank", "Anne Frank", "Países Baixos", "Biografia", 1947,
     "Uma menina judia escreve em seu diário durante os dois anos em que se escondeu dos nazistas, em Amsterdã.",
     "Anne Frank nasceu na Alemanha e começou o diário aos 13 anos."],
-  ["Meditações", "Marco Aurélio", "Roma antiga", "Filosofia", 0,
+  ["Meditações", "Marco Aurélio", "Itália", "Filosofia", 0,
     "Notas pessoais de um imperador romano sobre dever, serenidade e aceitar o que não se pode controlar.",
     "Foram escritas para si mesmo, sem intenção de publicar."],
   ["O Príncipe", "Nicolau Maquiavel", "Itália", "Filosofia", 1532,

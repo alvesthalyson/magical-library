@@ -12,7 +12,6 @@ import FloorDecor from "./FloorDecor";
 import Furniture from "./Furniture";
 import Bookshelves from "./Bookshelves";
 import Staircase from "./Staircase";
-import Armillary from "./Armillary";
 import Colliders from "./Colliders";
 import Player from "../Player/Player";
 import BookInteraction from "../Books/BookInteraction";
@@ -34,6 +33,11 @@ import SecretGate from "../World/SecretGate";
 import SecretRoom from "../World/SecretRoom";
 import SecretColliders from "../World/SecretColliders";
 import Toast from "../UI/Toast";
+import StationManager from "../World/StationManager";
+import EarthGlobe from "./EarthGlobe";
+import StationPrompt from "../UI/StationPrompt";
+import GlobePanel from "../UI/GlobePanel";
+import ConstellationPanel from "../UI/ConstellationPanel";
 import ReservationsPanel from "../UI/ReservationsPanel";
 import Forest, { Sky } from "../Forest/Forest";
 import ForestColliders from "../Forest/ForestColliders";
@@ -79,7 +83,8 @@ export default function LibraryScene() {
           <Sconces />
           <Particles count={Math.round(ATMOSPHERE.dust * quality.particles)} />
           <Staircase />
-          <Armillary position={[0, 0, 0]} />
+          {/* Globo terrestre no centro do salão: chegando perto, abre o painel dos países */}
+          <EarthGlobe position={[0, 0, 0]} />
           {/* Três lustres ao longo do salão (cada um traz uma luz dourada) */}
           <Chandelier position={[0, 13, -10]} />
           <Chandelier position={[0, 13, 2]} />
@@ -102,6 +107,7 @@ export default function LibraryScene() {
 
         <BookInteraction />
         <SecretManager />
+        <StationManager />
         <AudioManager />
         <PortalManager />
         <QualityControls />
@@ -128,6 +134,9 @@ export default function LibraryScene() {
       <SoundHint />
       <FadeOverlay />
       <Toast />
+      <StationPrompt />
+      <GlobePanel />
+      <ConstellationPanel />
       <ReservationsPanel />
       <StatsPanel />
     </div>

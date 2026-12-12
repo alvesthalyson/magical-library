@@ -22,6 +22,7 @@ export type BookData = {
   color: string; // cor da capa e da lombada
   art: ArtKind; // ilustração da capa e da folha de rosto
   pages: [BookPage, BookPage, BookPage, BookPage]; // 4 páginas de texto
+  country?: string; // país de origem (usado pelo globo)
   secret?: boolean; // livro escondido: brilha de leve na estante e, lido até o fim, abre o portal secreto
 };
 
@@ -393,6 +394,7 @@ const COVER_COLORS = ["#6a1f2b", "#1f3b2c", "#14264a", "#4a2c18", "#5c3a5e", "#2
     title,
     author,
     section: genre,
+    country,
     description: blurb,
     color: COVER_COLORS[(i * 7) % COVER_COLORS.length],
     art,

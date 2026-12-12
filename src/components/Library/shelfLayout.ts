@@ -67,12 +67,11 @@ export function buildLayout(books: { id: number; section: string }[] = BOOKS, se
     used += g.cols;
   }
 
-  // Livro secreto: baia própria, com placa, no fim da parede direita (perto da entrada do salão)
+  // Livro secreto: um canto só dele, sem placa, no fim da parede direita (perto da entrada do salão)
   const secretCol = LAST_COL - 1;
   if (wall !== 1 || col > secretCol) throw new Error("Sem espaço para a baia dos Segredos");
-  const secret = books.find((b) => b.id === secretId);
   picks.push({ id: secretId, wall: 1, row: SECRET_ROW, u: colStart(secretCol) + CELL_OFFSETS[1] });
-  signs.push({ wall: 1, u: colStart(secretCol) + COL_W, width: 2 * COL_W - 0.14, label: secret?.section ?? "Segredos" });
+  // (sem placa: o livro é reconhecido pela aura violeta)
 
   return { picks, signs };
 }

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useBookState } from "../Books/bookStore";
+import { useStationState } from "../World/stationStore";
 
 // Tela de boas-vindas. Aparece enquanto o mouse NÃO está preso à cena
 // (no início e depois de apertar ESC) e some assim que o visitante clica para entrar.
@@ -12,6 +13,7 @@ export default function Instructions() {
   const [locked, setLocked] = useState(false);
   const [entered, setEntered] = useState(false); // já entrou alguma vez?
   const book = useBookState();
+  const station = useStationState();
 
   useEffect(() => {
     const onChange = () => {
@@ -24,7 +26,7 @@ export default function Instructions() {
   }, []);
 
   // Durante a leitura quem fala é o BookReader
-  if (locked || book.phase !== "idle") return null;
+  if (locked || book.phase !== "idle" || station.open) return null;
 
   const key = {
     display: "inline-block",

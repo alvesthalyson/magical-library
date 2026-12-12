@@ -7,6 +7,7 @@ import Particles from "../Atmosphere/Particles";
 import { createRuneTexture } from "../Forest/forestTextures";
 import { useQuality } from "../Quality/qualityStore";
 import Portal from "./Portal";
+import ConstellationHologram from "./ConstellationHologram";
 import { PEDESTALS } from "./secretData";
 import { createStarTexture } from "./secretTextures";
 import { SECRET_ROOM } from "./constants";
@@ -81,6 +82,8 @@ export default function SecretRoom() {
 
       {/* astrolábio no centro e pedestais com esferas de luz */}
       <Armillary position={[0, 0, 0]} />
+      {/* Constelação do signo escolhido no painel (tecla E perto do astrolábio) */}
+      <ConstellationHologram position={[0, 4.1, 0]} />
       {PEDESTALS.map((p, i) => (
         <group key={i} position={[p.x, 0, p.z]}>
           <mesh position={[0, 0.55, 0]}>

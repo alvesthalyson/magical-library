@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { stationStore } from "../World/stationStore";
 
 export type Keys = {
   forward: boolean;
@@ -50,7 +51,11 @@ export function useKeys() {
           break;
       }
     };
-    const onDown = (e: KeyboardEvent) => set(e.code, true);
+    // Com um painel aberto (globo, constelações) o teclado é do painel, não do jogador
+    const onDown = (e: KeyboardEvent) => {
+      if (stationStore.get().open) return;
+      set(e.code, true);
+    };
     const onUp = (e: KeyboardEvent) => set(e.code, false);
     // Se a janela perde o foco com uma tecla apertada, o "soltar" nunca chega
     // e o personagem ficaria andando sozinho. Por isso zeramos tudo.

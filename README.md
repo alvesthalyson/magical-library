@@ -83,3 +83,8 @@ salão, sons de ambiente da floresta, mais zonas ligadas por portais.
 - Cada categoria (Ficção, Romance, História…) tem uma **baia** própria com uma **placa dourada** por cima. Cada compartimento guarda até 3 livros legíveis por prateleira (prateleiras 1 a 4). Livros legíveis têm uma **aura**: dourada (novo), azul (já lido), verde (reservado) e violeta (o livro secreto, na baia "Segredos", perto da entrada).
 - **Reservas:** dentro de um livro, o botão "Reservar este livro" (ou a tecla **R**) reserva ou cancela. Fora da leitura, **R** abre o painel "Minhas reservas" (cancelar e copiar a lista). As reservas ficam salvas no navegador.
 - Para acrescentar um livro: adicione uma linha em um dos arquivos de `src/data`. As estantes e as placas se reorganizam sozinhas (`src/components/Library/shelfLayout.ts`).
+
+### Globo dos livros e constelações
+- **Salão central:** o globo terrestre substitui a esfera armilar. Chegue perto (≈2,8 m) e pressione **E** ou clique: o globo se expande, gire-o com o mouse, escolha um país (ponto dourado ou lista), leia a sinopse e reserve.
+- **Observatório (sala secreta):** perto do globo central, **E** ou clique abre o seletor de dia/mês; o holograma mostra a constelação do signo correspondente.
+- A placa "Segredos" foi removida das estantes.

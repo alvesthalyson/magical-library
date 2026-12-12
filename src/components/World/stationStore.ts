@@ -1,0 +1,48 @@
+import { useSyncExternalStore } from "react";
+
+// "Estações" são objetos do cenário que abrem um painel quando o visitante chega perto:
+//   globe = globo terrestre do salão (livros por país)
+//   stars = astrolábio do observatório (constelação do signo)
+// Fica fora do React, como os outros stores: o jogo lê 60 vezes por segundo,
+// o React só é avisado quando algo muda.
+export type Station = "globe" | "stars";
+
+type StationState = {
+  near: Station | null; // estação ao alcance (aparece a dica "E · ...")
+  open: Station | null; // painel aberto
+  sign: number; // signo mostrado no observatório (índice em SIGNS)
+};
+
+let state: StationState = { near: null, open: null, sign: 0 };
+const listeners = new Set<() => void>();
+
+function set(patch: Partial<StationState>) {
+  state = { ...state, ...patch };
+  listeners.forEach((l) => l());
+}
+
+export const stationStore = {
+  get: () => state,
+  subscribe(l: () => void) {
+    listeners.add(l);
+    return () => {
+      listeners.delete(l);
+    };
+  },
+  setNear(near: Station | null) {
+    if (state.near !== near) set({ near });
+  },
+  open(kind: Station) {
+    set({ open: kind });
+  },
+  close() {
+    if (state.open !== null) set({ open: null });
+  },
+  setSign(sign: number) {
+    if (state.sign !== sign) set({ sign });
+  },
+};
+
+export function useStationState() {
+  return useSyncExternalStore(stationStore.subscribe, stationStore.get, stationStore.get);
+}

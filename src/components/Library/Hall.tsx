@@ -2,6 +2,7 @@
 
 import { useMemo } from "react";
 import { createWoodTexture } from "./textures";
+import Ceiling from "./Ceiling";
 import { makeFloorBump, makeMarbleColumn, makeShelfWood, makeStoneWall } from "./realTextures";
 import { Instanced, type Placement } from "./Instanced";
 import { COLUMNS, GALLERY, GALLERY_OPENING, HALL, railSegments } from "./constants";
@@ -23,7 +24,7 @@ function Floor() {
       {/* o plano nasce "em pé"; giramos -90° no eixo X para deitá-lo no chão */}
       <planeGeometry args={[HALL.width, HALL.length]} />
       {/* roughness baixo = brilho de verniz; metalness leve realça os reflexos quentes */}
-      <meshStandardMaterial map={map} bumpMap={bump} bumpScale={0.5} roughness={0.4} metalness={0.15} />
+      <meshStandardMaterial map={map} bumpMap={bump} bumpScale={0.5} roughness={0.5} metalness={0.1} />
     </mesh>
   );
 }
@@ -50,11 +51,6 @@ function Shell() {
           <meshStandardMaterial map={stoneEnd.map} bumpMap={stoneEnd.bump} bumpScale={1.2} roughness={0.9} />
         </mesh>
       ))}
-      {/* Teto: um plano virado para baixo (+90° no X) */}
-      <mesh position={[0, HALL.height, 0]} rotation={[Math.PI / 2, 0, 0]}>
-        <planeGeometry args={[HALL.width, HALL.length]} />
-        <meshStandardMaterial color="#2a1d15" roughness={1} />
-      </mesh>
     </group>
   );
 }
@@ -144,6 +140,7 @@ export default function Hall() {
       <Floor />
       <Shell />
       <Columns />
+      <Ceiling />
       <Beams />
       <Gallery />
     </group>

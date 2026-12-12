@@ -13,7 +13,7 @@ import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment
  *
  * environmentIntensity baixo: queremos um toque de reflexo, sem clarear o salão.
  */
-export default function ProceduralEnv({ intensity = 0.3 }: { intensity?: number }) {
+export default function ProceduralEnv({ intensity = 0.22 }: { intensity?: number }) {
   const gl = useThree((s) => s.gl);
   const scene = useThree((s) => s.scene);
 

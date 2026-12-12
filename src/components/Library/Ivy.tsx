@@ -6,7 +6,7 @@ import { COLUMNS, HALL } from "./constants";
 import { Instanced, type Placement } from "./Instanced";
 import { makeCanvas, mulberry32 } from "./textures";
 
-// Hera subindo pelas colunas. São ~1.400 folhas num único InstancedMesh (1 draw call).
+// Hera cobrindo as colunas de cima a baixo. São ~4.000 folhas num único InstancedMesh (1 draw call).
 // A folha é um desenho de coração com nervuras, com transparência (alphaTest recorta o fundo).
 
 function createLeafTexture() {
@@ -51,27 +51,28 @@ export default function Ivy() {
   const placements = useMemo<Placement[]>(() => {
     const rand = mulberry32(77);
     const list: Placement[] = [];
+    const top = HALL.height - 0.6; // a hera cobre a coluna de cima a baixo
     let col = 0;
     for (const s of [-1, 1]) {
       for (const z of COLUMNS.z) {
         col++;
-        // algumas colunas têm mais hera que outras (e uma ou outra, quase nada)
-        const reach = 2.5 + rand() * 5.5; // até onde a hera sobe (m)
-        const count = Math.round(reach * 14);
-        const phase = rand() * Math.PI * 2;
-        for (let i = 0; i < count; i++) {
-          // a densidade diminui com a altura: mais folhas embaixo
-          const y = 0.2 + Math.pow(rand(), 1.6) * reach;
-          const a = phase + y * 1.7 + (rand() - 0.5) * 1.2; // espiral ao redor da coluna
-          const radius = 0.7 - (0.15 * y) / HALL.height + 0.02; // a coluna afina para cima
-          const size = 0.16 + rand() * 0.14;
-          list.push({
-            position: [s * COLUMNS.x + Math.cos(a) * radius, y, z + Math.sin(a) * radius],
-            // vira para fora da coluna; inclinação e giro aleatórios
-            rotation: [(rand() - 0.5) * 0.9, Math.PI / 2 - a, rand() * Math.PI * 2],
-            scale: size * 2,
-            color: GREENS[(col + i) % GREENS.length],
-          });
+        // 4 fios de hera, cada um em espiral com sua fase; as folhas ficam espaçadas ao longo
+        // do fio, com um pouco de acaso para não parecer carimbo
+        const strands = 4;
+        for (let k = 0; k < strands; k++) {
+          const phase = rand() * Math.PI * 2 + (k * Math.PI * 2) / strands;
+          for (let y = 0.15 + rand() * 0.2; y < top; y += 0.2 + rand() * 0.16) {
+            const a = phase + y * 1.35 + (rand() - 0.5) * 0.9; // espiral ao redor da coluna
+            const radius = 0.7 - (0.15 * y) / HALL.height + 0.02; // a coluna afina para cima
+            const size = 0.17 + rand() * 0.14;
+            list.push({
+              position: [s * COLUMNS.x + Math.cos(a) * radius, y, z + Math.sin(a) * radius],
+              // vira para fora da coluna; inclinação e giro aleatórios
+              rotation: [(rand() - 0.5) * 0.9, Math.PI / 2 - a, rand() * Math.PI * 2],
+              scale: size * 2,
+              color: GREENS[(col + k + list.length) % GREENS.length],
+            });
+          }
         }
       }
     }

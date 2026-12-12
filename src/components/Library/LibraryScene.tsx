@@ -8,6 +8,8 @@ import Hall from "./Hall";
 import MagicWindow from "./MagicWindow";
 import Chandelier from "./Chandelier";
 import Dais from "./Dais";
+import Arches from "./Arches";
+import Ivy from "./Ivy";
 import FloorDecor from "./FloorDecor";
 import Furniture from "./Furniture";
 import Bookshelves from "./Bookshelves";
@@ -79,6 +81,8 @@ export default function LibraryScene() {
           <Hall />
           <MagicWindow />
           <Dais />
+          <Arches />
+          <Ivy />
           <FloorDecor />
           <Furniture />
           <Bookshelves />

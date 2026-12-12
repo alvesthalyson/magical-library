@@ -4,6 +4,7 @@ import { useMemo } from "react";
 import { createStainedGlassTexture } from "./textures";
 import { Instanced, type Placement } from "./Instanced";
 import { HALL, LIGHTING } from "./constants";
+import { makeStoneWall } from "./realTextures";
 
 const RADIUS = 5.5; // vitral maior, como na referência (era 4)
 const BRONZE = "#9a7430";
@@ -14,6 +15,7 @@ const BRONZE = "#9a7430";
  */
 export default function MagicWindow() {
   const glass = useMemo(() => createStainedGlassTexture(), []);
+  const stone = useMemo(() => makeStoneWall(3, 3), []);
 
   // 6 barras compridas atravessando o centro = 12 raios de bronze
   const spokes = useMemo<Placement[]>(
@@ -35,6 +37,23 @@ export default function MagicWindow() {
         <circleGeometry args={[RADIUS, 64]} />
         <meshBasicMaterial map={glass} toneMapped={false} />
       </mesh>
+
+      {/* Moldura de pedra em volta do vitral (anel largo, em relevo sobre a parede) */}
+      <mesh position={[0, 0, 0.01]}>
+        <ringGeometry args={[RADIUS + 0.2, RADIUS + 1.1, 64]} />
+        <meshStandardMaterial map={stone.map} bumpMap={stone.bump} bumpScale={1} color="#b4b6cc" roughness={0.8} />
+      </mesh>
+      <mesh position={[0, 0, 0.12]}>
+        <torusGeometry args={[RADIUS + 1.1, 0.12, 8, 64]} />
+        <meshStandardMaterial color="#8c8ea6" roughness={0.7} />
+      </mesh>
+      {/* Aros de bronze concêntricos (acompanham o chumbo do desenho do vidro) */}
+      {[0.78, 0.55, 0.3].map((k) => (
+        <mesh key={k} position={[0, 0, 0.05]}>
+          <torusGeometry args={[RADIUS * k, 0.05, 8, 64]} />
+          <meshStandardMaterial color={BRONZE} metalness={0.8} roughness={0.35} />
+        </mesh>
+      ))}
 
       {/* Aro externo de bronze */}
       <mesh position={[0, 0, 0.05]}>

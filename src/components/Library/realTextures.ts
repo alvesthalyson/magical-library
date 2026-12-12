@@ -261,6 +261,7 @@ function tiled(p: MapPair, rx: number, ry: number) {
   return toTextures(p, rx, ry);
 }
 export const makeStoneWall = (rx: number, ry: number) => tiled(once("stone", () => drawStone(512, 31)), rx, ry);
+export const makeMarble = (rx: number, ry: number) => tiled(once("marble", () => drawMarble(512, 41)), rx, ry);
 export const makeMarbleColumn = () => tiled(once("marble", () => drawMarble(512, 41)), 1, 5);
 export function makeWeaveBump(rx: number, ry: number) {
   const t = new THREE.CanvasTexture(drawWeave(128));

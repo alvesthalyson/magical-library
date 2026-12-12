@@ -115,3 +115,128 @@ export function createMoonTexture() {
   tex.colorSpace = THREE.SRGBColorSpace;
   return tex;
 }
+
+// ---------------------------------------------------------------------------
+// Realismo da floresta: casca, agulhas, folhas de grama. Cada uma devolve a cor (map)
+// e, quando faz sentido, o relevo (bump) para a luz "pegar" nos detalhes.
+
+function value1d(n: number, rand: () => number) {
+  const pts = Array.from({ length: n }, () => rand());
+  return (t: number) => {
+    const f = (t * n) % n;
+    const i = Math.floor(f);
+    const k = f - i;
+    const s = k * k * (3 - 2 * k);
+    return pts[i % n] * (1 - s) + pts[(i + 1) % n] * s;
+  };
+}
+
+/** Casca de árvore: sulcos verticais profundos, em tons de roxo-acinzentado (clima noturno). */
+export function createBarkTexture() {
+  const size = 256;
+  const { canvas, ctx } = makeCanvas(size);
+  const bump = makeCanvas(size);
+  const rand = mulberry32(21);
+  const ridge = [value1d(18, rand), value1d(44, rand), value1d(96, rand)];
+  const sway = value1d(4, rand);
+  const img = ctx.createImageData(size, size);
+  const bimg = bump.ctx.createImageData(size, size);
+  for (let y = 0; y < size; y++) {
+    for (let x = 0; x < size; x++) {
+      const u = x / size;
+      // o sulco "balança" levemente ao subir (y), como na casca de verdade
+      const uu = (u + (sway(y / size) - 0.5) * 0.012 + 1) % 1;
+      const h = ridge[0](uu) * 0.5 + ridge[1](uu) * 0.3 + ridge[2](uu) * 0.2;
+      const groove = Math.pow(1 - h, 3); // vales escuros e estreitos
+      const speck = rand() * 0.08;
+      const v = 0.3 + h * 1.0 - groove * 0.5 + speck;
+      const o = (y * size + x) * 4;
+      img.data[o] = 78 * v;
+      img.data[o + 1] = 66 * v;
+      img.data[o + 2] = 84 * v;
+      img.data[o + 3] = 255;
+      const bv = Math.max(0, Math.min(255, 40 + h * 200 - groove * 60));
+      bimg.data[o] = bimg.data[o + 1] = bimg.data[o + 2] = bv;
+      bimg.data[o + 3] = 255;
+    }
+  }
+  ctx.putImageData(img, 0, 0);
+  bump.ctx.putImageData(bimg, 0, 0);
+  const mk = (c: HTMLCanvasElement, srgb: boolean) => {
+    const t = new THREE.CanvasTexture(c);
+    if (srgb) t.colorSpace = THREE.SRGBColorSpace;
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    t.anisotropy = 4;
+    return t;
+  };
+  return { map: mk(canvas, true), bump: mk(bump.canvas, false) };
+}
+
+/**
+ * Copa de pinheiro: milhares de agulhas curtas em verde-azulado sobre fundo escuro, com
+ * "galhos" mais claros. É CLARA no geral, pois cada árvore multiplica pela própria cor.
+ */
+export function createNeedleTexture() {
+  const size = 256;
+  const { canvas, ctx } = makeCanvas(size);
+  const bump = makeCanvas(size);
+  const rand = mulberry32(8);
+  ctx.fillStyle = "#6a7a78";
+  ctx.fillRect(0, 0, size, size);
+  bump.ctx.fillStyle = "#404040";
+  bump.ctx.fillRect(0, 0, size, size);
+  for (let i = 0; i < 4200; i++) {
+    const x = rand() * size;
+    const y = rand() * size;
+    const a = -Math.PI / 2 + (rand() - 0.5) * 2.4; // agulhas apontam para baixo/lados
+    const len = 5 + rand() * 9;
+    const light = rand();
+    const c = light < 0.25 ? "rgba(20,30,30,0.55)" : light < 0.8 ? "rgba(150,175,170,0.55)" : "rgba(210,235,225,0.6)";
+    for (const [g, col] of [[ctx, c], [bump.ctx, light < 0.25 ? "rgba(0,0,0,0.6)" : "rgba(255,255,255,0.5)"]] as const) {
+      g.strokeStyle = col;
+      g.lineWidth = 1.1;
+      g.beginPath();
+      g.moveTo(x, y);
+      g.lineTo(x + Math.cos(a) * len, y + Math.sin(a) * len);
+      g.stroke();
+    }
+  }
+  // ladrilho sem emenda: copia as bordas (basta o desenho cair "por cima" dos lados)
+  const mk = (c: HTMLCanvasElement, srgb: boolean) => {
+    const t = new THREE.CanvasTexture(c);
+    if (srgb) t.colorSpace = THREE.SRGBColorSpace;
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    t.anisotropy = 4;
+    return t;
+  };
+  return { map: mk(canvas, true), bump: mk(bump.canvas, false) };
+}
+
+/** Tufo de grama: 14 folhas finas e curvas saindo de baixo. Fundo transparente. */
+export function createGrassTexture() {
+  const w = 128;
+  const h = 128;
+  const { canvas, ctx } = makeCanvas(w);
+  canvas.height = h;
+  ctx.clearRect(0, 0, w, h);
+  const rand = mulberry32(12);
+  for (let i = 0; i < 16; i++) {
+    const bx = 14 + rand() * (w - 28);
+    const tipX = bx + (rand() - 0.5) * 46;
+    const tipY = 6 + rand() * 40;
+    const thick = 2.2 + rand() * 2.2;
+    const g = ctx.createLinearGradient(0, h, 0, tipY);
+    g.addColorStop(0, "#3d6a3a");
+    g.addColorStop(1, rand() < 0.3 ? "#b6e6a0" : "#8cc47e");
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.moveTo(bx - thick, h);
+    ctx.quadraticCurveTo(bx - thick / 2, h * 0.5, tipX, tipY);
+    ctx.quadraticCurveTo(bx + thick / 2, h * 0.5, bx + thick, h);
+    ctx.closePath();
+    ctx.fill();
+  }
+  const t = new THREE.CanvasTexture(canvas);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}

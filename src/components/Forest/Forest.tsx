@@ -8,7 +8,8 @@ import Particles from "../Atmosphere/Particles";
 import Portal from "../World/Portal";
 import { FOREST } from "../World/constants";
 import { GIANT, buildForest } from "./forestData";
-import { createGroundTexture, createMoonTexture, createRuneTexture } from "./forestTextures";
+import { createBarkTexture, createGroundTexture, createMoonTexture, createNeedleTexture, createRuneTexture } from "./forestTextures";
+import Undergrowth from "./Undergrowth";
 import { mulberry32 } from "../Library/textures";
 import { useQuality } from "../Quality/qualityStore";
 
@@ -42,12 +43,30 @@ export default function Forest() {
 
   const ground = useMemo(() => createGroundTexture(30), []);
   const runes = useMemo(() => createRuneTexture(), []);
+  // Casca (tronco) e agulhas (copas): cada uma com cor + relevo. Cópias dão repetições diferentes.
+  const bark = useMemo(() => createBarkTexture(), []);
+  const barkGiant = useMemo(() => {
+    const m = bark.map.clone();
+    const b = bark.bump.clone();
+    m.repeat.set(4, 6);
+    b.repeat.set(4, 6);
+    m.needsUpdate = b.needsUpdate = true;
+    return { map: m, bump: b };
+  }, [bark]);
+  const needles = useMemo(() => createNeedleTexture(), []);
+  useMemo(() => {
+    bark.map.repeat.set(2, 3);
+    bark.bump.repeat.set(2, 3);
+    needles.map.repeat.set(3, 2);
+    needles.bump.repeat.set(3, 2);
+  }, [bark, needles]);
   useEffect(
     () => () => {
       ground.dispose();
       runes.dispose();
+      for (const t of [bark.map, bark.bump, barkGiant.map, barkGiant.bump, needles.map, needles.bump]) t.dispose();
     },
-    [ground, runes],
+    [ground, runes, bark, barkGiant, needles],
   );
 
   const [gx, , gz] = FOREST.giantTree;
@@ -67,26 +86,29 @@ export default function Forest() {
       {/* Chão */}
       <mesh rotation={[-Math.PI / 2, 0, 0]}>
         <circleGeometry args={[FOREST.radius + 12, 48]} />
-        <meshStandardMaterial map={ground} roughness={1} />
+        <meshStandardMaterial map={ground} bumpMap={ground} bumpScale={0.8} roughness={1} />
       </mesh>
 
       {/* Pinheiros: 4 chamadas de desenho para as 140 árvores */}
       <Instanced placements={trunks}>
         <cylinderGeometry args={[0.7, 1, 1, 8]} />
-        <meshStandardMaterial color={BARK} roughness={0.95} />
+        <meshStandardMaterial map={bark.map} bumpMap={bark.bump} bumpScale={2} roughness={0.95} />
       </Instanced>
       {[cone1, cone2, cone3].map((layer, i) => (
         <Instanced key={i} placements={layer}>
           <coneGeometry args={[1, 1, 8]} />
-          <meshStandardMaterial roughness={0.9} emissive="#06242c" />
+          <meshStandardMaterial map={needles.map} bumpMap={needles.bump} bumpScale={1.5} roughness={0.9} emissive="#06242c" />
         </Instanced>
       ))}
+
+      {/* Grama, cogumelos que brilham e pedras */}
+      <Undergrowth />
 
       {/* Árvore gigante com copa que brilha */}
       <group position={[gx, 0, gz]}>
         <mesh position={[0, GIANT.h / 2, 0]}>
           <cylinderGeometry args={[GIANT.trunkR * 0.75, GIANT.trunkR * 1.3, GIANT.h, 16]} />
-          <meshStandardMaterial color="#3a2f3d" roughness={0.9} emissive="#120a1a" />
+          <meshStandardMaterial map={barkGiant.map} bumpMap={barkGiant.bump} bumpScale={3} color="#ffffff" roughness={0.9} emissive="#120a1a" />
         </mesh>
         {canopyBlobs.map(([x, y, z, r], i) => (
           <mesh key={i} position={[x, y, z]}>

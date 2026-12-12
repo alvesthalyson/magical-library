@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo } from "react";
 import * as THREE from "three";
-import Armillary from "../Library/Armillary";
+import Telescope from "./Telescope";
 import Particles from "../Atmosphere/Particles";
 import { createRuneTexture } from "../Forest/forestTextures";
 import { useQuality } from "../Quality/qualityStore";
@@ -92,9 +92,9 @@ export default function SecretRoom() {
         <meshBasicMaterial map={stars} side={THREE.BackSide} fog={false} depthWrite={false} toneMapped={false} />
       </mesh>
 
-      {/* astrolábio no centro e pedestais com esferas de luz */}
-      <Armillary position={[0, 0, 0]} />
-      {/* Constelação do signo escolhido no painel (tecla E perto do astrolábio) */}
+      {/* telescópio no centro e pedestais com esferas de luz */}
+      <Telescope position={[0, 0, 0]} />
+      {/* Constelação do signo escolhido no painel (tecla E perto do telescópio) */}
       <ConstellationHologram position={[0, 4.1, 0]} />
       {PEDESTALS.map((p, i) => (
         <group key={i} position={[p.x, 0, p.z]}>

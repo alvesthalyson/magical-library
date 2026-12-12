@@ -337,7 +337,7 @@ export const BOOKS: BookData[] = [
         art: "key",
       },
       {
-        text: "Quando o último livro for fechado, procure do lado esquerdo do salão, rumo ao palco do fundo, onde o ar fica um pouco mais frio.",
+        text: "Quando o último livro for fechado, procure no palco do fundo, embaixo do vitral, onde o ar fica um pouco mais frio.",
       },
       {
         text: "Do outro lado há uma sala sem teto, onde as estrelas fazem o papel de lustres e o tempo anda mais devagar.",

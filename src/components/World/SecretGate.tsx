@@ -9,7 +9,7 @@ import { useWorldState } from "./worldStore";
 
 /**
  * Portal secreto do salão. Só é criado depois que o livro secreto foi lido; ao aparecer,
- * "cresce" do chão em 1,6 s (escala de 0 a 1).
+ * "cresce" do palco em 1,6 s (escala de 0 a 1).
  */
 export default function SecretGate() {
   const { secret } = useWorldState();
@@ -26,8 +26,11 @@ export default function SecretGate() {
 
   if (!secret) return null;
   return (
-    <group ref={ref} position={[SECRET_GATE.x, 0, SECRET_GATE.z]} scale={0.001}>
+    <group ref={ref} position={[SECRET_GATE.x, SECRET_GATE.y, SECRET_GATE.z]} scale={0.001}>
+      {/* O Portal olha para -z; aqui ele fica na parede do fundo, então viramos 180° para o salão */}
+      <group rotation={[0, Math.PI, 0]}>
       <Portal position={[0, 0, 0]} colorA="#3a1580" colorB="#ffd27a" lightColor="#ffcf8a" />
+      </group>
     </group>
   );
 }

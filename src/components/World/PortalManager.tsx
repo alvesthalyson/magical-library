@@ -41,15 +41,14 @@ export const GATES: Gate[] = [
     from: "library",
     to: "secret",
     open: () => worldStore.get().secret,
-    hit: (x, z) =>
-      Math.abs(x - SECRET_GATE.x) < T && z > SECRET_GATE.z - SECRET_GATE.triggerBack && z < SECRET_GATE.z + 1.2,
+    hit: (x, z) => Math.abs(x - SECRET_GATE.x) < T && z < SECRET_GATE.triggerZ,
     arrive: [sx + SECRET_ROOM.spawn[0], sy, sz + SECRET_ROOM.spawn[2], 0],
   },
   {
     from: "secret",
     to: "library",
     hit: (x, z) => Math.abs(x - sx) < T && z - sz > SECRET_ROOM.portalZ - 0.9,
-    arrive: [SECRET_GATE.arrival[0], SECRET_GATE.arrival[1], SECRET_GATE.arrival[2], 0],
+    arrive: [SECRET_GATE.arrival[0], SECRET_GATE.arrival[1], SECRET_GATE.arrival[2], SECRET_GATE.arrivalYaw],
   },
 ];
 

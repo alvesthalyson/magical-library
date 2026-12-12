@@ -28,13 +28,15 @@ export const LIBRARY_PORTAL = {
 export const PORTAL_APEX = PORTAL.pillarH + Math.sqrt(3) * PORTAL.halfWidth;
 
 // Portal secreto no salão (só existe depois de ler o livro secreto até o fim).
-// Fica no chão livre do lado esquerdo, rumo ao palco; a posição foi escolhida por busca
-// nos colisores reais (nada por perto: 2,2 m de cada lado e 3 m de espaço na frente).
+// Fica no palco elevado, encostado na parede do fundo, embaixo do vitral (face interna da
+// parede em z = -20; o patamar do palco tem 1,2 m de altura e avança 3,6 m a partir dela).
 export const SECRET_GATE = {
-  x: -5.5,
-  z: -10,
-  triggerBack: 0.3, // atravessou quando z > z do portal - triggerBack (e antes de z + 1.2)
-  arrival: [-5.5, 0, -12.5] as [number, number, number], // onde se chega vindo da sala secreta
+  x: 0,
+  y: 1.2, // altura do patamar do palco
+  z: -19.82, // centro da moldura
+  triggerZ: -19.1, // chegou aqui (z menor que isso) = atravessou
+  arrival: [0, 1.2, -17.4] as [number, number, number], // onde se chega vindo da sala secreta
+  arrivalYaw: Math.PI, // de costas para o portal, olhando o salão
 } as const;
 
 // Sala secreta: observatório circular sem teto, a 400 m para o outro lado da floresta.

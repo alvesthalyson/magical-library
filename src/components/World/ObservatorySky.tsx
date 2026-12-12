@@ -6,6 +6,7 @@ import * as THREE from "three";
 import { SIGNS, formatRange } from "../../data/constellations";
 import { mulberry32 } from "../Library/textures";
 import { createSkyTexture } from "./skyTexture";
+import { drawSignArt } from "./signArt";
 import { useStationState } from "./stationStore";
 import { useWorldState } from "./worldStore";
 
@@ -278,6 +279,10 @@ function Sky() {
     [con],
   );
 
+  // Ilustração do signo (carneiro, touro, gêmeos...) desenhada atrás das estrelas
+  const art = useMemo(() => new THREE.CanvasTexture(drawSignArt(st.sign, 512)), [st.sign]);
+  useEffect(() => () => art.dispose(), [art]);
+  const artMat = useRef<THREE.MeshBasicMaterial>(null);
   const conGroup = useRef<THREE.Group>(null);
   const labelMat = useRef<THREE.MeshBasicMaterial>(null);
   const nebMat = useRef<THREE.MeshBasicMaterial>(null);
@@ -320,6 +325,7 @@ function Sky() {
         con.starMat.uniforms.uProgress.value = p;
         con.lineMat.uniforms.uProgress.value = p;
         if (labelMat.current) labelMat.current.opacity = THREE.MathUtils.smoothstep(p, 0.6, 1);
+        if (artMat.current) artMat.current.opacity = 0.55 * THREE.MathUtils.smoothstep(p, 0.25, 0.9);
         if (nebMat.current) nebMat.current.opacity = 0.3 * THREE.MathUtils.smoothstep(p, 0, 0.5);
       }
     }
@@ -366,6 +372,10 @@ function Sky() {
         <mesh position={[0, 0, -0.5]}>
           <planeGeometry args={[SKY_SCALE * 3, SKY_SCALE * 3]} />
           <meshBasicMaterial ref={nebMat} map={glow} transparent opacity={0} depthWrite={false} blending={THREE.AdditiveBlending} fog={false} toneMapped={false} />
+        </mesh>
+        <mesh position={[0, 0, -0.2]}>
+          <planeGeometry args={[SKY_SCALE * 2.7, SKY_SCALE * 2.7]} />
+          <meshBasicMaterial ref={artMat} map={art} transparent opacity={0} depthWrite={false} blending={THREE.AdditiveBlending} fog={false} toneMapped={false} />
         </mesh>
         <mesh geometry={con.lineGeo} material={con.lineMat} frustumCulled={false} />
         <points geometry={con.starGeo} material={con.starMat} frustumCulled={false} />

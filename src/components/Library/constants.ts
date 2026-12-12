@@ -71,6 +71,8 @@ export const PLAYER = {
   radius: 0.3,
   halfHeight: 0.55,
   eye: 1.65, // altura dos olhos acima do chão
+  crouchEye: 0.95, // altura dos olhos agachado (tecla C ou Ctrl)
+  crouchSpeed: 0.5, // fator da velocidade agachado
   walk: 3.2, // m/s: passo calmo, "cinematográfico"
   run: 5.4, // m/s: com Shift
   spawn: [0, 0, 17] as [number, number, number], // onde o visitante nasce (pés no chão)

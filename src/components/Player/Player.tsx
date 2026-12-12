@@ -36,6 +36,7 @@ export default function Player() {
   const velocity = useRef(new THREE.Vector3()); // velocidade horizontal (suavizada)
   const fallSpeed = useRef(0); // velocidade vertical (gravidade)
   const eyeY = useRef<number | null>(null); // altura suavizada dos olhos
+  const eyeHeight = useRef<number>(PLAYER.eye); // altura dos olhos acima dos pés (muda ao agachar)
   const vectors = useRef({
     forward: new THREE.Vector3(),
     right: new THREE.Vector3(),
@@ -65,6 +66,7 @@ export default function Player() {
       velocity.current.set(0, 0, 0);
       fallSpeed.current = 0;
       eyeY.current = null; // a altura dos olhos "nasce" já no lugar certo, sem deslizar
+      eyeHeight.current = PLAYER.eye;
       camera.position.set(x, y + PLAYER.eye, z);
       camera.rotation.set(0, yaw, 0);
     };
@@ -96,7 +98,9 @@ export default function Player() {
 
     v.wish.set(0, 0, 0).addScaledVector(v.forward, ahead).addScaledVector(v.right, side);
     if (v.wish.lengthSq() > 0) v.wish.normalize(); // diagonal não pode ser mais rápida
-    v.wish.multiplyScalar(locked && k.run ? PLAYER.run : PLAYER.walk);
+    const crouching = locked && k.crouch;
+    v.wish.multiplyScalar(locked && k.run && !crouching ? PLAYER.run : PLAYER.walk);
+    if (crouching) v.wish.multiplyScalar(PLAYER.crouchSpeed); // agachado anda devagar
 
     // 2) Suaviza: aproxima a velocidade atual da desejada (independente do FPS)
     velocity.current.lerp(v.wish, 1 - Math.exp(-10 * dt));
@@ -119,7 +123,9 @@ export default function Player() {
     body.setTranslation({ x, y, z });
 
     // A altura dos olhos é suavizada: subir um degrau não "pula" a imagem, desliza.
-    const targetEye = y - FEET_TO_CENTER + PLAYER.eye;
+    // Agachar só baixa os olhos (suavemente): ótimo para ler as prateleiras de baixo
+    eyeHeight.current = THREE.MathUtils.damp(eyeHeight.current, crouching ? PLAYER.crouchEye : PLAYER.eye, 10, dt);
+    const targetEye = y - FEET_TO_CENTER + eyeHeight.current;
     eyeY.current =
       eyeY.current === null ? targetEye : THREE.MathUtils.damp(eyeY.current, targetEye, 14, dt);
     camera.position.set(x, eyeY.current, z);

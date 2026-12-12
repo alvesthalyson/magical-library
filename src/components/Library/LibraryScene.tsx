@@ -29,6 +29,7 @@ import ProgressManager from "../Progress/ProgressManager";
 import ZoneGroup from "../World/ZoneGroup";
 import ZoneEnvironment from "../World/ZoneEnvironment";
 import ProceduralEnv from "../World/ProceduralEnv";
+import ZoomControl from "../Player/ZoomControl";
 import PortalManager from "../World/PortalManager";
 import Portal from "../World/Portal";
 import SecretManager from "../World/SecretManager";
@@ -75,6 +76,7 @@ export default function LibraryScene() {
         {/* Luz ambiente, cor do fundo e névoa mudam conforme a zona (biblioteca ou floresta) */}
         <ZoneEnvironment />
         <ProceduralEnv />
+        <ZoomControl />
 
         {/* Biblioteca: só é desenhada enquanto o visitante está nela */}
         <ZoneGroup zone="library">
@@ -131,7 +133,7 @@ export default function LibraryScene() {
         </Suspense>
 
         {/* Mouse em primeira pessoa: clicar prende o cursor; ESC solta */}
-        <PointerLockControls />
+        <PointerLockControls makeDefault />
       </Canvas>
 
       <Instructions />

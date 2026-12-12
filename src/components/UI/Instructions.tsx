@@ -66,6 +66,7 @@ export default function Instructions() {
           <span style={key}>S</span>
           <span style={key}>D</span> andar &nbsp;·&nbsp; <span style={key}>Mouse</span> olhar
           &nbsp;·&nbsp; <span style={key}>Shift</span> correr &nbsp;·&nbsp;{" "}
+          <span style={key}>C</span> agachar &nbsp;·&nbsp; <span style={key}>Roda</span> zoom &nbsp;·&nbsp;{" "}
           <span style={key}>E</span> ler livro &nbsp;·&nbsp; <span style={key}>Esc</span> sair
         </p>
         <p style={{ marginTop: "1rem", fontSize: "0.95rem", opacity: 0.75 }}>

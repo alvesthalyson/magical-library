@@ -9,9 +9,10 @@ export type Keys = {
   left: boolean;
   right: boolean;
   run: boolean;
+  crouch: boolean;
 };
 
-const NONE: Keys = { forward: false, back: false, left: false, right: false, run: false };
+const NONE: Keys = { forward: false, back: false, left: false, right: false, run: false, crouch: false };
 
 /**
  * Guarda quais teclas estão pressionadas agora.
@@ -44,6 +45,11 @@ export function useKeys() {
         case "KeyD":
         case "ArrowRight":
           keys.current.right = down;
+          break;
+        case "KeyC":
+        case "ControlLeft":
+        case "ControlRight":
+          keys.current.crouch = down;
           break;
         case "ShiftLeft":
         case "ShiftRight":

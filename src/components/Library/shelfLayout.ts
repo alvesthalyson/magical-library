@@ -16,7 +16,6 @@ const FIRST_COL = 1; // deixa as pontas livres (perto dos cantos)
 const LAST_COL = COMPARTMENTS - 2;
 export const READ_ROWS = [1, 2, 3, 4] as const; // prateleiras com livros que podem ser lidos
 export const CELL_OFFSETS = [0.3, 0.42, 0.54]; // onde cada um dos 3 livros fica dentro do compartimento (m)
-export const SECRET_ROW = 3; // o livro secreto fica na altura dos olhos, em uma baia só dele
 
 export const SECTION_ORDER = [
   "Ficção", "Romance", "Aventura", "Mistério", "Fantasia", "Poesia", "História",
@@ -38,6 +37,9 @@ export function buildLayout(books: { id: number; section: string }[] = BOOKS, se
   );
   const groups = names.map((label) => {
     const ids = regular.filter((b) => b.section === label).map((b) => b.id).sort((a, b) => a - b);
+    // O livro secreto mora na categoria dele (Fantasia), escondido no meio dos outros
+    const secret = books.find((b) => b.id === secretId);
+    if (secret && secret.section === label) ids.splice(Math.floor(ids.length / 2), 0, secretId);
     return { label, ids, cols: Math.max(2, Math.ceil(ids.length / (READ_ROWS.length * CELL_OFFSETS.length))) };
   });
 
@@ -51,15 +53,12 @@ export function buildLayout(books: { id: number; section: string }[] = BOOKS, se
     usedCols += g.cols;
   }
 
-  // O fim da parede direita (perto da entrada) guarda a baia do livro secreto: 2 colunas.
-  const secretCol = LAST_COL - 1;
-  const SECRET_COLS = 2;
   const picks: ShelfPick[] = [];
   const signs: ShelfSign[] = [];
   const bays: ShelfBay[] = [];
 
   perWall.forEach((list, wall) => {
-    const lastFree = wall === 1 ? secretCol - 2 : LAST_COL; // coluna mais distante utilizável
+    const lastFree = LAST_COL; // coluna mais distante utilizável
     const avail = lastFree - FIRST_COL + 1;
     const used = list.reduce((n, g) => n + g.cols, 0);
     const free = avail - used;
@@ -85,11 +84,6 @@ export function buildLayout(books: { id: number; section: string }[] = BOOKS, se
       col += g.cols;
     });
   });
-
-  // Livro secreto: uma baia só dele, sem placa, no fim da parede direita
-  picks.push({ id: secretId, wall: 1, row: SECRET_ROW, u: colStart(secretCol) + CELL_OFFSETS[1] });
-  bays.push({ wall: 1, from: colStart(secretCol), to: colStart(secretCol + SECRET_COLS) });
-  // (sem placa: o livro é reconhecido pela aura violeta)
 
   return { picks, signs, bays };
 }

@@ -326,7 +326,7 @@ export const BOOKS: BookData[] = [
     id: 12,
     title: "A Chave sem Fechadura",
     author: "Ordem dos Guardiões",
-    section: "Segredos",
+    section: "Fantasia",
     description: "Um volume discreto, que parece esperar por alguém paciente.",
     color: "#3b2466",
     art: "key",

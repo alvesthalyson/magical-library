@@ -240,3 +240,127 @@ export function createGrassTexture() {
   t.colorSpace = THREE.SRGBColorSpace;
   return t;
 }
+
+function blobs(
+  ctx: CanvasRenderingContext2D,
+  size: number,
+  rand: () => number,
+  n: number,
+  rmin: number,
+  rmax: number,
+  colors: string[],
+) {
+  for (let i = 0; i < n; i++) {
+    const x = rand() * size;
+    const y = rand() * size;
+    const r = rmin + rand() * (rmax - rmin);
+    const c = colors[Math.floor(rand() * colors.length)];
+    // desenha também deslocado de ±size para a textura emendar sem costura
+    for (const ox of [-size, 0, size]) {
+      for (const oy of [-size, 0, size]) {
+        const g = ctx.createRadialGradient(x + ox, y + oy, 0, x + ox, y + oy, r);
+        g.addColorStop(0, c);
+        g.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = g;
+        ctx.fillRect(x + ox - r, y + oy - r, r * 2, r * 2);
+      }
+    }
+  }
+}
+
+function toTex(canvas: HTMLCanvasElement, srgb = true) {
+  const t = new THREE.CanvasTexture(canvas);
+  if (srgb) t.colorSpace = THREE.SRGBColorSpace;
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.anisotropy = 4;
+  return t;
+}
+
+/** Neblina rasteira: nuvens suaves que emendam (alfa), movidas devagar no Forest.tsx. */
+export function createMistTexture() {
+  const size = 256;
+  const { canvas, ctx } = makeCanvas(size);
+  const rand = mulberry32(17);
+  blobs(ctx, size, rand, 70, 22, 70, ["rgba(255,255,255,0.16)", "rgba(220,235,255,0.12)"]);
+  return toTex(canvas);
+}
+
+/** Manchas grandes sobre o chão (musgo, terra escura, folhas secas) para quebrar a repetição. */
+export function createGroundPatchTexture() {
+  const size = 512;
+  const { canvas, ctx } = makeCanvas(size);
+  const rand = mulberry32(55);
+  blobs(ctx, size, rand, 46, 50, 140, ["rgba(46,98,78,0.42)", "rgba(10,6,16,0.5)", "rgba(96,78,58,0.28)", "rgba(24,70,60,0.35)"]);
+  return toTex(canvas);
+}
+
+/** Raios de luar: gradiente vertical (forte em cima, some embaixo) e bordas suaves. */
+export function createShaftTexture() {
+  const w = 64;
+  const h = 256;
+  const { canvas, ctx } = makeCanvas(w);
+  canvas.height = h;
+  const img = ctx.createImageData(w, h);
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const across = 1 - Math.abs((x / (w - 1)) * 2 - 1);
+      const down = Math.pow(1 - y / (h - 1), 1.4);
+      const a = Math.pow(across, 1.7) * down;
+      const o = (y * w + x) * 4;
+      img.data[o] = 170;
+      img.data[o + 1] = 200;
+      img.data[o + 2] = 255;
+      img.data[o + 3] = 255 * a;
+    }
+  }
+  ctx.putImageData(img, 0, 0);
+  const t = new THREE.CanvasTexture(canvas);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+/** Samambaia: cinco frondes arqueadas com folíolos em pares, saindo da base. */
+export function createFernTexture() {
+  const w = 128;
+  const { canvas, ctx } = makeCanvas(w);
+  canvas.height = w;
+  ctx.clearRect(0, 0, w, w);
+  const rand = mulberry32(64);
+  for (let f = 0; f < 6; f++) {
+    const ang = -1.05 + (f / 5) * 2.1 + (rand() - 0.5) * 0.2; // abre em leque
+    const len = 78 + rand() * 30;
+    const bend = (rand() - 0.5) * 0.9;
+    const pts: [number, number, number][] = [];
+    for (let i = 0; i <= 18; i++) {
+      const t = i / 18;
+      const a = ang + bend * t * t;
+      pts.push([64 + Math.sin(a) * len * t, 124 - Math.cos(a) * len * t * (0.9 - 0.25 * t), a]);
+    }
+    ctx.strokeStyle = "#2f6a3c";
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    pts.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
+    ctx.stroke();
+    pts.forEach(([x, y, a], i) => {
+      if (i < 2) return;
+      const t = i / 18;
+      const L = 15 * (1 - t * 0.8);
+      for (const s of [-1, 1]) {
+        const la = a + s * (Math.PI / 2 - 0.5);
+        const g = ctx.createLinearGradient(x, y, x + Math.sin(la) * L, y - Math.cos(la) * L);
+        g.addColorStop(0, "#3f8a4a");
+        g.addColorStop(1, t > 0.5 ? "#9fd88a" : "#76c068");
+        ctx.strokeStyle = g;
+        ctx.lineWidth = 2.6 * (1 - t * 0.6);
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.lineTo(x + Math.sin(la) * L, y - Math.cos(la) * L);
+        ctx.stroke();
+      }
+    });
+  }
+  const t = new THREE.CanvasTexture(canvas);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}

@@ -8,8 +8,9 @@ import Particles from "../Atmosphere/Particles";
 import Portal from "../World/Portal";
 import { FOREST } from "../World/constants";
 import { GIANT, buildForest } from "./forestData";
-import { createBarkTexture, createGroundTexture, createMoonTexture, createNeedleTexture, createRuneTexture } from "./forestTextures";
+import { createBarkTexture, createGroundPatchTexture, createGroundTexture, createMistTexture, createMoonTexture, createNeedleTexture, createRuneTexture, createShaftTexture } from "./forestTextures";
 import Undergrowth from "./Undergrowth";
+import { makeJaggedTier } from "./pineGeometry";
 import { mulberry32 } from "../Library/textures";
 import { useQuality } from "../Quality/qualityStore";
 
@@ -22,24 +23,31 @@ export default function Forest() {
   const quality = useQuality();
   const { trees } = useMemo(() => buildForest(), []);
 
-  const { trunks, cone1, cone2, cone3 } = useMemo(() => {
+  const { trunks, tiers } = useMemo(() => {
     const trunks: Placement[] = [];
-    const layers: Placement[][] = [[], [], []];
+    const tiers: Placement[] = [];
+    const rand = mulberry32(606);
+    const TIERS = 6;
     for (const t of trees) {
       trunks.push({ position: [t.x, t.h / 2, t.z], scale: [t.trunkR, t.h, t.trunkR] });
-      // pinheiro: três cones empilhados, cada um menor que o de baixo
-      for (let k = 0; k < 3; k++) {
-        const height = t.h * (0.42 - k * 0.06);
-        const base = t.h * (0.3 + k * 0.2);
-        layers[k].push({
+      // pinheiro: 6 andares recortados, cada um menor que o de baixo e girado ao acaso
+      for (let k = 0; k < TIERS; k++) {
+        const f = k / (TIERS - 1);
+        const height = t.h * (0.3 - f * 0.12);
+        const base = t.h * (0.2 + f * 0.62);
+        const r = t.canopy * (1.05 - f * 0.78);
+        tiers.push({
           position: [t.x, base + height / 2, t.z],
-          scale: [t.canopy * (1 - k * 0.28), height, t.canopy * (1 - k * 0.28)],
+          rotation: [(rand() - 0.5) * 0.12, rand() * Math.PI * 2, (rand() - 0.5) * 0.12],
+          scale: [r, height, r],
           color: CANOPY[t.tone],
         });
       }
     }
-    return { trunks, cone1: layers[0], cone2: layers[1], cone3: layers[2] };
+    return { trunks, tiers };
   }, [trees]);
+  const tierGeo = useMemo(() => makeJaggedTier(), []);
+  useEffect(() => () => tierGeo.dispose(), [tierGeo]);
 
   const ground = useMemo(() => createGroundTexture(30), []);
   const runes = useMemo(() => createRuneTexture(), []);
@@ -54,19 +62,24 @@ export default function Forest() {
     return { map: m, bump: b };
   }, [bark]);
   const needles = useMemo(() => createNeedleTexture(), []);
+  const mist = useMemo(() => createMistTexture(), []);
+  const patch = useMemo(() => createGroundPatchTexture(), []);
+  const shaft = useMemo(() => createShaftTexture(), []);
   useMemo(() => {
     bark.map.repeat.set(2, 3);
     bark.bump.repeat.set(2, 3);
-    needles.map.repeat.set(3, 2);
-    needles.bump.repeat.set(3, 2);
-  }, [bark, needles]);
+    needles.map.repeat.set(4, 1);
+    needles.bump.repeat.set(4, 1);
+    patch.repeat.set(3.5, 3.5);
+    mist.repeat.set(5, 5);
+  }, [bark, needles, patch, mist]);
   useEffect(
     () => () => {
       ground.dispose();
       runes.dispose();
-      for (const t of [bark.map, bark.bump, barkGiant.map, barkGiant.bump, needles.map, needles.bump]) t.dispose();
+      for (const t of [bark.map, bark.bump, barkGiant.map, barkGiant.bump, needles.map, needles.bump, mist, patch, shaft]) t.dispose();
     },
-    [ground, runes, bark, barkGiant, needles],
+    [ground, runes, bark, barkGiant, needles, mist, patch, shaft],
   );
 
   const [gx, , gz] = FOREST.giantTree;
@@ -89,17 +102,21 @@ export default function Forest() {
         <meshStandardMaterial map={ground} bumpMap={ground} bumpScale={0.8} roughness={1} />
       </mesh>
 
-      {/* Pinheiros: 4 chamadas de desenho para as 140 árvores */}
+      {/* Manchas grandes de musgo, terra e folhas: quebram a repetição da textura do chão */}
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.015, 0]}>
+        <circleGeometry args={[FOREST.radius + 12, 48]} />
+        <meshBasicMaterial map={patch} transparent opacity={0.85} depthWrite={false} fog toneMapped={false} />
+      </mesh>
+
+      {/* Pinheiros: troncos e 6 andares recortados de copa (2 chamadas para as 140 árvores) */}
       <Instanced placements={trunks}>
         <cylinderGeometry args={[0.7, 1, 1, 8]} />
         <meshStandardMaterial map={bark.map} bumpMap={bark.bump} bumpScale={2} roughness={0.95} />
       </Instanced>
-      {[cone1, cone2, cone3].map((layer, i) => (
-        <Instanced key={i} placements={layer}>
-          <coneGeometry args={[1, 1, 8]} />
-          <meshStandardMaterial map={needles.map} bumpMap={needles.bump} bumpScale={1.5} roughness={0.9} emissive="#06242c" />
-        </Instanced>
-      ))}
+      <Instanced placements={tiers}>
+        <primitive object={tierGeo} attach="geometry" />
+        <meshStandardMaterial map={needles.map} bumpMap={needles.bump} bumpScale={1.5} roughness={0.9} emissive="#06242c" side={THREE.DoubleSide} />
+      </Instanced>
 
       {/* Grama, cogumelos que brilham e pedras */}
       <Undergrowth />
@@ -124,6 +141,11 @@ export default function Forest() {
         <pointLight position={[0, 20, 6]} color="#5fd0ff" intensity={900} distance={45} />
         <pointLight position={[0, 1.6, 0]} color="#ffcf6a" intensity={90} distance={14} />
       </group>
+
+      {/* Neblina rasteira em 3 camadas que deslizam devagar */}
+      <Mist tex={mist} />
+      {/* Raios de luar que descem entre as copas */}
+      <Shafts tex={shaft} />
 
       {/* Luar: uma luz azulada alta, que ilumina o chão por igual */}
       <pointLight position={[0, 48, 0]} color="#7fa8ff" intensity={2600} distance={140} />
@@ -185,6 +207,70 @@ export function Sky() {
         <planeGeometry args={[1, 1]} />
         <meshBasicMaterial map={moonTex} transparent depthWrite={false} fog={false} toneMapped={false} />
       </mesh>
+    </group>
+  );
+}
+
+const MIST_LAYERS: { y: number; opacity: number; speed: [number, number]; scale: number }[] = [
+  { y: 0.35, opacity: 0.5, speed: [0.004, 0.0015], scale: 1 },
+  { y: 1.1, opacity: 0.32, speed: [-0.003, 0.002], scale: 1.4 },
+  { y: 2.0, opacity: 0.2, speed: [0.002, -0.0025], scale: 0.8 },
+];
+
+/** Camadas de neblina baixa: planos translúcidos com nuvens, cujo desenho desliza sem parar. */
+function Mist({ tex }: { tex: THREE.Texture }) {
+  const mats = useMemo(
+    () =>
+      MIST_LAYERS.map((l) => {
+        const t = tex.clone();
+        t.needsUpdate = true;
+        t.repeat.set(5 * l.scale, 5 * l.scale);
+        return t;
+      }),
+    [tex],
+  );
+  useEffect(() => () => mats.forEach((t) => t.dispose()), [mats]);
+  useFrame((_, dt) => {
+    mats.forEach((t, i) => {
+      t.offset.x += MIST_LAYERS[i].speed[0] * dt * 8;
+      t.offset.y += MIST_LAYERS[i].speed[1] * dt * 8;
+    });
+  });
+  return (
+    <group>
+      {MIST_LAYERS.map((l, i) => (
+        <mesh key={i} rotation={[-Math.PI / 2, 0, 0]} position={[0, l.y, 0]} renderOrder={2}>
+          <circleGeometry args={[FOREST.radius + 10, 40]} />
+          <meshBasicMaterial map={mats[i]} color="#a8c4dc" transparent opacity={l.opacity} depthWrite={false} side={THREE.DoubleSide} toneMapped={false} />
+        </mesh>
+      ))}
+    </group>
+  );
+}
+
+/** Raios de luz do luar: faixas altas, levemente inclinadas, em soma de luz (additive). */
+function Shafts({ tex }: { tex: THREE.Texture }) {
+  const list = useMemo(() => {
+    const rand = mulberry32(311);
+    return Array.from({ length: 9 }, () => {
+      const a = rand() * Math.PI * 2;
+      const r = 8 + rand() * (FOREST.radius - 14);
+      return { x: Math.cos(a) * r, z: Math.sin(a) * r, h: 22 + rand() * 10, w: 3 + rand() * 4, ry: rand() * Math.PI, op: 0.1 + rand() * 0.1 };
+    });
+  }, []);
+  return (
+    <group>
+      {list.map((s, i) => (
+        // inclinados (vêm do alto e da esquerda, onde está a lua); dois planos cruzados
+        <group key={i} position={[s.x, s.h / 2, s.z]} rotation={[0, s.ry, 0.28]}>
+          {[0, Math.PI / 2].map((ry) => (
+            <mesh key={ry} rotation={[0, ry, 0]}>
+              <planeGeometry args={[s.w, s.h]} />
+              <meshBasicMaterial map={tex} transparent opacity={s.op} depthWrite={false} blending={THREE.AdditiveBlending} side={THREE.DoubleSide} fog={false} toneMapped={false} />
+            </mesh>
+          ))}
+        </group>
+      ))}
     </group>
   );
 }

@@ -12,7 +12,7 @@ import { makeCanvas, mulberry32 } from "./textures";
 export type MapPair = { canvas: HTMLCanvasElement; bump: HTMLCanvasElement };
 
 /** Ruído suave e emendável: soma de "manchas" em várias escalas. Retorna valores 0..1. */
-function noiseField(size: number, seed: number, cells: number[], weights: number[]) {
+export function noiseField(size: number, seed: number, cells: number[], weights: number[]) {
   const rand = mulberry32(seed);
   const out = new Float32Array(size * size);
   cells.forEach((n, k) => {

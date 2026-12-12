@@ -6,7 +6,7 @@ import { Instanced, type Placement } from "../Library/Instanced";
 import { mulberry32 } from "../Library/textures";
 import { FOREST } from "../World/constants";
 import { buildForest, GIANT } from "./forestData";
-import { createGrassTexture } from "./forestTextures";
+import { createFernTexture, createGrassTexture } from "./forestTextures";
 import { useQuality } from "../Quality/qualityStore";
 
 // Vegetação rasteira: tufos de grama, cogumelos que brilham e pedras. Tudo em InstancedMesh
@@ -19,7 +19,14 @@ const ROCK_TONES = ["#3a4654", "#44505c", "#2f3a46", "#4a5a5a"];
 export default function Undergrowth() {
   const quality = useQuality();
   const grass = useMemo(createGrassTexture, []);
-  useEffect(() => () => grass.dispose(), [grass]);
+  const fern = useMemo(createFernTexture, []);
+  useEffect(
+    () => () => {
+      grass.dispose();
+      fern.dispose();
+    },
+    [grass, fern],
+  );
 
   // pontos livres: longe dos troncos, da árvore gigante (runas), do portal e da chegada
   const spots = useMemo(() => {
@@ -62,6 +69,17 @@ export default function Undergrowth() {
       grassB.push({ position: [p.x, s * 0.45, p.z], rotation: [0, y + Math.PI / 2, 0], scale: [s, s * 0.9, 1], color });
     });
 
+    // samambaias: maiores, em 2 planos cruzados, mais escuras
+    const fernA: Placement[] = [];
+    const fernB: Placement[] = [];
+    spots.pick(Math.round(520 * q), 0.7).forEach((p, i) => {
+      const s = 1.2 + p.r * 1.1;
+      const y = rand() * Math.PI;
+      const color = i % 2 ? "#3f7a46" : "#2f6a40";
+      fernA.push({ position: [p.x, s * 0.4, p.z], rotation: [0, y, 0], scale: [s, s * 0.8, 1], color });
+      fernB.push({ position: [p.x, s * 0.4, p.z], rotation: [0, y + Math.PI / 2, 0], scale: [s, s * 0.8, 1], color });
+    });
+
     const caps: Placement[] = [];
     const stems: Placement[] = [];
     // grupos de 2 a 4 cogumelos juntos
@@ -87,7 +105,7 @@ export default function Undergrowth() {
         color: ROCK_TONES[i % ROCK_TONES.length],
       };
     });
-    return { grassA, grassB, caps, stems, rocks };
+    return { grassA, grassB, fernA, fernB, caps, stems, rocks };
   }, [quality.particles, spots]);
 
   const blade = <meshStandardMaterial map={grass} alphaTest={0.5} side={THREE.DoubleSide} roughness={0.9} />;
@@ -101,6 +119,12 @@ export default function Undergrowth() {
         <planeGeometry args={[1, 1]} />
         {blade}
       </Instanced>
+      {[data.fernA, data.fernB].map((list, i) => (
+        <Instanced key={i} placements={list}>
+          <planeGeometry args={[1, 1]} />
+          <meshStandardMaterial map={fern} alphaTest={0.5} side={THREE.DoubleSide} roughness={0.85} />
+        </Instanced>
+      ))}
       <Instanced placements={data.stems}>
         <cylinderGeometry args={[1, 1, 1, 6]} />
         <meshStandardMaterial color="#d9d2c4" roughness={0.8} />

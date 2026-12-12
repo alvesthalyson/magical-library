@@ -109,7 +109,7 @@ export default function ConstellationPanel() {
         {formatRange(sign)} · elemento {sign.element}
       </div>
       <div style={{ opacity: 0.5, fontSize: "0.78rem", marginTop: "0.5rem" }}>
-        Datas do zodíaco tropical. O desenho é uma forma simplificada da constelação.
+        Datas do zodíaco tropical. Feche o painel (Esc) e olhe para cima: a constelação se desenha no céu.
       </div>
     </div>
   );

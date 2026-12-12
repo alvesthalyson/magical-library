@@ -7,9 +7,8 @@ import Particles from "../Atmosphere/Particles";
 import { createRuneTexture } from "../Forest/forestTextures";
 import { useQuality } from "../Quality/qualityStore";
 import Portal from "./Portal";
-import ConstellationHologram from "./ConstellationHologram";
+import ObservatorySky from "./ObservatorySky";
 import { PEDESTALS } from "./secretData";
-import { createStarTexture } from "./secretTextures";
 import { SECRET_ROOM } from "./constants";
 import { makeLeather, makeMarble, makeStoneWall } from "../Library/realTextures";
 
@@ -23,13 +22,11 @@ const ORB_COLORS = ["#ffd27a", "#8fd8ff", "#c9a0ff", "#ffb0d0"];
 export default function SecretRoom() {
   const quality = useQuality();
   const rune = useMemo(createRuneTexture, []);
-  const stars = useMemo(createStarTexture, []);
   useEffect(
     () => () => {
       rune.dispose();
-      stars.dispose();
     },
-    [rune, stars],
+    [rune],
   );
 
   // Pedra da parede (circunferência ~60 m, altura 5 m: blocos de ~1 m), mármore do piso
@@ -86,16 +83,11 @@ export default function SecretRoom() {
         );
       })}
 
-      {/* céu estrelado: esfera enorme vista por dentro, ignora a névoa */}
-      <mesh>
-        <sphereGeometry args={[70, 32, 16]} />
-        <meshBasicMaterial map={stars} side={THREE.BackSide} fog={false} depthWrite={false} toneMapped={false} />
-      </mesh>
+      {/* O teto é o céu: Via Láctea, estrelas que cintilam e a constelação escolhida */}
+      <ObservatorySky />
 
       {/* telescópio no centro e pedestais com esferas de luz */}
       <Telescope position={[0, 0, 0]} />
-      {/* Constelação do signo escolhido no painel (tecla E perto do telescópio) */}
-      <ConstellationHologram position={[0, 4.1, 0]} />
       {PEDESTALS.map((p, i) => (
         <group key={i} position={[p.x, 0, p.z]}>
           <mesh position={[0, 0.06, 0]}>

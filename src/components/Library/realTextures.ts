@@ -130,6 +130,18 @@ export function drawLeather(size: number, seed: number): MapPair {
   return { canvas, bump: bumpC.canvas };
 }
 
+// Desenhar custa algumas dezenas de ms; guardamos o resultado para não repetir
+// quando vários materiais usam a mesma imagem (cada textura só muda a repetição).
+const drawn = new Map<string, MapPair>();
+function once(key: string, make: () => MapPair): MapPair {
+  let p = drawn.get(key);
+  if (!p) {
+    p = make();
+    drawn.set(key, p);
+  }
+  return p;
+}
+
 function toTextures(p: MapPair, repeatX = 1, repeatY = 1) {
   const map = new THREE.CanvasTexture(p.canvas);
   map.colorSpace = THREE.SRGBColorSpace;
@@ -142,6 +154,119 @@ function toTextures(p: MapPair, repeatX = 1, repeatY = 1) {
   return { map, bump };
 }
 
-export const makeShelfWood = () => toTextures(drawWood(512, 11, [112, 70, 38]));
-export const makeBackWood = () => toTextures(drawWood(512, 23, [60, 38, 22]));
-export const makeLeather = () => toTextures(drawLeather(256, 5), 1, 1);
+export const makeShelfWood = () => toTextures(once("shelfWood", () => drawWood(512, 11, [112, 70, 38])));
+export const makeBackWood = () => toTextures(once("backWood", () => drawWood(512, 23, [60, 38, 22])));
+export const makeLeather = () => toTextures(once("leather", () => drawLeather(256, 5)), 1, 1);
+
+/**
+ * Blocos de pedra azulada com juntas de argamassa. Um ladrilho = 4 x 4 blocos.
+ * As juntas ficam rebaixadas no relevo; cada bloco tem tom e manchas próprios.
+ */
+export function drawStone(size: number, seed: number): MapPair {
+  const { canvas, ctx } = makeCanvas(size);
+  const bumpC = makeCanvas(size);
+  const rand = mulberry32(seed);
+  const noise = noiseField(size, seed + 1, [6, 16, 48], [0.4, 0.35, 0.25]);
+  const rows = 4;
+  const rowH = size / rows;
+  const cols = 4;
+  const img = ctx.createImageData(size, size);
+  const bimg = bumpC.ctx.createImageData(size, size);
+  // um tom por bloco (a segunda fileira, 3ª etc. são deslocadas meio bloco)
+  const tone: number[][] = Array.from({ length: rows }, () => Array.from({ length: cols + 1 }, () => 0.82 + rand() * 0.3));
+  const joint = Math.max(2, size / 128);
+  for (let y = 0; y < size; y++) {
+    const r = Math.floor(y / rowH);
+    const shift = (r % 2) * (size / cols / 2);
+    for (let x = 0; x < size; x++) {
+      const xs = (x + shift) % size;
+      const c = Math.floor(xs / (size / cols));
+      const inJointX = xs % (size / cols) < joint;
+      const inJointY = y % rowH < joint;
+      const n = noise[y * size + x];
+      const j = inJointX || inJointY;
+      const v = j ? 0.35 : tone[r][c] * (0.8 + n * 0.35);
+      const o = (y * size + x) * 4;
+      img.data[o] = 112 * v;
+      img.data[o + 1] = 116 * v;
+      img.data[o + 2] = 134 * v;
+      img.data[o + 3] = 255;
+      const h = j ? 30 : 150 + (n - 0.5) * 120;
+      bimg.data[o] = bimg.data[o + 1] = bimg.data[o + 2] = Math.max(0, Math.min(255, h));
+      bimg.data[o + 3] = 255;
+    }
+  }
+  ctx.putImageData(img, 0, 0);
+  bumpC.ctx.putImageData(bimg, 0, 0);
+  return { canvas, bump: bumpC.canvas };
+}
+
+/**
+ * Mármore claro-acinzentado com veios finos, usado nas colunas. O relevo traz caneluras
+ * verticais (eixo y da textura = altura da coluna).
+ */
+export function drawMarble(size: number, seed: number): MapPair {
+  const { canvas, ctx } = makeCanvas(size);
+  const bumpC = makeCanvas(size);
+  const warp = noiseField(size, seed, [3, 6, 14], [0.5, 0.3, 0.2]);
+  const cloud = noiseField(size, seed + 1, [4, 12, 40], [0.5, 0.3, 0.2]);
+  const img = ctx.createImageData(size, size);
+  const bimg = bumpC.ctx.createImageData(size, size);
+  for (let y = 0; y < size; y++) {
+    for (let x = 0; x < size; x++) {
+      const i = y * size + x;
+      // veio = pico fino de um seno deformado pelo ruído (diagonal e ondulado)
+      const s = Math.sin(((x + y * (2 / 3)) / size) * Math.PI * 2 * 3 + warp[i] * 9);
+      const vein = Math.pow(1 - Math.abs(s), 14);
+      const v = 0.86 + (cloud[i] - 0.5) * 0.25 - vein * 0.38;
+      const o = i * 4;
+      img.data[o] = 150 * v;
+      img.data[o + 1] = 150 * v;
+      img.data[o + 2] = 166 * v;
+      img.data[o + 3] = 255;
+      // caneluras: 8 ondas verticais por ladrilho
+      const flute = 0.5 + 0.5 * Math.cos((x / size) * Math.PI * 2 * 8);
+      const h = 90 + flute * 110 - vein * 25;
+      bimg.data[o] = bimg.data[o + 1] = bimg.data[o + 2] = Math.max(0, Math.min(255, h));
+      bimg.data[o + 3] = 255;
+    }
+  }
+  ctx.putImageData(img, 0, 0);
+  bumpC.ctx.putImageData(bimg, 0, 0);
+  return { canvas, bump: bumpC.canvas };
+}
+
+/** Trama de tecido (só relevo): fios cruzados. Usada nos tapetes com repetição alta. */
+export function drawWeave(size: number): HTMLCanvasElement {
+  const { canvas, ctx } = makeCanvas(size);
+  const step = size / 8;
+  ctx.fillStyle = "#808080";
+  ctx.fillRect(0, 0, size, size);
+  for (let i = 0; i < 8; i++) {
+    for (let j = 0; j < 8; j++) {
+      const over = (i + j) % 2 === 0;
+      const g = ctx.createLinearGradient(0, i * step, 0, (i + 1) * step);
+      g.addColorStop(0, over ? "#d8d8d8" : "#404040");
+      g.addColorStop(0.5, over ? "#ffffff" : "#707070");
+      g.addColorStop(1, over ? "#d8d8d8" : "#404040");
+      ctx.fillStyle = g;
+      ctx.fillRect(j * step + 1, i * step + 1, step - 2, step - 2);
+    }
+  }
+  return canvas;
+}
+
+// Cópias com repetição própria. As cópias compartilham a mesma imagem.
+function tiled(p: MapPair, rx: number, ry: number) {
+  return toTextures(p, rx, ry);
+}
+export const makeStoneWall = (rx: number, ry: number) => tiled(once("stone", () => drawStone(512, 31)), rx, ry);
+export const makeMarbleColumn = () => tiled(once("marble", () => drawMarble(512, 41)), 1, 5);
+export function makeWeaveBump(rx: number, ry: number) {
+  const t = new THREE.CanvasTexture(drawWeave(128));
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.repeat.set(rx, ry);
+  t.anisotropy = 4;
+  return t;
+}
+export const makeFloorBump = (rx: number, ry: number) => toTextures(once("floorWood", () => drawWood(512, 53, [112, 70, 38])), rx, ry).bump;

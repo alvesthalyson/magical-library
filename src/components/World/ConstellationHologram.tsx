@@ -127,7 +127,7 @@ export default function ConstellationHologram({ position }: { position: [number,
   useFrame(({ clock }, dt) => {
     const g = group.current;
     if (!g) return;
-    const target = st.open === "stars" ? 1 : 0;
+    const target = st.shown ? 1 : 0;
     alpha.current += (target - alpha.current) * Math.min(1, dt * 3);
     g.visible = alpha.current > 0.02;
     if (!g.visible) return;

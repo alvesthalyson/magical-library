@@ -271,3 +271,137 @@ export function makeWeaveBump(rx: number, ry: number) {
   return t;
 }
 export const makeFloorBump = (rx: number, ry: number) => toTextures(once("floorWood", () => drawWood(512, 53, [112, 70, 38])), rx, ry).bump;
+
+/**
+ * Lombada de livro antigo (só luz e sombra: a cor de cada livro vem da cor da instância).
+ * A imagem é estreita e alta, como a lombada: 128 x 512. Os 12% da esquerda ficam lisos
+ * (é a amostra usada nas demais faces do livro). Traz: grão de couro, juntas (sulcos) nas
+ * bordas, faixas em relevo, etiqueta com "linhas de título" e frisos de ouro (claros).
+ * O relevo (bump) deixa as faixas e a etiqueta saltarem sob a luz.
+ */
+export function drawSpine(seed: number): MapPair {
+  const W = 128;
+  const H = 512;
+  const { canvas, ctx } = makeCanvas(W);
+  canvas.height = H;
+  const bumpC = makeCanvas(W);
+  bumpC.canvas.height = H;
+  const b = bumpC.ctx;
+  const rand = mulberry32(seed);
+  const x0 = Math.round(W * 0.12); // início da lombada na imagem
+
+  // base: cinza claro com grão
+  ctx.fillStyle = "#d9d4cc";
+  ctx.fillRect(0, 0, W, H);
+  b.fillStyle = "#808080";
+  b.fillRect(0, 0, W, H);
+  for (let i = 0; i < 5200; i++) {
+    const x = rand() * W;
+    const y = rand() * H;
+    const v = rand();
+    ctx.fillStyle = v < 0.5 ? "rgba(0,0,0,0.07)" : "rgba(255,255,255,0.09)";
+    ctx.fillRect(x, y, 1 + (rand() < 0.2 ? 1 : 0), 1);
+    b.fillStyle = v < 0.5 ? "rgba(0,0,0,0.25)" : "rgba(255,255,255,0.25)";
+    b.fillRect(x, y, 1, 1);
+  }
+  // rachaduras finas e desgaste nas pontas
+  for (let i = 0; i < 4; i++) {
+    const x = x0 + rand() * (W - x0);
+    const y = rand() * H;
+    ctx.strokeStyle = "rgba(0,0,0,0.12)";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.lineTo(x + (rand() - 0.5) * 20, y + 6 + rand() * 18);
+    ctx.stroke();
+  }
+
+  // juntas: sulcos verticais nas duas bordas da lombada
+  for (const x of [x0 + 5, W - 6]) {
+    ctx.fillStyle = "rgba(0,0,0,0.3)";
+    ctx.fillRect(x, 0, 3, H);
+    b.fillStyle = "#202020";
+    b.fillRect(x, 0, 3, H);
+  }
+
+  // faixas em relevo (horizontais): cada uma com realce em cima e sombra embaixo
+  const bands: number[] = [0.07, 0.93];
+  const n = 2 + Math.floor(rand() * 3); // 2 a 4 faixas internas
+  for (let i = 1; i <= n; i++) bands.push(0.07 + ((0.86 * i) / (n + 1)) * (0.9 + rand() * 0.2));
+  const labelAt = [Math.floor(rand() * (bands.length - 1))];
+  bands.sort((a, c) => a - c);
+  for (const f of bands) {
+    const y = Math.round(f * H);
+    const h = 12 + Math.round(rand() * 8);
+    ctx.fillStyle = "rgba(255,255,255,0.28)";
+    ctx.fillRect(x0 + 8, y - h / 2, W - x0 - 16, 3);
+    ctx.fillStyle = "rgba(0,0,0,0.38)";
+    ctx.fillRect(x0 + 8, y + h / 2 - 3, W - x0 - 16, 3);
+    ctx.fillStyle = "rgba(255,255,255,0.1)";
+    ctx.fillRect(x0 + 8, y - h / 2 + 3, W - x0 - 16, h - 6);
+    b.fillStyle = "#e8e8e8";
+    b.fillRect(x0 + 8, y - h / 2, W - x0 - 16, h);
+    // frisos dourados (claros, vão ficar acobreados com a cor do livro) ao lado da faixa
+    ctx.fillStyle = "rgba(255,244,214,0.75)";
+    ctx.fillRect(x0 + 10, y - h / 2 - 6, W - x0 - 20, 2);
+    ctx.fillRect(x0 + 10, y + h / 2 + 4, W - x0 - 20, 2);
+  }
+
+  // etiqueta entre duas faixas: retângulo mais claro e escuro conforme a cor do livro
+  const i0 = labelAt[0];
+  const top = Math.round(bands[i0] * H) + 18;
+  const bottom = Math.round(bands[i0 + 1] * H) - 18;
+  if (bottom - top > 40) {
+    const lx = x0 + 14;
+    const lw = W - x0 - 28;
+    ctx.fillStyle = "rgba(255,248,225,0.85)";
+    ctx.fillRect(lx, top, lw, bottom - top);
+    ctx.strokeStyle = "rgba(60,40,10,0.7)";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(lx + 2, top + 2, lw - 4, bottom - top - 4);
+    // "título": traços horizontais curtos (texto ilegível, só a impressão de texto)
+    ctx.fillStyle = "rgba(40,25,10,0.85)";
+    let y = top + 12;
+    while (y < bottom - 12) {
+      const w = lw * (0.45 + rand() * 0.4);
+      ctx.fillRect(lx + (lw - w) / 2, y, w, 3);
+      y += 9 + rand() * 4;
+    }
+    b.fillStyle = "#d0d0d0";
+    b.fillRect(lx, top, lw, bottom - top);
+  }
+  return { canvas, bump: bumpC.canvas };
+}
+
+export const SPINE_VARIANTS = 6;
+/** Texturas das lombadas dos livros de enfeite: SPINE_VARIANTS desenhos diferentes. */
+export function makeSpineSet() {
+  return Array.from({ length: SPINE_VARIANTS }, (_, i) => {
+    const p = once(`spine${i}`, () => drawSpine(100 + i * 17));
+    const t = toTextures(p);
+    t.map.wrapS = t.map.wrapT = THREE.ClampToEdgeWrapping;
+    t.bump.wrapS = t.bump.wrapT = THREE.ClampToEdgeWrapping;
+    return t;
+  });
+}
+
+/**
+ * Geometria do livro de enfeite: uma caixa 1x1x1 cujas faces maiores de frente e de trás
+ * (±z, onde fica a lombada, conforme o sentido da parede) usam a imagem da lombada, e
+ * cujas demais faces usam só a faixa lisa da esquerda da imagem.
+ */
+export function makeSpineBoxGeometry() {
+  const geo = new THREE.BoxGeometry(1, 1, 1);
+  const uv = geo.getAttribute("uv");
+  for (let face = 0; face < 6; face++) {
+    for (let k = 0; k < 4; k++) {
+      const i = face * 4 + k;
+      const u = uv.getX(i);
+      const v = uv.getY(i);
+      if (face === 4 || face === 5) uv.setXY(i, 0.12 + 0.88 * u, v);
+      else uv.setXY(i, 0.02 + 0.08 * u, 0.3 + 0.2 * v);
+    }
+  }
+  uv.needsUpdate = true;
+  return geo;
+}

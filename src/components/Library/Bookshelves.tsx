@@ -6,7 +6,7 @@ import { mulberry32 } from "./textures";
 import { GALLERY, HALL } from "./constants";
 import { SIDE_WALL, buildLayout } from "./shelfLayout";
 import ShelfSigns from "./shelfSigns";
-import { makeBackWood, makeLeather, makeShelfWood } from "./realTextures";
+import { SPINE_VARIANTS, makeBackWood, makeShelfWood, makeSpineBoxGeometry, makeSpineSet } from "./realTextures";
 
 // Estantes com livros. Cada "trecho" de estante é descrito por um segmento de parede
 // e gerado por uma função só: serve para as paredes retas e também para as
@@ -265,7 +265,15 @@ export function getShelves(): Built {
 export default function Bookshelves() {
   const built = useMemo(() => getShelves(), []);
   // Texturas de madeira e couro (cor + relevo), criadas uma vez só
-  const tex = useMemo(() => ({ wood: makeShelfWood(), back: makeBackWood(), leather: makeLeather() }), []);
+  const tex = useMemo(() => ({ wood: makeShelfWood(), back: makeBackWood() }), []);
+  // Livros de enfeite: 6 desenhos de lombada (faixas em relevo, etiqueta, frisos). Cada livro
+  // vai para um dos 6 grupos (1 draw call por grupo) e a cor da capa vem da instância.
+  const spines = useMemo(() => makeSpineSet(), []);
+  const spineGeo = useMemo(() => makeSpineBoxGeometry(), []);
+  const bookGroups = useMemo(
+    () => Array.from({ length: SPINE_VARIANTS }, (_, v) => built.books.filter((_, i) => i % SPINE_VARIANTS === v)),
+    [built],
+  );
 
   return (
     <group>
@@ -281,11 +289,13 @@ export default function Bookshelves() {
         <boxGeometry args={[1, 1, 1]} />
         <meshStandardMaterial map={tex.wood.map} bumpMap={tex.wood.bump} bumpScale={0.6} roughness={0.6} />
       </Instanced>
-      {/* Livros: material branco, para a cor de cada capa vir da própria instância */}
-      <Instanced placements={built.books}>
-        <boxGeometry args={[1, 1, 1]} />
-        <meshStandardMaterial map={tex.leather.map} bumpMap={tex.leather.bump} bumpScale={0.5} roughness={0.7} />
-      </Instanced>
+      {/* Livros de enfeite: lombada desenhada + relevo; a cor de cada capa vem da própria instância */}
+      {bookGroups.map((group, v) => (
+        <Instanced key={v} placements={group}>
+          <primitive object={spineGeo} attach="geometry" />
+          <meshStandardMaterial map={spines[v].map} bumpMap={spines[v].bump} bumpScale={1.5} roughness={0.65} />
+        </Instanced>
+      ))}
       {/* Placas com o nome de cada categoria */}
       <ShelfSigns signs={SHELF_SIGNS} walls={WALLS} depth={SHELF_DEPTH} />
     </group>

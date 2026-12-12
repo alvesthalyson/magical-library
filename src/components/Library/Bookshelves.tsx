@@ -6,6 +6,7 @@ import { mulberry32 } from "./textures";
 import { GALLERY, HALL } from "./constants";
 import { SIDE_WALL, buildLayout } from "./shelfLayout";
 import ShelfSigns from "./shelfSigns";
+import { makeBackWood, makeLeather, makeShelfWood } from "./realTextures";
 
 // Estantes com livros. Cada "trecho" de estante é descrito por um segmento de parede
 // e gerado por uma função só: serve para as paredes retas e também para as
@@ -14,8 +15,6 @@ import ShelfSigns from "./shelfSigns";
 // Tudo vira apenas 4 InstancedMesh (fundos, tábuas, divisórias e livros),
 // ou seja, 4 chamadas de desenho para dezenas de milhares de peças.
 
-const WOOD_FRAME = "#4a2c18";
-const WOOD_BACK = "#24160d";
 
 // Cores das capas: borgonha, verde, azul-marinho, marrons, ouro velho, preto, roxo
 const BOOK_COLORS = [
@@ -255,25 +254,27 @@ export function getShelves(): Built {
 
 export default function Bookshelves() {
   const built = useMemo(() => getShelves(), []);
+  // Texturas de madeira e couro (cor + relevo), criadas uma vez só
+  const tex = useMemo(() => ({ wood: makeShelfWood(), back: makeBackWood(), leather: makeLeather() }), []);
 
   return (
     <group>
       <Instanced placements={built.backs}>
         <boxGeometry args={[1, 1, 1]} />
-        <meshStandardMaterial color={WOOD_BACK} roughness={0.9} />
+        <meshStandardMaterial map={tex.back.map} bumpMap={tex.back.bump} bumpScale={0.6} roughness={0.9} />
       </Instanced>
       <Instanced placements={built.boards}>
         <boxGeometry args={[1, 1, 1]} />
-        <meshStandardMaterial color={WOOD_FRAME} roughness={0.7} />
+        <meshStandardMaterial map={tex.wood.map} bumpMap={tex.wood.bump} bumpScale={0.6} roughness={0.6} />
       </Instanced>
       <Instanced placements={built.dividers}>
         <boxGeometry args={[1, 1, 1]} />
-        <meshStandardMaterial color={WOOD_FRAME} roughness={0.7} />
+        <meshStandardMaterial map={tex.wood.map} bumpMap={tex.wood.bump} bumpScale={0.6} roughness={0.6} />
       </Instanced>
       {/* Livros: material branco, para a cor de cada capa vir da própria instância */}
       <Instanced placements={built.books}>
         <boxGeometry args={[1, 1, 1]} />
-        <meshStandardMaterial roughness={0.75} />
+        <meshStandardMaterial map={tex.leather.map} bumpMap={tex.leather.bump} bumpScale={0.5} roughness={0.7} />
       </Instanced>
       {/* Placas com o nome de cada categoria */}
       <ShelfSigns signs={SHELF_SIGNS} walls={WALLS} depth={SHELF_DEPTH} />

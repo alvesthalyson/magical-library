@@ -15,6 +15,9 @@ const STATIONS: { zone: Zone; kind: Station; x: number; z: number; reach: number
 export default function StationManager() {
   const camera = useThree((s) => s.camera);
   useFrame(() => {
+    // Com um painel aberto o mouse TEM que ficar solto. Cada clique no painel faz o
+    // PointerLockControls prender o mouse de novo; então soltamos a cada quadro.
+    if (stationStore.get().open && document.pointerLockElement) document.exitPointerLock();
     const zone = worldStore.get().zone;
     const { x, y, z } = camera.position;
     let near: Station | null = null;

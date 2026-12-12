@@ -88,3 +88,6 @@ salão, sons de ambiente da floresta, mais zonas ligadas por portais.
 - **Salão central:** o globo terrestre substitui a esfera armilar. Chegue perto (≈2,8 m) e pressione **E** ou clique: o globo se expande, gire-o com o mouse, escolha um país (ponto dourado ou lista), leia a sinopse e reserve.
 - **Observatório (sala secreta):** perto do globo central, **E** ou clique abre o seletor de dia/mês; o holograma mostra a constelação do signo correspondente.
 - A placa "Segredos" foi removida das estantes.
+
+### Estantes do térreo
+No térreo só existem as estantes das categorias (13 baias nas paredes laterais, com a placa por cima), espaçadas com pedra à mostra entre elas. As baias têm 3 m de altura. O andar de cima continua com estantes em todas as paredes. A distribuição está em `shelfLayout.ts` (`buildLayout`, campo `bays`).

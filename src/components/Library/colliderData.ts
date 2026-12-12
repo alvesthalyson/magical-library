@@ -1,5 +1,5 @@
 import { COLUMNS, GALLERY, HALL, SPIRAL, railSegments } from "./constants";
-import { LEVELS, SHELF_DEPTH, WALLS, wallBox } from "./Bookshelves";
+import { SHELF_BLOCKS, SHELF_DEPTH, wallBox } from "./Bookshelves";
 import { CONSOLES, DESK, TABLES, buildFurniture } from "./Furniture";
 import { DAIS, buildDaisSteps } from "./Dais";
 import { buildSpiral } from "./Staircase";
@@ -59,13 +59,12 @@ export function buildColliders() {
     }
   }
 
-  // Estantes: uma caixa por trecho de parede, do chão até o topo da estante mais alta
-  const shelfTop = Math.max(...LEVELS.map((l) => l.baseY + l.rows * l.rowH));
-  for (const w of WALLS) {
-    const b = wallBox(w);
+  // Estantes: uma caixa por trecho (térreo: só as baias; andar de cima: todas as paredes)
+  for (const { wall, y0, y1 } of SHELF_BLOCKS) {
+    const b = wallBox(wall);
     boxes.push({
-      half: [b.length / 2, shelfTop / 2, SHELF_DEPTH / 2],
-      pos: [b.x, shelfTop / 2, b.z],
+      half: [b.length / 2, (y1 - y0) / 2, SHELF_DEPTH / 2],
+      pos: [b.x, (y0 + y1) / 2, b.z],
       angle: b.angle,
     });
   }

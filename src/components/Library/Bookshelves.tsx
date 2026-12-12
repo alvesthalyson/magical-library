@@ -41,7 +41,7 @@ export const SHELF_DEPTH = 0.5; // profundidade das estantes
 // Dois andares de estantes: o térreo (sob a galeria) e o superior (acima dela).
 // rowH = distância entre prateleiras. Valores maiores = menos livros = mais leve.
 export const LEVELS = [
-  { baseY: 0, rows: 11, rowH: 0.5 }, // topo em 5,5 m, logo abaixo da galeria (5,8 m)
+  { baseY: 0, rows: 6, rowH: 0.5 }, // térreo: só as baias das categorias, topo em 3 m (a placa fica logo acima)
   { baseY: GALLERY.y + 0.25, rows: 18, rowH: 0.55 }, // de 6,25 m até ~16,15 m
 ] as const;
 
@@ -108,6 +108,14 @@ export type ShelfSlot = {
 const LAYOUT = buildLayout();
 const PICKS = LAYOUT.picks;
 export const SHELF_SIGNS = LAYOUT.signs;
+// No térreo só existem as baias das categorias (trechos das paredes laterais); no resto da
+// parede a pedra fica à mostra. O andar de cima continua com estantes em todas as paredes.
+export const GROUND_BAYS: Wall[] = LAYOUT.bays.map((b) => ({ ...WALLS[b.wall], from: b.from, to: b.to }));
+// Blocos sólidos das estantes (para a colisão): trecho de parede + altura inicial e final
+export const SHELF_BLOCKS: { wall: Wall; y0: number; y1: number }[] = [
+  ...GROUND_BAYS.map((wall) => ({ wall, y0: 0, y1: LEVELS[0].rows * LEVELS[0].rowH })),
+  ...WALLS.map((wall) => ({ wall, y0: LEVELS[1].baseY, y1: LEVELS[1].baseY + LEVELS[1].rows * LEVELS[1].rowH })),
+];
 
 type Pick = { id: number; row: number; u: number };
 type Spec = Wall & {
@@ -241,12 +249,14 @@ export function getShelves(): Built {
   if (cache) return cache;
   const out: Built = { books: [], boards: [], dividers: [], backs: [], interactive: [] };
   let seed = 100;
-  LEVELS.forEach((level, li) => {
-    WALLS.forEach((wall, wi) => {
-      const picks = li === 0 ? PICKS.filter((p) => p.wall === wi) : undefined;
-      buildShelves({ ...wall, ...level, depth: SHELF_DEPTH, seed: seed++, picks }, out);
-    });
+  // Térreo: uma estante por baia (os livros legíveis da baia vêm de PICKS, pela parede e posição)
+  GROUND_BAYS.forEach((bay, i) => {
+    const wi = LAYOUT.bays[i].wall;
+    const picks = PICKS.filter((p) => p.wall === wi && p.u >= bay.from && p.u < bay.to);
+    buildShelves({ ...bay, ...LEVELS[0], depth: SHELF_DEPTH, seed: seed++, picks }, out);
   });
+  // Andar de cima: todas as paredes
+  WALLS.forEach((wall) => buildShelves({ ...wall, ...LEVELS[1], depth: SHELF_DEPTH, seed: seed++ }, out));
   out.interactive.sort((a, b) => a.id - b.id);
   cache = out;
   return out;

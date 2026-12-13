@@ -24,12 +24,40 @@ export default function Forest() {
   const quality = useQuality();
   const { trees } = useMemo(() => buildForest(), []);
 
-  const { trunks, tiers } = useMemo(() => {
+  const { trunks, tiers, birchTrunks, birchBlobs, roots } = useMemo(() => {
     const trunks: Placement[] = [];
     const tiers: Placement[] = [];
+    const birchTrunks: Placement[] = [];
+    const birchBlobs: Placement[] = [];
+    const roots: Placement[] = [];
     const rand = mulberry32(606);
     const TIERS = 6;
-    for (const t of trees) {
+    trees.forEach((t, ti) => {
+      // raízes expostas: 4 a 5 "garras" cônicas que saem do pé do tronco
+      const nr = 4 + (ti % 2);
+      for (let k = 0; k < nr; k++) {
+        const a = (k / nr) * Math.PI * 2 + rand();
+        const len = t.trunkR * (2.2 + rand() * 1.6);
+        roots.push({
+          position: [t.x + Math.cos(a) * len * 0.35, t.trunkR * 0.25, t.z + Math.sin(a) * len * 0.35],
+          rotation: [0, Math.PI - a, Math.PI / 2 + 0.35],
+          scale: [t.trunkR * 0.45, len, t.trunkR * 0.45],
+        });
+      }
+      // a cada 6ª árvore: vidoeiro (tronco claro e copa redonda, azul-esverdeada) no lugar do pinheiro
+      if (ti % 6 === 5) {
+        const h = t.h * 0.75;
+        birchTrunks.push({ position: [t.x, h / 2, t.z], scale: [t.trunkR * 0.7, h, t.trunkR * 0.7] });
+        for (let k = 0; k < 4; k++) {
+          const r = t.canopy * (0.75 + rand() * 0.35);
+          birchBlobs.push({
+            position: [t.x + (rand() - 0.5) * t.canopy * 0.9, h * (0.78 + rand() * 0.28), t.z + (rand() - 0.5) * t.canopy * 0.9],
+            scale: [r, r * 0.8, r],
+            color: ["#2a8a78", "#3aa088", "#1f7a6a"][k % 3],
+          });
+        }
+        return;
+      }
       trunks.push({ position: [t.x, t.h / 2, t.z], scale: [t.trunkR, t.h, t.trunkR] });
       // pinheiro: 6 andares recortados, cada um menor que o de baixo e girado ao acaso
       for (let k = 0; k < TIERS; k++) {
@@ -44,8 +72,8 @@ export default function Forest() {
           color: CANOPY[t.tone],
         });
       }
-    }
-    return { trunks, tiers };
+    });
+    return { trunks, tiers, birchTrunks, birchBlobs, roots };
   }, [trees]);
   const tierGeo = useMemo(() => makeJaggedTier(), []);
   useEffect(() => () => tierGeo.dispose(), [tierGeo]);
@@ -113,6 +141,19 @@ export default function Forest() {
       <Instanced placements={trunks}>
         <cylinderGeometry args={[0.7, 1, 1, 8]} />
         <meshStandardMaterial map={bark.map} bumpMap={bark.bump} bumpScale={2} roughness={0.95} />
+      </Instanced>
+      <Instanced placements={roots}>
+        <coneGeometry args={[1, 1, 5]} />
+        <meshStandardMaterial map={bark.map} bumpMap={bark.bump} bumpScale={2} roughness={0.95} />
+      </Instanced>
+      {/* Vidoeiros: tronco claro e copa em bolhas */}
+      <Instanced placements={birchTrunks}>
+        <cylinderGeometry args={[0.7, 1, 1, 8]} />
+        <meshStandardMaterial color="#cfd2c8" bumpMap={bark.bump} bumpScale={1.5} roughness={0.9} />
+      </Instanced>
+      <Instanced placements={birchBlobs}>
+        <icosahedronGeometry args={[1, 1]} />
+        <meshStandardMaterial roughness={0.9} emissive="#06302a" flatShading />
       </Instanced>
       <Instanced placements={tiers}>
         <primitive object={tierGeo} attach="geometry" />

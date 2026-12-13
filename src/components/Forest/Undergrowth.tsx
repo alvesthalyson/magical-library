@@ -5,7 +5,7 @@ import * as THREE from "three";
 import { Instanced, type Placement } from "../Library/Instanced";
 import { mulberry32 } from "../Library/textures";
 import { FOREST } from "../World/constants";
-import { buildForest, GIANT } from "./forestData";
+import { buildForest, GIANT, inStream } from "./forestData";
 import { createBarkTexture, createFernTexture, createGrassTexture } from "./forestTextures";
 import { useQuality } from "../Quality/qualityStore";
 
@@ -36,6 +36,8 @@ export default function Undergrowth() {
     const free = (x: number, z: number, clear: number) => {
       if (Math.hypot(x - FOREST.giantTree[0], z - FOREST.giantTree[2]) < GIANT.trunkR + clear) return false;
       if (Math.hypot(x, z - FOREST.portalZ) < 4) return false;
+      if (inStream(x, z, 0.8)) return false;
+      if (Math.abs(x) < 1.6 && z < FOREST.portalZ + 2 && z > FOREST.giantTree[2]) return false; // caminho de pedras
       return !trees.some((t) => Math.hypot(t.x - x, t.z - z) < t.trunkR + clear);
     };
     const pick = (n: number, clear: number) => {

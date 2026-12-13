@@ -9,6 +9,7 @@ import Portal from "../World/Portal";
 import { FOREST } from "../World/constants";
 import { GIANT, buildForest } from "./forestData";
 import { createBarkTexture, createGroundPatchTexture, createGroundTexture, createMistTexture, createMoonTexture, createNeedleTexture, createRuneTexture, createShaftTexture } from "./forestTextures";
+import Waterways from "./Waterways";
 import Undergrowth from "./Undergrowth";
 import { makeJaggedTier } from "./pineGeometry";
 import { mulberry32 } from "../Library/textures";
@@ -120,6 +121,7 @@ export default function Forest() {
 
       {/* Grama, cogumelos que brilham e pedras */}
       <Undergrowth />
+      <Waterways />
 
       {/* Árvore gigante com copa que brilha */}
       <group position={[gx, 0, gz]}>

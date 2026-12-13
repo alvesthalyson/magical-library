@@ -25,6 +25,15 @@ function inCorridor(x: number, z: number) {
   return Math.abs(x) < 3 && z < FOREST.portalZ + 2 && z > FOREST.giantTree[2];
 }
 
+/** Riacho que atravessa o corredor (decorativo): faixa em z ≈ STREAM.z, de x = -STREAM.halfLen a +STREAM.halfLen. */
+export const STREAM = { z: -8, halfLen: 16, width: 3.2 } as const;
+export function streamZ(x: number) {
+  return STREAM.z + Math.sin(x * 0.35) * 1.2;
+}
+export function inStream(x: number, z: number, pad = 0) {
+  return Math.abs(x) < STREAM.halfLen + pad && Math.abs(z - streamZ(x)) < STREAM.width / 2 + pad;
+}
+
 export function buildForest() {
   const rand = mulberry32(777);
   const trees: Tree[] = [];
@@ -42,6 +51,7 @@ export function buildForest() {
     const tone = Math.floor(rand() * 3);
 
     if (inCorridor(x, z)) continue;
+    if (inStream(x, z, 1.5 + trunkR)) continue;
     if (Math.hypot(x - FOREST.spawn[0], z - FOREST.spawn[2]) < 5) continue; // chegada
     if (Math.hypot(x - FOREST.giantTree[0], z - FOREST.giantTree[2]) < GIANT_CLEAR) continue;
     if (Math.hypot(x, z - FOREST.portalZ) < 6) continue; // portal de volta

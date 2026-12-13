@@ -2,6 +2,7 @@
 
 import { useMemo } from "react";
 import { Instanced, type Placement } from "./Instanced";
+import Halos from "../Atmosphere/Halos";
 import { HALL, LIGHTING } from "./constants";
 
 const BRONZE = "#9a7430";
@@ -74,6 +75,7 @@ export default function Chandelier({ position, intensity = LIGHTING.chandelier }
         <cylinderGeometry args={[0.13, 0.06, 0.1, 10]} />
         <meshStandardMaterial color={BRONZE} metalness={0.8} roughness={0.35} />
       </Instanced>
+      <Halos points={flames.map((f) => f.position)} size={0.9} />
       <Instanced placements={flames}>
         <sphereGeometry args={[0.07, 8, 6]} />
         <meshBasicMaterial color="#ffd28a" toneMapped={false} />

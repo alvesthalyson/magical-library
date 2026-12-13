@@ -7,6 +7,7 @@ import { Physics } from "@react-three/rapier";
 import Hall from "./Hall";
 import MagicWindow from "./MagicWindow";
 import Chandelier from "./Chandelier";
+import LightFX from "./LightFX";
 import Dais from "./Dais";
 import Arches from "./Arches";
 import Ivy from "./Ivy";
@@ -87,6 +88,7 @@ export default function LibraryScene() {
           <Ivy />
           <FloorDecor />
           <Furniture />
+          <LightFX />
           <Bookshelves />
           <Sconces />
           <Particles count={Math.round(ATMOSPHERE.dust * quality.particles)} />

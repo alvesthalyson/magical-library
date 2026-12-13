@@ -1,6 +1,7 @@
 import { COLUMNS, GALLERY, HALL, SPIRAL, railSegments } from "./constants";
 import { SHELF_BLOCKS, SHELF_DEPTH, wallBox } from "./Bookshelves";
 import { CONSOLES, DESK, TABLES, buildFurniture } from "./Furniture";
+import { buildNooks } from "./Nooks";
 import { DAIS, buildDaisSteps } from "./Dais";
 import { buildSpiral } from "./Staircase";
 
@@ -77,6 +78,11 @@ export function buildColliders() {
     boxes.push({ half: [0.25, 0.6, 0.25], pos: [c.position[0], 0.6, c.position[2]], angle: c.rotation?.[1] ?? 0 });
   }
   boxes.push({ half: [DESK.w / 2, 0.55, DESK.d / 2], pos: [DESK.x, 0.55, DESK.z] });
+  // Cantinhos de leitura: poltronas, mesinhas e abajures
+  const nooks = buildNooks();
+  for (const c of nooks.chairs) boxes.push({ half: [0.45, 0.5, 0.42], pos: [c.x, 0.5, c.z], angle: c.angle });
+  for (const t of nooks.tables) cylinders.push({ halfHeight: 0.33, radius: 0.3, pos: [t.x, 0.33, t.z] });
+  for (const l of nooks.lamps) cylinders.push({ halfHeight: 0.75, radius: 0.15, pos: [l.x, 0.75, l.z] });
   for (const c of CONSOLES) {
     boxes.push({ half: [1.65, 0.6, 0.6], pos: [c.x, 0.6, c.z] });
   }

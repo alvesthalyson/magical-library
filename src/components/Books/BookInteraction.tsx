@@ -64,6 +64,13 @@ export default function BookInteraction() {
     const { W, H, T } = BOOK;
     const shelfGeo = new THREE.BoxGeometry(W, H, T);
     shelfGeo.translate(W / 2, H / 2, T / 2); // origem no pé da lombada, como no OpenBook
+    // O BoxGeometry traz 6 grupos (1 por face) e cada grupo vira 1 draw call, mesmo com o
+    // mesmo material. As 4 faces de capa (+y, -y, +z, -z) são vizinhas no índice: junta num
+    // grupo só. Resultado: 3 draw calls por livro em vez de 6 (206 livros: -600 chamadas).
+    shelfGeo.clearGroups();
+    shelfGeo.addGroup(0, 6, 0); // borda das folhas
+    shelfGeo.addGroup(6, 6, 1); // lombada
+    shelfGeo.addGroup(12, 24, 2); // capa
     const glowGeo = new THREE.BoxGeometry(W + 0.016, H + 0.016, T + 0.016);
     glowGeo.translate(W / 2, H / 2, T / 2);
     const glowMat = new THREE.MeshBasicMaterial({
@@ -89,8 +96,8 @@ export default function BookInteraction() {
         roughness: 0.6,
         ...(b.secret ? { emissive: "#ffffff", emissiveMap: spines[i], emissiveIntensity: 0.4 } : {}),
       });
-      // ordem das faces: +x (borda das folhas), -x (lombada), +y, -y, +z, -z
-      return { list: [paper, spine, cover, cover, cover, cover], cover, spine };
+      // grupos: 0 = borda das folhas (+x), 1 = lombada (-x), 2 = capa (as outras 4 faces)
+      return { list: [paper, spine, cover], cover, spine };
     });
     return { shelfGeo, glowGeo, glowMat, paper, spines, mats };
   }, [anisotropy]);
@@ -238,7 +245,8 @@ export default function BookInteraction() {
 
     // O livro que está nas mãos some da estante
     groups.current.forEach((g, i) => {
-      if (g) g.visible = st.activeId !== i;
+      // também some quando está longe (>26 m, já dentro da névoa): menos draw calls
+      if (g) g.visible = st.activeId !== i && poses[i].position.distanceToSquared(camera.position) < 676;
     });
 
     // --- 2) Livro aberto ---

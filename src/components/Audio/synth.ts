@@ -130,18 +130,128 @@ export function playBookThud(ctx: BaseAudioContext, dest: AudioNode, when = ctx.
   burst(ctx, dest, when, { type: "lowpass", from: 900, to: 300, gain: 0.18 * strength, dur: 0.12, attack: 0.005 });
 }
 
-/** Passo no piso de pedra (volume e tom variam um pouco a cada passo). */
-export function playStep(ctx: BaseAudioContext, dest: AudioNode, when = ctx.currentTime) {
+export type Surface = "stone" | "wood" | "grass" | "marble";
+
+/** Passo: o som muda conforme o piso (pedra seca, madeira oca, grama macia, mármore com eco). */
+export function playStep(ctx: BaseAudioContext, dest: AudioNode, when = ctx.currentTime, surface: Surface = "stone") {
   const v = 0.85 + Math.random() * 0.3;
-  burst(ctx, dest, when, {
-    type: "lowpass",
-    from: 450 * v,
-    to: 180,
-    gain: 0.22 * v,
-    dur: 0.1,
-    attack: 0.006,
+  switch (surface) {
+    case "wood":
+      burst(ctx, dest, when, { type: "bandpass", from: 700 * v, to: 300, q: 2, gain: 0.26 * v, dur: 0.09, attack: 0.004 });
+      thump(ctx, dest, when, 150 * v, 70, 0.2 * v, 0.12); // "toc" oco da madeira
+      break;
+    case "grass":
+      burst(ctx, dest, when, { type: "bandpass", from: 2600 * v, to: 1500, q: 0.6, gain: 0.16 * v, dur: 0.16, attack: 0.03 });
+      thump(ctx, dest, when, 70 * v, 45, 0.07 * v, 0.1);
+      break;
+    case "marble":
+      burst(ctx, dest, when, { type: "highpass", from: 1800 * v, to: 900, gain: 0.12 * v, dur: 0.05, attack: 0.002 });
+      thump(ctx, dest, when, 95 * v, 55, 0.12 * v, 0.1);
+      // pequeno "eco" curto
+      burst(ctx, dest, when + 0.11, { type: "highpass", from: 1500, to: 900, gain: 0.04 * v, dur: 0.08, attack: 0.004 });
+      break;
+    default:
+      burst(ctx, dest, when, { type: "lowpass", from: 450 * v, to: 180, gain: 0.22 * v, dur: 0.1, attack: 0.006 });
+      thump(ctx, dest, when, 85 * v, 50, 0.12 * v, 0.09);
+  }
+}
+
+/**
+ * Ambientes por zona. Cada camada tem um ganho que o AudioManager leva a 1 na zona certa
+ * (e a 0 nas outras), com transição suave:
+ *   forest -> vento nas árvores (ruído com filtro que oscila) + grilos (tons agudos pulsando)
+ *   secret -> zumbido grave do observatório (2 tons levemente desafinados)
+ */
+export function startZoneAmbience(ctx: BaseAudioContext, dest: AudioNode) {
+  const forest = ctx.createGain();
+  const secret = ctx.createGain();
+  forest.gain.value = 0;
+  secret.gain.value = 0;
+  forest.connect(dest);
+  secret.connect(dest);
+  const sources: Array<OscillatorNode | AudioBufferSourceNode> = [];
+
+  // vento
+  const wind = ctx.createBufferSource();
+  wind.buffer = noise(ctx);
+  wind.loop = true;
+  const wf = ctx.createBiquadFilter();
+  wf.type = "bandpass";
+  wf.frequency.value = 500;
+  wf.Q.value = 0.7;
+  const wg = ctx.createGain();
+  wg.gain.value = 0.08;
+  const wlfo = ctx.createOscillator();
+  wlfo.frequency.value = 0.12;
+  const wlfoG = ctx.createGain();
+  wlfoG.gain.value = 220;
+  wlfo.connect(wlfoG);
+  wlfoG.connect(wf.frequency);
+  const wlfo2 = ctx.createOscillator();
+  wlfo2.frequency.value = 0.07;
+  const wlfo2G = ctx.createGain();
+  wlfo2G.gain.value = 0.04;
+  wlfo2.connect(wlfo2G);
+  wlfo2G.connect(wg.gain);
+  wind.connect(wf);
+  wf.connect(wg);
+  wg.connect(forest);
+  wind.start();
+  wlfo.start();
+  wlfo2.start();
+  sources.push(wind, wlfo, wlfo2);
+
+  // grilos: 3 tons agudos cujo volume pulsa rápido (AM)
+  [4300, 4650, 5100].forEach((f, i) => {
+    const osc = ctx.createOscillator();
+    osc.type = "sine";
+    osc.frequency.value = f;
+    const g = ctx.createGain();
+    g.gain.value = 0.0;
+    const am = ctx.createOscillator();
+    am.type = "square";
+    am.frequency.value = 11 + i * 2.3; // "cri-cri-cri"
+    const amG = ctx.createGain();
+    amG.gain.value = 0.006;
+    const bias = ctx.createConstantSource();
+    bias.offset.value = 0.006;
+    am.connect(amG);
+    amG.connect(g.gain);
+    bias.connect(g.gain);
+    osc.connect(g);
+    g.connect(forest);
+    osc.start();
+    am.start();
+    bias.start();
+    sources.push(osc, am);
   });
-  thump(ctx, dest, when, 85 * v, 50, 0.12 * v, 0.09);
+
+  // zumbido do observatório
+  [55, 82.5, 110.4].forEach((f, i) => {
+    const osc = ctx.createOscillator();
+    osc.type = i ? "sine" : "triangle";
+    osc.frequency.value = f;
+    const g = ctx.createGain();
+    g.gain.value = 0.03 / (i + 1);
+    osc.connect(g);
+    g.connect(secret);
+    osc.start();
+    sources.push(osc);
+  });
+
+  return {
+    setZone(zone: "library" | "forest" | "secret") {
+      const t = ctx.currentTime;
+      forest.gain.setTargetAtTime(zone === "forest" ? 1 : 0, t, 0.8);
+      secret.gain.setTargetAtTime(zone === "secret" ? 1 : 0, t, 0.8);
+    },
+    stop() {
+      const t = ctx.currentTime;
+      forest.gain.setTargetAtTime(0, t, 0.3);
+      secret.gain.setTargetAtTime(0, t, 0.3);
+      sources.forEach((src) => src.stop(t + 2));
+    },
+  };
 }
 
 const PENTATONIC = [523.25, 587.33, 659.25, 783.99, 880];

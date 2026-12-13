@@ -5,12 +5,26 @@ import { useFrame, useThree } from "@react-three/fiber";
 import { bookStore } from "../Books/bookStore";
 import { soundStore } from "./soundStore";
 import { worldStore } from "../World/worldStore";
-import { playBookThud, playChime, playPageTurn, playPortal, playStep, startAmbience } from "./synth";
+import { playBookThud, playChime, playPageTurn, playPortal, playStep, startAmbience, startZoneAmbience, type Surface } from "./synth";
 
 const MASTER = 0.6; // volume geral
 const STEP_DISTANCE = 0.75; // um passo a cada 0,75 m andados (correndo, passos mais rápidos)
 
-type AudioState = { ctx: AudioContext; master: GainNode; stop: () => void };
+type AudioState = {
+  ctx: AudioContext;
+  master: GainNode;
+  stop: () => void;
+  zones: ReturnType<typeof startZoneAmbience>;
+};
+
+// Piso sob os pés, conforme a zona e a altura
+function surfaceAt(y: number, z: number): Surface {
+  const zone = worldStore.get().zone;
+  if (zone === "forest") return "grass";
+  if (zone === "secret") return "marble";
+  if (y > 3.5 || z < -19) return "wood"; // galeria e palco
+  return "stone";
+}
 
 // Liga os sons à cena: ambiente, passos, livros e sininhos. Não desenha nada.
 //   - O áudio só começa depois do primeiro clique (regra dos navegadores).
@@ -41,7 +55,9 @@ export default function AudioManager() {
       const master = ctx.createGain();
       master.gain.value = soundStore.get().enabled ? MASTER : 0;
       master.connect(ctx.destination);
-      audio.current = { ctx, master, stop: startAmbience(ctx, master) };
+      const zones = startZoneAmbience(ctx, master);
+      zones.setZone(worldStore.get().zone);
+      audio.current = { ctx, master, stop: startAmbience(ctx, master), zones };
       soundStore.set({ ready: true });
     };
 
@@ -71,6 +87,7 @@ export default function AudioManager() {
       const a = audio.current;
       if (fading && !wasFading && a && soundStore.get().enabled) playPortal(a.ctx, a.master);
       wasFading = fading;
+      a?.zones.setZone(worldStore.get().zone);
       const secret = worldStore.get().secret;
       if (secret && !wasSecret && a && soundStore.get().enabled) playPortal(a.ctx, a.master);
       wasSecret = secret;
@@ -104,6 +121,7 @@ export default function AudioManager() {
       unsubSound();
       clearTimeout(timer);
       audio.current?.stop();
+      audio.current?.zones.stop();
       void audio.current?.ctx.close();
       audio.current = null;
       soundStore.set({ ready: false });
@@ -128,7 +146,7 @@ export default function AudioManager() {
     w.dist += moved;
     if (w.dist >= STEP_DISTANCE) {
       w.dist -= STEP_DISTANCE;
-      playStep(a.ctx, a.master);
+      playStep(a.ctx, a.master, a.ctx.currentTime, surfaceAt(camera.position.y, z));
     }
   });
 

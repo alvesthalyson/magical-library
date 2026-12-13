@@ -48,6 +48,10 @@ import Forest, { Sky } from "../Forest/Forest";
 import ForestColliders from "../Forest/ForestColliders";
 import { LIBRARY_PORTAL } from "../World/constants";
 import Instructions from "../UI/Instructions";
+import { Beacon, PoseTracker, ReadySignal } from "../Guide/GuideScene";
+import SearchPanel from "../Guide/SearchPanel";
+import Minimap from "../Guide/Minimap";
+import LoadingScreen from "../Guide/LoadingScreen";
 import InteractionPrompt from "../UI/InteractionPrompt";
 import BookReader from "../UI/BookReader";
 import { ATMOSPHERE, DEBUG_PHYSICS, LIGHTING } from "./constants";
@@ -116,6 +120,10 @@ export default function LibraryScene() {
         </ZoneGroup>
 
         <BookInteraction />
+        <PoseTracker />
+        <ZoneGroup zone="library">
+          <Beacon />
+        </ZoneGroup>
         <SecretManager />
         <StationManager />
         <AudioManager />
@@ -131,6 +139,7 @@ export default function LibraryScene() {
             <ForestColliders />
             <SecretColliders />
             <Player />
+            <ReadySignal />
           </Physics>
         </Suspense>
 
@@ -139,6 +148,9 @@ export default function LibraryScene() {
       </Canvas>
 
       <Instructions />
+      <Minimap />
+      <SearchPanel />
+      <LoadingScreen />
       <InteractionPrompt />
       <BookReader />
       <SoundHint />

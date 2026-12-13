@@ -91,3 +91,10 @@ salão, sons de ambiente da floresta, mais zonas ligadas por portais.
 
 ### Estantes do térreo
 No térreo só existem as estantes das categorias (13 baias nas paredes laterais, com a placa por cima), espaçadas com pedra à mostra entre elas. As baias têm 3 m de altura. O andar de cima continua com estantes em todas as paredes. A distribuição está em `shelfLayout.ts` (`buildLayout`, campo `bays`).
+
+## Busca, minimapa e sons (fase 8)
+- **F**: busca de livros por título, autor ou categoria. Ao escolher, um feixe de luz dourado aparece sobre o livro na estante e o minimapa marca o ponto (`Guide/`). O guia some ao abrir o livro.
+- **Minimapa** (canto superior direito, só na biblioteca): baias, escada, globo, vitral, você e o livro procurado.
+- **Tela de carregamento** com dicas (`Guide/LoadingScreen.tsx`).
+- **Sons**: passos mudam com o piso (pedra, madeira, grama, mármore); vento e grilos na floresta; zumbido no observatório (`Audio/synth.ts`).
+- Escada, palco e portais agora usam madeira/pedra procedurais, balaústres, tapete e runas.

@@ -31,7 +31,7 @@ export default function SoundHint() {
         textShadow: "0 1px 4px rgba(0,0,0,0.9)",
       }}
     >
-      M · som {sound.enabled ? "ligado" : "desligado"} &nbsp;·&nbsp; Q · qualidade &nbsp;·&nbsp; P · desempenho
+      F · buscar &nbsp;·&nbsp; M · som {sound.enabled ? "ligado" : "desligado"} &nbsp;·&nbsp; Q · qualidade &nbsp;·&nbsp; P · desempenho
       &nbsp;·&nbsp; R · reservas ({book.reserved.length}) &nbsp;·&nbsp; Livros lidos: {book.read.length}/{BOOKS.length}
     </div>
   );

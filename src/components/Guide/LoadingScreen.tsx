@@ -15,7 +15,12 @@ const TIPS = [
 export default function LoadingScreen() {
   const { ready } = useGuideState();
   const [gone, setGone] = useState(false);
-  const [tip] = useState(() => TIPS[Math.floor(Math.random() * TIPS.length)]);
+  const [tip, setTip] = useState(TIPS[0]);
+
+  // sorteia a dica só no navegador (Math.random durante a renderização do servidor é proibido)
+  useEffect(() => {
+    setTip(TIPS[Math.floor(Math.random() * TIPS.length)]);
+  }, []);
 
   useEffect(() => {
     if (!ready) return;

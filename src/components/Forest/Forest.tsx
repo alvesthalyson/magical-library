@@ -10,6 +10,7 @@ import { FOREST } from "../World/constants";
 import { GIANT, buildForest } from "./forestData";
 import { createBarkTexture, createGroundPatchTexture, createGroundTexture, createMistTexture, createMoonTexture, createNeedleTexture, createRuneTexture, createShaftTexture } from "./forestTextures";
 import Waterways from "./Waterways";
+import CherryTree from "./CherryTree";
 import Undergrowth from "./Undergrowth";
 import { makeJaggedTier } from "./pineGeometry";
 import { mulberry32 } from "../Library/textures";
@@ -112,17 +113,6 @@ export default function Forest() {
   );
 
   const [gx, , gz] = FOREST.giantTree;
-  const canopyBlobs = useMemo<Array<[number, number, number, number]>>(
-    () => [
-      [0, 30, 0, 11],
-      [-8, 26, 3, 8],
-      [8, 27, -2, 8.5],
-      [2, 24, 8, 7],
-      [-3, 33, -5, 7.5],
-    ],
-    [],
-  );
-
   return (
     <group position={FOREST.center}>
       {/* Chão */}
@@ -166,23 +156,18 @@ export default function Forest() {
 
       {/* Árvore gigante com copa que brilha */}
       <group position={[gx, 0, gz]}>
+        {/* tronco de cerejeira (casca acinzentada com tom rosado) */}
         <mesh position={[0, GIANT.h / 2, 0]}>
           <cylinderGeometry args={[GIANT.trunkR * 0.75, GIANT.trunkR * 1.3, GIANT.h, 16]} />
-          <meshStandardMaterial map={barkGiant.map} bumpMap={barkGiant.bump} bumpScale={3} color="#ffffff" roughness={0.9} emissive="#120a1a" />
+          <meshStandardMaterial map={barkGiant.map} bumpMap={barkGiant.bump} bumpScale={3} color="#c9a8ae" roughness={0.9} emissive="#1a0e14" />
         </mesh>
-        {canopyBlobs.map(([x, y, z, r], i) => (
-          <mesh key={i} position={[x, y, z]}>
-            <icosahedronGeometry args={[r, 2]} />
-            <meshStandardMaterial color="#1b7480" emissive="#0f5560" emissiveIntensity={0.7} roughness={1} flatShading />
-          </mesh>
-        ))}
+        <CherryTree />
         {/* Círculo de runas no chão */}
         <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.04, 0]}>
           <planeGeometry args={[16, 16]} />
           <meshBasicMaterial map={runes} transparent depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} />
         </mesh>
-        <pointLight position={[0, 20, 6]} color="#5fd0ff" intensity={900} distance={45} />
-        <pointLight position={[0, 1.6, 0]} color="#ffcf6a" intensity={90} distance={14} />
+                <pointLight position={[0, 1.6, 0]} color="#ffcf6a" intensity={90} distance={14} />
       </group>
 
       {/* Neblina rasteira em 3 camadas que deslizam devagar */}

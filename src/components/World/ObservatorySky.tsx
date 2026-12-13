@@ -116,16 +116,17 @@ function glowTexture() {
 
 function meteorTexture() {
   const c = document.createElement("canvas");
-  c.width = 256;
+  c.width = 512;
   c.height = 16;
   const ctx = c.getContext("2d");
   if (!ctx) throw new Error("Canvas 2D indisponível neste navegador");
-  const g = ctx.createLinearGradient(0, 0, 256, 0);
+  const g = ctx.createLinearGradient(0, 0, 512, 0);
   g.addColorStop(0, "rgba(255,255,255,0)");
+  g.addColorStop(0.5, "rgba(150,190,255,0.25)");
   g.addColorStop(0.85, "rgba(200,225,255,0.8)");
   g.addColorStop(1, "rgba(255,255,255,1)");
   ctx.fillStyle = g;
-  ctx.fillRect(0, 5, 256, 6);
+  ctx.fillRect(0, 5, 512, 6);
   return new THREE.CanvasTexture(c);
 }
 
@@ -387,7 +388,7 @@ function Sky() {
 
       {/* estrela cadente */}
       <mesh ref={meteor} frustumCulled={false}>
-        <planeGeometry args={[9, 0.35]} />
+        <planeGeometry args={[20, 0.35]} />
         <meshBasicMaterial ref={meteorMat} map={meteorTex} transparent opacity={0} depthWrite={false} blending={THREE.AdditiveBlending} fog={false} toneMapped={false} />
       </mesh>
     </group>

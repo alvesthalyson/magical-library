@@ -10,6 +10,7 @@ import Portal from "./Portal";
 import ObservatorySky from "./ObservatorySky";
 import { PEDESTALS } from "./secretData";
 import { SECRET_ROOM } from "./constants";
+import ObservatoryProps from "./ObservatoryProps";
 import { makeLeather, makeMarble, makeStoneWall } from "../Library/realTextures";
 
 const ORB_COLORS = ["#ffd27a", "#8fd8ff", "#c9a0ff", "#ffb0d0"];
@@ -108,6 +109,9 @@ export default function SecretRoom() {
           </mesh>
         </group>
       ))}
+
+      {/* nichos na parede, mesa com astrolábio, lunetas e mapa estelar */}
+      <ObservatoryProps />
 
       {/* luzes: dourada no centro, violeta mais ao fundo */}
       <pointLight position={[0, 3.2, 0]} color="#ffd58a" intensity={80} distance={20} />

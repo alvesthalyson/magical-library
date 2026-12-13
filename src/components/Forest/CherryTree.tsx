@@ -111,6 +111,8 @@ function growCrown() {
   const grow = (start: THREE.Vector3, dir: THREE.Vector3, len: number, r: number, depth: number, left: number) => {
     if (segs.length > 520) return;
     const end = start.clone().addScaledVector(dir, len);
+    // galhos ficam dentro de uma cúpula larga (elipsoide): a copa sai redonda, sem "braços" soltos
+    if ((end.x / 13) ** 2 + ((end.y - 22) / 9) ** 2 + (end.z / 13) ** 2 > 1) return;
     segs.push({ a: start, b: end, r, depth });
     if (depth >= 1) tips.push({ p: end, d: dir });
     if (left > 1) {
@@ -125,10 +127,10 @@ function growCrown() {
   const n = 8;
   for (let i = 0; i < n; i++) {
     const a = (i / n) * Math.PI * 2 + rand() * 0.5;
-    const el = 0.55 + rand() * 0.4;
+    const el = 0.75 + rand() * 0.35;
     const dir = new THREE.Vector3(Math.cos(a) * Math.cos(el), Math.sin(el), Math.sin(a) * Math.cos(el)).normalize();
-    const start = new THREE.Vector3(Math.cos(a) * 1.2, 13 + rand() * 7, Math.sin(a) * 1.2);
-    grow(start, dir, 5 + rand() * 1.5, 0.55, 0, 3);
+    const start = new THREE.Vector3(Math.cos(a) * 1.2, 12 + rand() * 4, Math.sin(a) * 1.2);
+    grow(start, dir, 4 + rand() * 1.2, 0.55, 0, 3);
   }
   void up;
   return { segs, tips, rand };
@@ -201,16 +203,15 @@ export default function CherryTree() {
       cards.push({ position: [x, y, z], rotation: [rx, ry, rz], scale: [size, size, size], color });
       cards.push({ position: [x, y, z], rotation: [rx, ry + Math.PI / 2, rz], scale: [size, size, size], color });
     };
-    for (const t of tips) {
-      for (let k = 0; k < 2; k++) {
-        addCard(t.p.x + (rand() - 0.5) * 1.6, t.p.y + (rand() - 0.2) * 1.4, t.p.z + (rand() - 0.5) * 1.6, 2.4 + rand() * 1.8);
-      }
-    }
-    for (let i = 0; i < 90; i++) {
-      const r = Math.sqrt(rand()) * CROWN_R;
+    for (const t of tips) addCard(t.p.x + (rand() - 0.5), t.p.y + rand() * 0.8, t.p.z + (rand() - 0.5), 2.6 + rand() * 1.6);
+    // cachos soltos preenchendo a cúpula (mais perto da superfície, onde se vê a copa)
+    for (let i = 0; i < 300; i++) {
+      const u = rand() * 2 - 1;
       const a = rand() * Math.PI * 2;
-      const dome = Math.sqrt(Math.max(0, 1 - (r / (CROWN_R + 1)) ** 2));
-      addCard(Math.cos(a) * r, 16.5 + dome * (6 + rand() * 6), Math.sin(a) * r, 2.6 + rand() * 1.8);
+      const q = Math.sqrt(1 - u * u);
+      const k = 0.5 + 0.5 * Math.cbrt(rand()); // 0,5..1 do raio da cúpula
+      const y = Math.max(15.5, 22 + u * 9 * k);
+      addCard(Math.cos(a) * q * 13.5 * k, y, Math.sin(a) * q * 13.5 * k, 3 + rand() * 1.6);
     }
     // contrafortes no pé do tronco (raízes grossas)
     const buttress: Placement[] = Array.from({ length: 7 }, (_, i) => {
@@ -278,7 +279,7 @@ export default function CherryTree() {
       {/* cachos de flores (planos com textura recortada) */}
       <Instanced placements={cards}>
         <planeGeometry args={[1, 1]} />
-        <meshStandardMaterial map={blossom} alphaTest={0.5} side={THREE.DoubleSide} emissive="#ff8fbf" emissiveMap={blossom} emissiveIntensity={0.35} roughness={0.85} />
+        <meshStandardMaterial map={blossom} alphaTest={0.5} side={THREE.DoubleSide} emissive="#ff8fbf" emissiveMap={blossom} emissiveIntensity={0.5} roughness={0.85} />
       </Instanced>
       {/* tapete de pétalas no chão */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.05, 0]}>

@@ -6,7 +6,7 @@ import { Instanced, type Placement } from "../Library/Instanced";
 import { mulberry32 } from "../Library/textures";
 import { FOREST } from "../World/constants";
 import { buildForest, GIANT } from "./forestData";
-import { createFernTexture, createGrassTexture } from "./forestTextures";
+import { createBarkTexture, createFernTexture, createGrassTexture } from "./forestTextures";
 import { useQuality } from "../Quality/qualityStore";
 
 // Vegetação rasteira: tufos de grama, cogumelos que brilham e pedras. Tudo em InstancedMesh
@@ -20,6 +20,7 @@ export default function Undergrowth() {
   const quality = useQuality();
   const grass = useMemo(createGrassTexture, []);
   const fern = useMemo(createFernTexture, []);
+  const bark = useMemo(() => createBarkTexture(), []);
   useEffect(
     () => () => {
       grass.dispose();
@@ -105,7 +106,31 @@ export default function Undergrowth() {
         color: ROCK_TONES[i % ROCK_TONES.length],
       };
     });
-    return { grassA, grassB, fernA, fernB, caps, stems, rocks };
+
+    // troncos caídos: cilindros deitados, levemente inclinados, com um toco quebrado na ponta
+    const logs: Placement[] = spots.pick(Math.round(26 * q), 1.2).map((p) => {
+      const len = 2.5 + p.r * 3.5;
+      const rad = 0.18 + p.r * 0.14;
+      return {
+        position: [p.x, rad * 0.9, p.z],
+        rotation: [0, rand() * Math.PI, Math.PI / 2 + (rand() - 0.5) * 0.12],
+        scale: [rad, len, rad],
+      };
+    });
+    // flores azuis que brilham: haste fina + cabeça emissiva, em grupinhos
+    const fStems: Placement[] = [];
+    const fHeads: Placement[] = [];
+    for (const c of spots.pick(Math.round(90 * q), 0.5)) {
+      const n = 3 + Math.floor(rand() * 4);
+      for (let k = 0; k < n; k++) {
+        const x = c.x + (rand() - 0.5) * 0.9;
+        const z = c.z + (rand() - 0.5) * 0.9;
+        const h = 0.25 + rand() * 0.3;
+        fStems.push({ position: [x, h / 2, z], scale: [0.012, h, 0.012] });
+        fHeads.push({ position: [x, h, z], scale: [0.05, 0.05, 0.05], color: rand() < 0.5 ? "#4fb4ff" : "#8fd8ff" });
+      }
+    }
+    return { grassA, grassB, fernA, fernB, caps, stems, rocks, logs, fStems, fHeads };
   }, [quality.particles, spots]);
 
   const blade = <meshStandardMaterial map={grass} alphaTest={0.5} side={THREE.DoubleSide} roughness={0.9} />;
@@ -132,6 +157,18 @@ export default function Undergrowth() {
       {/* chapéu: meia esfera que brilha sozinha (não depende de luz) */}
       <Instanced placements={data.caps}>
         <sphereGeometry args={[1, 10, 6, 0, Math.PI * 2, 0, Math.PI / 2]} />
+        <meshBasicMaterial toneMapped={false} />
+      </Instanced>
+      <Instanced placements={data.logs}>
+        <cylinderGeometry args={[1, 1.12, 1, 9]} />
+        <meshStandardMaterial map={bark.map} bumpMap={bark.bump} bumpScale={1} color="#8a7a6a" roughness={0.95} />
+      </Instanced>
+      <Instanced placements={data.fStems}>
+        <cylinderGeometry args={[1, 1, 1, 4]} />
+        <meshStandardMaterial color="#2f6a40" roughness={0.9} />
+      </Instanced>
+      <Instanced placements={data.fHeads}>
+        <icosahedronGeometry args={[1, 1]} />
         <meshBasicMaterial toneMapped={false} />
       </Instanced>
       <Instanced placements={data.rocks}>

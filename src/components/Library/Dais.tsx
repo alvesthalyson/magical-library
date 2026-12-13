@@ -3,11 +3,11 @@
 import { useMemo } from "react";
 import { Instanced, type Placement } from "./Instanced";
 import { HALL } from "./constants";
+import { makeShelfWood, makeWeaveBump } from "./realTextures";
 
 // Palco elevado sob o vitral, com uma escada central de 5 degraus
 // (é o "patamar com escada" que aparece no topo da planta).
 
-const WOOD = "#5a3820";
 const BRONZE = "#9a7430";
 
 // Exportado: a colisão usa as mesmas medidas
@@ -37,19 +37,57 @@ export function buildDaisSteps(): Placement[] {
 export default function Dais() {
   const frontZ = -HALL.length / 2 + DAIS.landingDepth;
   const steps = useMemo(buildDaisSteps, []);
+  const wood = useMemo(() => makeShelfWood(), []);
+  const weave = useMemo(() => makeWeaveBump(40, 80), []);
+  const woodMat = <meshStandardMaterial map={wood.map} bumpMap={wood.bump} bumpScale={0.5} roughness={0.5} />;
+  // tapete vermelho: um retângulo fino em cada degrau e no meio do patamar
+  const runner = useMemo<Placement[]>(() => {
+    const list: Placement[] = steps.map((_, i) => ({
+      position: [0, DAIS.landingH - DAIS.stepRise * (i + 1) + 0.011, frontZ + DAIS.stepRun * (i + 0.5)] as [number, number, number],
+      scale: [2.6, 0.022, DAIS.stepRun] as [number, number, number],
+    }));
+    list.push({
+      position: [0, DAIS.landingH + 0.011, -HALL.length / 2 + (DAIS.landingDepth - 0.1) / 2 + 0.05],
+      scale: [2.6, 0.022, DAIS.landingDepth - 0.2],
+    });
+    return list;
+  }, [steps]);
 
   return (
     <group>
       {/* Patamar */}
       <mesh position={[0, DAIS.landingH / 2, -HALL.length / 2 + DAIS.landingDepth / 2]}>
         <boxGeometry args={[DAIS.landingWidth, DAIS.landingH, DAIS.landingDepth]} />
-        <meshStandardMaterial color={WOOD} roughness={0.6} />
+        {woodMat}
       </mesh>
 
       <Instanced placements={steps}>
         <boxGeometry args={[1, 1, 1]} />
-        <meshStandardMaterial color={WOOD} roughness={0.6} />
+        {woodMat}
       </Instanced>
+
+      <Instanced placements={runner}>
+        <boxGeometry args={[1, 1, 1]} />
+        <meshStandardMaterial color="#7a1f2e" bumpMap={weave} bumpScale={0.4} roughness={0.95} />
+      </Instanced>
+
+      {/* friso de latão na quina do patamar e painéis entalhados dos dois lados da escada */}
+      <mesh position={[0, DAIS.landingH + 0.012, frontZ + 0.02]}>
+        <boxGeometry args={[DAIS.landingWidth, 0.03, 0.08]} />
+        <meshStandardMaterial color={BRONZE} metalness={0.85} roughness={0.3} />
+      </mesh>
+      {[-1, 1].map((s) => (
+        <group key={s} position={[s * 3.5, 0.6, frontZ + 0.03]}>
+          <mesh>
+            <boxGeometry args={[2.4, 0.84, 0.05]} />
+            <meshStandardMaterial color="#2a180e" roughness={0.7} />
+          </mesh>
+          <mesh position={[0, 0, 0.03]}>
+            <boxGeometry args={[2.0, 0.6, 0.03]} />
+            {woodMat}
+          </mesh>
+        </group>
+      ))}
 
       {/* Dois postes de lamparina na quina do patamar */}
       {[-4.6, 4.6].map((x) => (

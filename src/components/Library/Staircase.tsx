@@ -3,6 +3,7 @@
 import { useMemo } from "react";
 import { Instanced, type Placement } from "./Instanced";
 import { GALLERY, HALL, SPIRAL } from "./constants";
+import { makeShelfWood } from "./realTextures";
 
 // Escada em espiral: 30 degraus girando em volta de uma coluna central, com um
 // corrimão de bronze em hélice, até uma pequena ponte que encosta na galeria.
@@ -11,8 +12,6 @@ import { GALLERY, HALL, SPIRAL } from "./constants";
 // Cada degrau é uma caixa esticada na direção do raio, girada para apontar
 // para fora do centro da escada. O corrimão liga os topos de postes vizinhos.
 
-const WOOD_LIGHT = "#5a3820";
-const WOOD = "#3a2415";
 const BRONZE = "#9a7430";
 
 // Calcula todas as peças da escada. Exportada para que a colisão use os mesmos números.
@@ -77,31 +76,40 @@ export function buildSpiral() {
   const bridgeLen = Math.abs(galleryEdge - stairEdge) + 0.2;
   const bridgeX = (galleryEdge + stairEdge) / 2;
 
-  return { treads, posts, rails, topY, bridgeLen, bridgeX };
+  const caps: Placement[] = railPts.map(([px, py, pz]) => ({ position: [px, py + 0.03, pz], scale: [0.09, 0.09, 0.09] }));
+  return { treads, posts, rails, caps, topY, bridgeLen, bridgeX };
 }
 
 export default function Staircase() {
   const g = useMemo(buildSpiral, []);
   const { x, z, rInner } = SPIRAL;
+  const wood = useMemo(() => makeShelfWood(), []);
+  const darkWood = useMemo(() => makeShelfWood(), []);
+  const woodMat = <meshStandardMaterial map={wood.map} bumpMap={wood.bump} bumpScale={0.5} roughness={0.5} />;
+  const darkMat = <meshStandardMaterial map={darkWood.map} bumpMap={darkWood.bump} bumpScale={0.5} color="#8a6a50" roughness={0.65} />;
 
   return (
     <group>
       {/* Coluna central */}
       <mesh position={[x, g.topY / 2, z]}>
         <cylinderGeometry args={[rInner, rInner, g.topY, 16]} />
-        <meshStandardMaterial color={WOOD} roughness={0.7} />
+        {darkMat}
       </mesh>
 
       {/* Degraus */}
       <Instanced placements={g.treads}>
         <boxGeometry args={[1, 1, 1]} />
-        <meshStandardMaterial color={WOOD_LIGHT} roughness={0.55} />
+        {woodMat}
       </Instanced>
 
-      {/* Corrimão: postes e barras */}
+      {/* Corrimão: balaústres torneados (cilindros), bolinhas de latão no topo e barra */}
       <Instanced placements={g.posts}>
-        <boxGeometry args={[1, 1, 1]} />
-        <meshStandardMaterial color={WOOD} roughness={0.6} />
+        <cylinderGeometry args={[0.6, 1, 1, 8]} />
+        {darkMat}
+      </Instanced>
+      <Instanced placements={g.caps}>
+        <sphereGeometry args={[0.5, 8, 6]} />
+        <meshStandardMaterial color={BRONZE} metalness={0.85} roughness={0.3} />
       </Instanced>
       <Instanced placements={g.rails}>
         <boxGeometry args={[1, 1, 1]} />
@@ -111,7 +119,7 @@ export default function Staircase() {
       {/* Ponte até a galeria (topo na altura do piso da galeria) */}
       <mesh position={[g.bridgeX, g.topY - 0.1, z]}>
         <boxGeometry args={[g.bridgeLen, 0.2, 2.2]} />
-        <meshStandardMaterial color={WOOD_LIGHT} roughness={0.55} />
+        {woodMat}
       </mesh>
     </group>
   );

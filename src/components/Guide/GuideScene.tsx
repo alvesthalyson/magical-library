@@ -1,28 +1,14 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { useFrame, useThree } from "@react-three/fiber";
+import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import { bookStore } from "../Books/bookStore";
-import { guideStore, pose, useGuideState } from "./guideStore";
+import { guideStore, useGuideState } from "./guideStore";
 
 // Parte 3D do guia (dentro do Canvas):
-//   - PoseTracker: copia posição e direção da câmera para `pose` (o minimapa lê de lá)
 //   - Beacon: feixe de luz dourado + seta que balança sobre o livro procurado.
 //     Some sozinho quando o visitante abre esse livro.
-export function PoseTracker() {
-  const camera = useThree((s) => s.camera);
-  const dir = useRef(new THREE.Vector3());
-  useFrame(() => {
-    pose.x = camera.position.x;
-    pose.y = camera.position.y;
-    pose.z = camera.position.z;
-    camera.getWorldDirection(dir.current);
-    pose.yaw = Math.atan2(dir.current.x, -dir.current.z); // 0 = olhando para -z (fundo do salão)
-  });
-  return null;
-}
-
 export function Beacon() {
   const { target, targetId } = useGuideState();
   const arrow = useRef<THREE.Mesh>(null);

@@ -1,8 +1,6 @@
 import { useSyncExternalStore } from "react";
 
-// Estado da "busca de livros": o livro que o visitante quer encontrar (guia) e
-// a posição do jogador (atualizada pelo PoseTracker, lida pelo minimapa).
-// `pose` fica fora do React de propósito: muda 60 vezes por segundo.
+// Estado da "busca de livros": o livro que o visitante quer encontrar (guia) e se a cena já carregou.
 export type GuideState = {
   searchOpen: boolean;
   targetId: number | null;
@@ -12,8 +10,6 @@ export type GuideState = {
 
 let state: GuideState = { searchOpen: false, targetId: null, target: null, ready: false };
 const listeners = new Set<() => void>();
-
-export const pose = { x: 0, y: 0, z: 0, yaw: 0 };
 
 export const guideStore = {
   get: () => state,

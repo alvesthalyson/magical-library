@@ -12,7 +12,7 @@ const font: CSSProperties = { fontFamily: "Georgia, 'Times New Roman', serif", c
 const norm = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
 // Busca de livros: tecla F. Digite parte do título, autor ou categoria; ao escolher um
-// resultado, um feixe de luz aparece sobre o livro na estante e o minimapa marca o ponto.
+// resultado, um feixe de luz aparece sobre o livro na estante .
 export default function SearchPanel() {
   const g = useGuideState();
   const [q, setQ] = useState("");

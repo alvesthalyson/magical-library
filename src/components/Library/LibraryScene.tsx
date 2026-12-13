@@ -13,6 +13,7 @@ import Arches from "./Arches";
 import Ivy from "./Ivy";
 import FloorDecor from "./FloorDecor";
 import Furniture from "./Furniture";
+import Banners from "./Banners";
 import Bookshelves from "./Bookshelves";
 import Staircase from "./Staircase";
 import Colliders from "./Colliders";
@@ -48,9 +49,8 @@ import Forest, { Sky } from "../Forest/Forest";
 import ForestColliders from "../Forest/ForestColliders";
 import { LIBRARY_PORTAL } from "../World/constants";
 import Instructions from "../UI/Instructions";
-import { Beacon, PoseTracker, ReadySignal } from "../Guide/GuideScene";
+import { Beacon, ReadySignal } from "../Guide/GuideScene";
 import SearchPanel from "../Guide/SearchPanel";
-import Minimap from "../Guide/Minimap";
 import LoadingScreen from "../Guide/LoadingScreen";
 import InteractionPrompt from "../UI/InteractionPrompt";
 import BookReader from "../UI/BookReader";
@@ -92,6 +92,7 @@ export default function LibraryScene() {
           <Ivy />
           <FloorDecor />
           <Furniture />
+          <Banners />
           <LightFX />
           <Bookshelves />
           <Sconces />
@@ -120,7 +121,6 @@ export default function LibraryScene() {
         </ZoneGroup>
 
         <BookInteraction />
-        <PoseTracker />
         <ZoneGroup zone="library">
           <Beacon />
         </ZoneGroup>
@@ -148,7 +148,6 @@ export default function LibraryScene() {
       </Canvas>
 
       <Instructions />
-      <Minimap />
       <SearchPanel />
       <LoadingScreen />
       <InteractionPrompt />

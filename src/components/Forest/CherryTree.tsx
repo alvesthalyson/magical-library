@@ -46,6 +46,94 @@ function groundPetals() {
   return new THREE.CanvasTexture(c);
 }
 
+/** Cacho de flores: ~170 florzinhas de 5 pétalas com miolo, sobre fundo transparente. */
+function blossomTexture() {
+  const c = document.createElement("canvas");
+  c.width = c.height = 256;
+  const ctx = c.getContext("2d");
+  if (!ctx) throw new Error("Canvas 2D indisponível neste navegador");
+  const rand = mulberry32(7);
+  // ramo fino atrás das flores
+  ctx.strokeStyle = "#4a2f2f";
+  ctx.lineWidth = 3;
+  for (let i = 0; i < 4; i++) {
+    ctx.beginPath();
+    ctx.moveTo(128, 256);
+    ctx.quadraticCurveTo(128 + (rand() - 0.5) * 120, 170, 128 + (rand() - 0.5) * 170, 40 + rand() * 60);
+    ctx.stroke();
+  }
+  const flower = (x: number, y: number, r: number) => {
+    const tone = PINKS[Math.floor(rand() * PINKS.length)];
+    const rot = rand() * Math.PI;
+    for (let k = 0; k < 5; k++) {
+      const a = rot + (k / 5) * Math.PI * 2;
+      ctx.fillStyle = tone;
+      ctx.beginPath();
+      ctx.ellipse(x + Math.cos(a) * r * 0.55, y + Math.sin(a) * r * 0.55, r * 0.6, r * 0.42, a, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.fillStyle = "#c2487a"; // miolo
+    ctx.beginPath();
+    ctx.arc(x, y, r * 0.22, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "rgba(255,255,255,0.35)"; // brilho
+    ctx.beginPath();
+    ctx.arc(x - r * 0.25, y - r * 0.3, r * 0.25, 0, Math.PI * 2);
+    ctx.fill();
+  };
+  // as de trás um pouco mais escuras, as da frente mais claras (dá volume ao cacho)
+  for (let i = 0; i < 190; i++) {
+    const a = rand() * Math.PI * 2;
+    const rr = Math.sqrt(rand()) * 112;
+    const x = 128 + Math.cos(a) * rr;
+    const y = 128 + Math.sin(a) * rr * 0.9;
+    flower(x, y, 9 + rand() * 7);
+    if (i === 90) {
+      ctx.globalCompositeOperation = "source-atop"; // escurece só o que já foi pintado
+      ctx.fillStyle = "rgba(60,10,40,0.22)";
+      ctx.fillRect(0, 0, 256, 256);
+      ctx.globalCompositeOperation = "source-over";
+    }
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+type Seg = { a: THREE.Vector3; b: THREE.Vector3; r: number; depth: number };
+
+/** Galhos que se ramificam (primários -> secundários -> gravetos) e os pontos onde nascem cachos. */
+function growCrown() {
+  const rand = mulberry32(2026);
+  const segs: Seg[] = [];
+  const tips: { p: THREE.Vector3; d: THREE.Vector3 }[] = [];
+  const up = new THREE.Vector3(0, 1, 0);
+  const grow = (start: THREE.Vector3, dir: THREE.Vector3, len: number, r: number, depth: number, left: number) => {
+    if (segs.length > 520) return;
+    const end = start.clone().addScaledVector(dir, len);
+    segs.push({ a: start, b: end, r, depth });
+    if (depth >= 1) tips.push({ p: end, d: dir });
+    if (left > 1) {
+      const next = dir.clone().add(new THREE.Vector3((rand() - 0.5) * 0.7, (rand() - 0.5) * 0.4 + 0.1, (rand() - 0.5) * 0.7)).normalize();
+      grow(end, next, len * 0.85, r * 0.78, depth, left - 1);
+    }
+    if (depth < 3 && rand() < (depth === 0 ? 0.95 : 0.8)) {
+      const side = dir.clone().add(new THREE.Vector3((rand() - 0.5) * 1.6, rand() * 0.5 - 0.1, (rand() - 0.5) * 1.6)).normalize();
+      grow(end, side, len * 0.6, r * 0.55, depth + 1, depth + 1 < 3 ? 2 : 1);
+    }
+  };
+  const n = 8;
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * Math.PI * 2 + rand() * 0.5;
+    const el = 0.55 + rand() * 0.4;
+    const dir = new THREE.Vector3(Math.cos(a) * Math.cos(el), Math.sin(el), Math.sin(a) * Math.cos(el)).normalize();
+    const start = new THREE.Vector3(Math.cos(a) * 1.2, 13 + rand() * 7, Math.sin(a) * 1.2);
+    grow(start, dir, 5 + rand() * 1.5, 0.55, 0, 3);
+  }
+  void up;
+  return { segs, tips, rand };
+}
+
 const VERT = `
 uniform float uTime;
 uniform float uScale;
@@ -87,38 +175,54 @@ export default function CherryTree() {
   const pixelRatio = useThree((s) => s.gl.getPixelRatio());
   const groundTex = useMemo(groundPetals, []);
 
-  const { branches, blobs } = useMemo(() => {
-    const rand = mulberry32(2026);
-    const branches: Placement[] = [];
-    const topY = GIANT.h * 0.55; // onde os galhos nascem
-    for (let i = 0; i < 8; i++) {
-      const a = (i / 8) * Math.PI * 2 + rand() * 0.4;
-      const tilt = 0.9 + rand() * 0.35; // inclinação em relação à vertical
-      const len = 8 + rand() * 4;
-      const dir = [Math.sin(tilt) * Math.cos(a), Math.cos(tilt), Math.sin(tilt) * Math.sin(a)];
-      const y0 = topY + rand() * 4;
-      branches.push({
-        position: [dir[0] * len * 0.5, y0 + dir[1] * len * 0.5, dir[2] * len * 0.5],
-        rotation: [0, -a, -tilt],
-        scale: [0.55, len, 0.55],
-      });
+  const blossom = useMemo(blossomTexture, []);
+
+  const { branches, cards, buttress } = useMemo(() => {
+    const { segs, tips, rand } = growCrown();
+    const q = new THREE.Quaternion();
+    const e = new THREE.Euler();
+    const yAxis = new THREE.Vector3(0, 1, 0);
+    const branches: Placement[] = segs.map((sg) => {
+      const d = sg.b.clone().sub(sg.a);
+      const len = d.length();
+      q.setFromUnitVectors(yAxis, d.normalize());
+      e.setFromQuaternion(q);
+      const mid = sg.a.clone().add(sg.b).multiplyScalar(0.5);
+      return { position: [mid.x, mid.y, mid.z], rotation: [e.x, e.y, e.z], scale: [sg.r, len * 1.04, sg.r] };
+    });
+    // cachos de flores: 2 planos cruzados em cada ponta + alguns soltos no volume da copa
+    const cards: Placement[] = [];
+    const tints = ["#ffffff", "#ffe3ee", "#ffd0e2", "#f9c0d8"];
+    const addCard = (x: number, y: number, z: number, size: number) => {
+      const rx = (rand() - 0.5) * 0.9;
+      const ry = rand() * Math.PI;
+      const rz = (rand() - 0.5) * 0.9;
+      const color = tints[Math.floor(rand() * tints.length)];
+      cards.push({ position: [x, y, z], rotation: [rx, ry, rz], scale: [size, size, size], color });
+      cards.push({ position: [x, y, z], rotation: [rx, ry + Math.PI / 2, rz], scale: [size, size, size], color });
+    };
+    for (const t of tips) {
+      for (let k = 0; k < 2; k++) {
+        addCard(t.p.x + (rand() - 0.5) * 1.6, t.p.y + (rand() - 0.2) * 1.4, t.p.z + (rand() - 0.5) * 1.6, 2.4 + rand() * 1.8);
+      }
     }
-    const blobs: Placement[] = [];
-    const n = 240;
-    for (let i = 0; i < n; i++) {
+    for (let i = 0; i < 90; i++) {
       const r = Math.sqrt(rand()) * CROWN_R;
       const a = rand() * Math.PI * 2;
       const dome = Math.sqrt(Math.max(0, 1 - (r / (CROWN_R + 1)) ** 2));
-      const y = 17 + dome * (7 + rand() * 5) + rand() * 2;
-      const s = 1.5 + rand() * 1.8;
-      blobs.push({
-        position: [Math.cos(a) * r, y, Math.sin(a) * r],
-        rotation: [rand() * 3, rand() * 3, rand() * 3],
-        scale: [s * 1.25, s * 0.85, s * 1.25],
-        color: PINKS[Math.floor(rand() * PINKS.length)],
-      });
+      addCard(Math.cos(a) * r, 16.5 + dome * (6 + rand() * 6), Math.sin(a) * r, 2.6 + rand() * 1.8);
     }
-    return { branches, blobs };
+    // contrafortes no pé do tronco (raízes grossas)
+    const buttress: Placement[] = Array.from({ length: 7 }, (_, i) => {
+      const a = (i / 7) * Math.PI * 2 + rand() * 0.5;
+      const len = 4 + rand() * 2.5;
+      return {
+        position: [Math.cos(a) * (GIANT.trunkR + 0.8), 0.7, Math.sin(a) * (GIANT.trunkR + 0.8)],
+        rotation: [0, Math.PI - a, Math.PI / 2 + 0.55],
+        scale: [0.9, len, 0.9],
+      };
+    });
+    return { branches, cards, buttress };
   }, []);
 
   // pétalas: posição inicial (x, z) em torno da árvore; o resto é calculado na GPU
@@ -152,8 +256,9 @@ export default function CherryTree() {
       petals.geo.dispose();
       petals.mat.dispose();
       groundTex.dispose();
+      blossom.dispose();
     },
-    [petals, groundTex],
+    [petals, groundTex, blossom],
   );
   useFrame(({ clock }) => {
     petals.mat.uniforms.uTime.value = clock.elapsedTime;
@@ -161,15 +266,19 @@ export default function CherryTree() {
 
   return (
     <group>
-      {/* galhos principais */}
+      {/* galhos ramificados e raízes grossas */}
       <Instanced placements={branches}>
-        <cylinderGeometry args={[0.55, 1, 1, 8]} />
-        <meshStandardMaterial color="#5a3a3a" roughness={0.95} />
+        <cylinderGeometry args={[0.6, 1, 1, 6]} />
+        <meshStandardMaterial color="#4a3434" roughness={0.95} />
       </Instanced>
-      {/* copa de flores */}
-      <Instanced placements={blobs}>
-        <icosahedronGeometry args={[1, 1]} />
-        <meshStandardMaterial emissive="#7a2a50" emissiveIntensity={0.55} roughness={0.9} flatShading />
+      <Instanced placements={buttress}>
+        <coneGeometry args={[1, 1, 6]} />
+        <meshStandardMaterial color="#5a4444" roughness={0.95} />
+      </Instanced>
+      {/* cachos de flores (planos com textura recortada) */}
+      <Instanced placements={cards}>
+        <planeGeometry args={[1, 1]} />
+        <meshStandardMaterial map={blossom} alphaTest={0.5} side={THREE.DoubleSide} emissive="#ff8fbf" emissiveMap={blossom} emissiveIntensity={0.35} roughness={0.85} />
       </Instanced>
       {/* tapete de pétalas no chão */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.05, 0]}>

@@ -403,5 +403,9 @@ export function makeSpineBoxGeometry() {
     }
   }
   uv.needsUpdate = true;
+  // A face de baixo (-y, índices 18 a 23) fica sempre apoiada na tábua: ninguém vê. Tirá-la
+  // economiza 2 dos 12 triângulos de cada um dos milhares de livros.
+  const idx = Array.from(geo.getIndex()!.array as ArrayLike<number>);
+  geo.setIndex(idx.filter((_, i) => i < 18 || i >= 24));
   return geo;
 }

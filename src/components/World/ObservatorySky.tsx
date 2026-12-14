@@ -6,6 +6,7 @@ import * as THREE from "three";
 import { SIGNS } from "../../data/constellations";
 import { mulberry32 } from "../Library/textures";
 import { createSkyTexture } from "./skyTexture";
+import { drawConstellationArt } from "./constellationArt";
 import { useStationState } from "./stationStore";
 import { useWorldState } from "./worldStore";
 
@@ -95,7 +96,7 @@ const LINE_FRAG = /* glsl */ `
   void main() {
     float across = 1.0 - abs(vUv.y * 2.0 - 1.0);
     float a = pow(across, 1.6) * step(vUv.x, vVis) * uOpacity;
-    gl_FragColor = vec4(vec3(1.0, 0.9, 0.62) * a, a);
+    gl_FragColor = vec4(vec3(1.0, 0.82, 0.92) * a, a);
   }
 `;
 
@@ -249,7 +250,7 @@ function Sky() {
       fog: false,
     });
     const lineMat = new THREE.ShaderMaterial({
-      uniforms: { uProgress: { value: 0 }, uCount: { value: m }, uOpacity: { value: 0.9 } },
+      uniforms: { uProgress: { value: 0 }, uCount: { value: m }, uOpacity: { value: 0.3 } },
       vertexShader: LINE_VERT,
       fragmentShader: LINE_FRAG,
       transparent: true,
@@ -270,6 +271,10 @@ function Sky() {
     [con],
   );
 
+  // A figura do signo (carneiro, touro...) em traço fino com pontinhos brilhantes, atrás das estrelas
+  const art = useMemo(() => new THREE.CanvasTexture(drawConstellationArt(st.sign, 1024, false, false)), [st.sign]);
+  useEffect(() => () => art.dispose(), [art]);
+  const artMat = useRef<THREE.MeshBasicMaterial>(null);
   const conGroup = useRef<THREE.Group>(null);
   const progress = useRef(0);
   const lastSign = useRef(-1);
@@ -309,6 +314,7 @@ function Sky() {
         con.starMat.uniforms.uPix.value = pr;
         con.starMat.uniforms.uProgress.value = p;
         con.lineMat.uniforms.uProgress.value = p;
+        if (artMat.current) artMat.current.opacity = 0.95 * THREE.MathUtils.smoothstep(p, 0.2, 0.9);
       }
     }
 
@@ -351,6 +357,10 @@ function Sky() {
 
       {/* constelação escolhida, desenhada no céu */}
       <group ref={conGroup} position={conPos} visible={false}>
+        <mesh position={[0, 0, -0.2]}>
+          <planeGeometry args={[SKY_SCALE * 2.7, SKY_SCALE * 2.7]} />
+          <meshBasicMaterial ref={artMat} map={art} transparent opacity={0} depthWrite={false} blending={THREE.AdditiveBlending} fog={false} toneMapped={false} />
+        </mesh>
         <mesh geometry={con.lineGeo} material={con.lineMat} frustumCulled={false} />
         <points geometry={con.starGeo} material={con.starMat} frustumCulled={false} />
       </group>

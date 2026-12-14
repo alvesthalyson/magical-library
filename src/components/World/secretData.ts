@@ -3,8 +3,6 @@ import { SECRET_ROOM } from "./constants";
 // Dados puros da sala secreta (sem React), usados tanto para desenhar quanto para a física,
 // e por isso testáveis isoladamente. Coordenadas RELATIVAS ao centro da sala.
 
-const SEGMENTS = 24; // as paredes redondas são 24 caixas retas
-
 export type Box = { half: [number, number, number]; pos: [number, number, number]; angle?: number };
 export type Cylinder = { halfHeight: number; radius: number; pos: [number, number, number] };
 
@@ -25,7 +23,6 @@ export const TEMPLE = {
   shaftH: 6.6, // altura do fuste
   colH: 7.22, // fuste + capitel (onde começa a arquitrave)
   edge: 1.4, // borda do piso além do eixo das colunas
-  doorHalf: Math.PI / 24, // abertura na parede redonda: um segmento de 15 graus, virado para -z
 } as const;
 const HX = ((TEMPLE.nx - 1) * TEMPLE.spacing) / 2;
 const HZ = ((TEMPLE.nz - 1) * TEMPLE.spacing) / 2;
@@ -131,8 +128,6 @@ export function buildTemple() {
 
 export function buildSecretColliders() {
   const [cx, cy, cz] = SECRET_ROOM.center;
-  const R = SECRET_ROOM.radius;
-  const H = SECRET_ROOM.wallH;
   const boxes: Box[] = [];
   const cylinders: Cylinder[] = [];
 
@@ -145,20 +140,6 @@ export function buildSecretColliders() {
   boxes.push({ half: [fx + 0.5, 1.5, 0.25], pos: [cx, cy + 1, cz + fz + 0.25] });
   boxes.push({ half: [0.25, 1.5, fz + 0.5], pos: [cx - fx - 0.25, cy + 1, cz] });
   boxes.push({ half: [0.25, 1.5, fz + 0.5], pos: [cx + fx + 0.25, cy + 1, cz] });
-
-  // Parede redonda: caixas tangentes a um círculo. Cada uma tem a face de dentro em R.
-  const len = R * Math.tan(Math.PI / SEGMENTS); // meio comprimento (tangente)
-  for (let i = 0; i < SEGMENTS; i++) {
-    if (i === SEGMENTS * 0.75) continue; // porta da sala, virada para -z (ângulo 270 graus)
-    const a = (i / SEGMENTS) * Math.PI * 2;
-    const d = R + 0.3; // centro da caixa (espessura 0,6)
-    boxes.push({
-      half: [0.3, H / 2, len + 0.05],
-      pos: [cx + Math.cos(a) * d, cy + H / 2, cz + Math.sin(a) * d],
-      // a caixa tem o comprimento no eixo z local; girar por -a deixa o eixo x apontando para fora
-      angle: -a,
-    });
-  }
 
   // Astrolábio central e pedestais
   cylinders.push({ halfHeight: 0.4, radius: 0.9, pos: [cx, cy + 0.4, cz] });

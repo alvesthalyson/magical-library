@@ -4,7 +4,6 @@ import { useEffect, useMemo } from "react";
 import * as THREE from "three";
 import { SECRET_ROOM } from "./constants";
 import { makeShelfWood } from "../Library/realTextures";
-import Halos from "../Atmosphere/Halos";
 
 // Detalhes do observatório: 12 quadros de constelações (um por signo) nas paredes e uma mesa de estudos com astrolábio, lunetas e um mapa estelar na parede.
 const R = SECRET_ROOM.radius;
@@ -50,62 +49,10 @@ export default function ObservatoryProps() {
   const chart = useMemo(chartTexture, []);
   useEffect(() => () => chart.dispose(), [chart]);
 
-  // 12 quadros (um por signo) entre as nervuras da parede; só ficam de fora o portal e a mesa
-  const niches = useMemo(
-    () =>
-      Array.from({ length: 12 }, (_, i) => ({ i, a: ((i + 0.5) / 12) * Math.PI * 2 })).map((n) => ({
-        ...n,
-        x: Math.cos(n.a) * (R - 0.15),
-        z: Math.sin(n.a) * (R - 0.15),
-      })),
-    [],
-  );
-  // as 12 imagens de constelação (public/constellations/01.webp ... 12.webp), uma por quadro
-  const paintings = useMemo(() => {
-    const loader = new THREE.TextureLoader();
-    return niches.map((n) => {
-      const t = loader.load(`/constellations/${String(n.i + 1).padStart(2, "0")}.webp`);
-      t.colorSpace = THREE.SRGBColorSpace;
-      t.anisotropy = 8;
-      return t;
-    });
-  }, [niches]);
-  useEffect(() => () => paintings.forEach((t) => t.dispose()), [paintings]);
-  // brilho suave no pé de cada quadro (arrays [x, y, z], como o componente Halos espera)
-  const halos = useMemo<[number, number, number][]>(
-    () => niches.map((n) => [Math.cos(n.a) * (R - 0.6), 1.2, Math.sin(n.a) * (R - 0.6)]),
-    [niches],
-  );
-
   // mesa encostada na parede oeste (a = π)
   const tx = -(R - 1.1);
   return (
     <group>
-      {niches.map((n) => (
-        // rotation.y faz o +z local apontar para o centro da sala
-        <group key={n.i} position={[n.x, 0, n.z]} rotation={[0, -n.a - Math.PI / 2, 0]}>
-          {/* moldura de madeira escura com filete dourado, e o quadro da constelação */}
-          <mesh position={[0, 2.0, 0]}>
-            <boxGeometry args={[1.28, 1.28, 0.1]} />
-            <meshStandardMaterial color="#2a180e" roughness={0.6} />
-          </mesh>
-          <mesh position={[0, 2.0, 0.055]}>
-            <boxGeometry args={[1.18, 1.18, 0.02]} />
-            <meshStandardMaterial color="#b88a35" metalness={0.8} roughness={0.35} />
-          </mesh>
-          <mesh position={[0, 2.0, 0.07]}>
-            <planeGeometry args={[1.1, 1.1]} />
-            <meshBasicMaterial map={paintings[n.i]} toneMapped={false} />
-          </mesh>
-          {/* peitoril de pedra embaixo, como uma pequena prateleira */}
-          <mesh position={[0, 1.3, 0.1]}>
-            <boxGeometry args={[1.1, 0.08, 0.3]} />
-            <meshStandardMaterial color="#6f6a90" roughness={0.85} />
-          </mesh>
-        </group>
-      ))}
-      <Halos points={halos} size={0.8} />
-
       <group position={[tx, 0, 0]} rotation={[0, Math.PI / 2, 0]}>
         {/* mesa */}
         <mesh position={[0, 0.85, 0]}>

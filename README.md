@@ -104,5 +104,5 @@ No térreo só existem as estantes das categorias (13 baias nas paredes laterais
 A sala secreta agora fica dentro de um templo grego em ruínas: peristilo dórico 8 x 15 colunas
 (fustes com caneluras, capitel, arquitrave, friso com tríglifos, cornija e frontão na entrada),
 três degraus de mármore, tambores e blocos caídos, braseiras e colinas no horizonte.
-A parede redonda tem uma porta virada para o norte (-z): saia por ela e passeie pelo peristilo.
+A sala não tem mais paredes redondas nem quadros: o telescópio fica aberto, direto sobre o piso do templo.
 Código: `World/Temple.tsx` (visual, tudo em instâncias) e `World/secretData.ts` (layout determinístico + colisores).

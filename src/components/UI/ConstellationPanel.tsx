@@ -31,6 +31,7 @@ export default function ConstellationPanel() {
   }, [open]);
 
   if (!open) return null;
+  const scopeView = <EyepieceMask />;
 
   const update = (d: number, m: number) => {
     const safeDay = Math.min(d, daysInMonth(m));
@@ -51,6 +52,8 @@ export default function ConstellationPanel() {
   };
 
   return (
+    <>
+    {scopeView}
     <div
       style={{
         position: "absolute",
@@ -70,7 +73,7 @@ export default function ConstellationPanel() {
     >
       <div style={{ fontSize: "1.3rem", letterSpacing: "0.04em" }}>Observatório · Constelações</div>
       <div style={{ opacity: 0.75, fontSize: "0.9rem", margin: "0.2rem 0 0.8rem" }}>
-        Escolha o dia e o mês e veja a constelação do signo acima do astrolábio.
+        Escolha o dia e o mês: você olha pelo telescópio e a constelação do signo aparece no céu. Esc fecha.
       </div>
       <div style={{ display: "flex", gap: "0.6rem", flexWrap: "wrap", alignItems: "center" }}>
         <label>
@@ -109,8 +112,41 @@ export default function ConstellationPanel() {
         {formatRange(sign)} · elemento {sign.element}
       </div>
       <div style={{ opacity: 0.5, fontSize: "0.78rem", marginTop: "0.5rem" }}>
-        Datas do zodíaco tropical. Feche o painel (Esc) e olhe para cima: a constelação se desenha no céu.
+        Datas do zodíaco tropical. Depois de fechar o painel (Esc) a constelação continua no céu: olhe para cima.
       </div>
+    </div>
+    </>
+  );
+}
+
+/** Máscara de ocular: tudo preto fora de um círculo (um pouco acima do centro, para o painel
+ *  não cobrir o desenho), com um aro de latão na borda. */
+function EyepieceMask() {
+  const r = "min(44vh, 44vw)";
+  return (
+    <div
+      style={{
+        position: "absolute",
+        inset: 0,
+        zIndex: 20,
+        pointerEvents: "none",
+        background: "#000", // preto em tudo; a máscara abaixo abre o círculo da ocular
+        WebkitMaskImage: `radial-gradient(circle ${r} at 50% 44%, transparent 96%, #000 100%)`,
+        maskImage: `radial-gradient(circle ${r} at 50% 44%, transparent 96%, #000 100%)`,
+      }}
+    >
+      <div
+        style={{
+          position: "absolute",
+          left: "50%",
+          top: "44%",
+          width: "min(88vh, 88vw)",
+          height: "min(88vh, 88vw)",
+          transform: "translate(-50%, -50%)",
+          borderRadius: "50%",
+          boxShadow: "0 0 0 4px #9a7430, inset 0 0 40px rgba(0,0,0,0.6)",
+        }}
+      />
     </div>
   );
 }

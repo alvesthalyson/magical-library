@@ -17,6 +17,7 @@ import { useWorldState } from "./worldStore";
 const DOME_R = 70;
 const SKY_D = 56; // distância da constelação
 const SKY_ELEV = (54 * Math.PI) / 180; // altura no céu (graus -> rad)
+const SCOPE_FOV = 44; // campo de visão (graus) olhando pelo telescópio
 const SKY_SCALE = 16; // metade da largura do desenho (unidades do mundo)
 const REVEAL_SECONDS = 3.2;
 
@@ -130,6 +131,10 @@ export default function ObservatorySky() {
 
 function Sky() {
   const gl = useThree((s) => s.gl);
+  const camera = useThree((s) => s.camera);
+  const lookM = useMemo(() => new THREE.Matrix4(), []);
+  const lookQ = useMemo(() => new THREE.Quaternion(), []);
+  const conWorld = useMemo(() => new THREE.Vector3(), []);
   const st = useStationState();
   const dome = useRef<THREE.Group>(null);
   const skyTex = useMemo(createSkyTexture, []);
@@ -292,6 +297,20 @@ function Sky() {
   }, []);
 
   useFrame(({ clock }, dt) => {
+    // Vista pelo telescópio: com o painel de constelações aberto, a câmera gira sozinha até
+    // mirar o centro do desenho (de frente, sem distorção) e o campo de visão fecha, como numa
+    // ocular. Ao fechar o painel, o ZoomControl devolve o campo de visão normal.
+    if (st.open === "stars" && st.shown && conGroup.current) {
+      conGroup.current.getWorldPosition(conWorld);
+      lookM.lookAt(camera.position, conWorld, camera.up);
+      lookQ.setFromRotationMatrix(lookM);
+      camera.quaternion.slerp(lookQ, 1 - Math.exp(-5 * dt));
+      const fov = THREE.MathUtils.damp(camera.fov, SCOPE_FOV, 5, dt);
+      if (Math.abs(fov - camera.fov) > 0.01) {
+        camera.fov = fov;
+        camera.updateProjectionMatrix();
+      }
+    }
     const t = clock.elapsedTime;
     const pr = gl.getPixelRatio();
     // céu e estrelas giram bem devagar (a Terra gira)

@@ -94,6 +94,9 @@ export default function ConstellationPanel() {
           </select>
         </label>
         <div style={{ flex: 1 }} />
+        <button style={{ ...select, cursor: "pointer" }} onClick={() => stationStore.recenter()} title="Voltar a mirar a constelação">
+          Centralizar
+        </button>
         <button
           style={{ ...select, cursor: "pointer" }}
           onClick={() => stationStore.close()}
@@ -109,7 +112,7 @@ export default function ConstellationPanel() {
         {formatRange(sign)} · elemento {sign.element}
       </div>
       <div style={{ opacity: 0.5, fontSize: "0.78rem", marginTop: "0.5rem" }}>
-        Datas do zodíaco tropical. Depois de fechar o painel (Esc) a constelação continua no céu: olhe para cima.
+        Arraste o mouse para mover o céu · roda do mouse: zoom · Centralizar volta à constelação. Datas do zodíaco tropical.
       </div>
     </div>
   );

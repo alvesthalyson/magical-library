@@ -12,9 +12,10 @@ type StationState = {
   open: Station | null; // painel aberto
   shown: boolean; // já há uma constelação escolhida (continua visível com o painel fechado)
   sign: number; // signo mostrado no observatório (índice em SIGNS)
+  aimTick: number; // sobe a cada pedido de "centralizar a constelação" na vista do céu
 };
 
-let state: StationState = { near: null, open: null, shown: false, sign: 0 };
+let state: StationState = { near: null, open: null, shown: false, sign: 0, aimTick: 0 };
 const listeners = new Set<() => void>();
 
 function set(patch: Partial<StationState>) {
@@ -38,6 +39,9 @@ export const stationStore = {
   },
   close() {
     if (state.open !== null) set({ open: null });
+  },
+  recenter() {
+    set({ aimTick: state.aimTick + 1 });
   },
   setSign(sign: number) {
     if (state.sign !== sign || !state.shown) set({ sign, shown: true });

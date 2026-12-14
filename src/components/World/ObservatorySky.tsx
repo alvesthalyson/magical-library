@@ -86,6 +86,9 @@ function Sky() {
   const lookM = useMemo(() => new THREE.Matrix4(), []);
   const lookQ = useMemo(() => new THREE.Quaternion(), []);
   const conWorld = useMemo(() => new THREE.Vector3(), []);
+  const euler = useMemo(() => new THREE.Euler(0, 0, 0, "YXZ"), []);
+  const auto = useRef(true); // a câmera mira sozinha a constelação (até o visitante arrastar)
+  const viewFov = useRef(SCOPE_FOV);
   const st = useStationState();
   const dome = useRef<THREE.Group>(null);
   const skyTex = useMemo(createSkyTexture, []);
@@ -145,9 +148,69 @@ function Sky() {
   }, [st.sign]);
   useEffect(() => () => art.dispose(), [art]);
   const artMat = useRef<THREE.MeshBasicMaterial>(null);
+  // "mancha" escura e suave atrás do desenho: apaga um pouco as estrelas ao fundo e destaca a figura
+  const dimMat = useRef<THREE.MeshBasicMaterial>(null);
+  const dimTex = useMemo(() => {
+    const c = document.createElement("canvas");
+    c.width = c.height = 128;
+    const ctx = c.getContext("2d");
+    if (!ctx) throw new Error("Canvas 2D indisponível neste navegador");
+    const g = ctx.createRadialGradient(64, 64, 10, 64, 64, 64);
+    g.addColorStop(0, "rgba(2,4,14,0.8)");
+    g.addColorStop(0.65, "rgba(2,4,14,0.55)");
+    g.addColorStop(1, "rgba(2,4,14,0)");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, 128, 128);
+    return new THREE.CanvasTexture(c);
+  }, []);
+  useEffect(() => () => dimTex.dispose(), [dimTex]);
   const conGroup = useRef<THREE.Group>(null);
   const progress = useRef(0);
   const lastSign = useRef(-1);
+
+  // Vista do céu: mira sozinha ao abrir, ao trocar o signo e ao apertar "Centralizar"
+  useEffect(() => {
+    auto.current = true;
+    viewFov.current = SCOPE_FOV;
+  }, [st.open, st.sign, st.aimTick]);
+
+  // Arrastar o mouse move o céu; a roda do mouse aproxima e afasta
+  useEffect(() => {
+    if (st.open !== "stars") return;
+    const el = gl.domElement;
+    let drag = false;
+    const down = (e: PointerEvent) => {
+      drag = true;
+      el.setPointerCapture?.(e.pointerId);
+    };
+    const up = () => {
+      drag = false;
+    };
+    const move = (e: PointerEvent) => {
+      if (!drag) return;
+      auto.current = false;
+      const k = THREE.MathUtils.degToRad(camera.fov) / el.clientHeight; // radianos por pixel
+      euler.setFromQuaternion(camera.quaternion, "YXZ");
+      euler.y += e.movementX * k;
+      euler.x = THREE.MathUtils.clamp(euler.x + e.movementY * k, -1.5, 1.5);
+      euler.z = 0;
+      camera.quaternion.setFromEuler(euler);
+    };
+    const wheel = (e: WheelEvent) => {
+      e.preventDefault();
+      viewFov.current = THREE.MathUtils.clamp(viewFov.current * Math.exp(e.deltaY * 0.001), 14, 75);
+    };
+    el.addEventListener("pointerdown", down);
+    window.addEventListener("pointerup", up);
+    el.addEventListener("pointermove", move);
+    el.addEventListener("wheel", wheel, { passive: false });
+    return () => {
+      el.removeEventListener("pointerdown", down);
+      window.removeEventListener("pointerup", up);
+      el.removeEventListener("pointermove", move);
+      el.removeEventListener("wheel", wheel);
+    };
+  }, [st.open, gl, camera, euler]);
 
   // ---- estrela cadente ----
   const meteor = useRef<THREE.Mesh>(null);
@@ -166,11 +229,13 @@ function Sky() {
     // (de frente, sem distorção) e o campo de visão fecha: o céu toma a tela toda. Ao fechar o
     // painel, o ZoomControl devolve o campo de visão normal.
     if (st.open === "stars" && st.shown && conGroup.current) {
-      conGroup.current.getWorldPosition(conWorld);
-      lookM.lookAt(camera.position, conWorld, camera.up);
-      lookQ.setFromRotationMatrix(lookM);
-      camera.quaternion.slerp(lookQ, 1 - Math.exp(-5 * dt));
-      const fov = THREE.MathUtils.damp(camera.fov, SCOPE_FOV, 5, dt);
+      if (auto.current) {
+        conGroup.current.getWorldPosition(conWorld);
+        lookM.lookAt(camera.position, conWorld, camera.up);
+        lookQ.setFromRotationMatrix(lookM);
+        camera.quaternion.slerp(lookQ, 1 - Math.exp(-5 * dt));
+      }
+      const fov = THREE.MathUtils.damp(camera.fov, viewFov.current, 8, dt);
       if (Math.abs(fov - camera.fov) > 0.01) {
         camera.fov = fov;
         camera.updateProjectionMatrix();
@@ -194,7 +259,8 @@ function Sky() {
       if (st.shown) {
         progress.current = Math.min(1, progress.current + dt / REVEAL_SECONDS);
         const p = progress.current;
-        if (artMat.current) artMat.current.opacity = 0.95 * THREE.MathUtils.smoothstep(p, 0.2, 0.9);
+        if (dimMat.current) dimMat.current.opacity = THREE.MathUtils.smoothstep(p, 0.1, 0.7);
+        if (artMat.current) artMat.current.opacity = THREE.MathUtils.smoothstep(p, 0.2, 0.9);
       }
     }
 
@@ -237,6 +303,10 @@ function Sky() {
 
       {/* constelação escolhida, desenhada no céu */}
       <group ref={conGroup} position={conPos} visible={false}>
+        <mesh position={[0, 0, -0.4]}>
+          <planeGeometry args={[SKY_SCALE * 3.2, SKY_SCALE * 3.2]} />
+          <meshBasicMaterial ref={dimMat} map={dimTex} transparent opacity={0} depthWrite={false} fog={false} toneMapped={false} />
+        </mesh>
         <mesh position={[0, 0, -0.2]}>
           <planeGeometry args={[SKY_SCALE * 2.7, SKY_SCALE * 2.7]} />
           <meshBasicMaterial ref={artMat} map={art} transparent opacity={0} depthWrite={false} blending={THREE.AdditiveBlending} fog={false} toneMapped={false} />

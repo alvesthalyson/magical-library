@@ -5,9 +5,9 @@ import * as THREE from "three";
 import { SECRET_ROOM } from "./constants";
 import { makeShelfWood } from "../Library/realTextures";
 import Halos from "../Atmosphere/Halos";
+import { drawConstellationArt } from "./constellationArt";
 
-// Detalhes do observatório: 11 nichos de pedra com runas luminosas (entre as nervuras da parede,
-// menos o do portal), e uma mesa de estudos com astrolábio, lunetas e um mapa estelar na parede.
+// Detalhes do observatório: 12 quadros de constelações (um por signo) nas paredes e uma mesa de estudos com astrolábio, lunetas e um mapa estelar na parede.
 const R = SECRET_ROOM.radius;
 const BRONZE = "#9a7430";
 
@@ -51,39 +51,48 @@ export default function ObservatoryProps() {
   const chart = useMemo(chartTexture, []);
   useEffect(() => () => chart.dispose(), [chart]);
 
+  // 12 quadros (um por signo) entre as nervuras da parede; só ficam de fora o portal e a mesa
   const niches = useMemo(
     () =>
-      Array.from({ length: 12 }, (_, i) => (i + 0.5) / 12 * Math.PI * 2)
-        .filter((a) => Math.abs(Math.atan2(Math.sin(a), Math.cos(a)) - Math.PI / 2) > 0.35 && Math.abs(a - Math.PI) > 0.2)
-        .map((a) => ({ a, x: Math.cos(a) * (R - 0.15), z: Math.sin(a) * (R - 0.15) })),
+      Array.from({ length: 12 }, (_, i) => ({ i, a: ((i + 0.5) / 12) * Math.PI * 2 })).map((n) => ({
+        ...n,
+        x: Math.cos(n.a) * (R - 0.15),
+        z: Math.sin(n.a) * (R - 0.15),
+      })),
     [],
   );
-  const halos = useMemo(() => niches.map((n) => new THREE.Vector3(Math.cos(n.a) * (R - 0.5), 2.0, Math.sin(n.a) * (R - 0.5))), [niches]);
+  const paintings = useMemo(() => niches.map((n) => new THREE.CanvasTexture(drawConstellationArt(n.i, 512))), [niches]);
+  useEffect(() => () => paintings.forEach((t) => t.dispose()), [paintings]);
+  // brilho suave no pé de cada quadro (arrays [x, y, z], como o componente Halos espera)
+  const halos = useMemo<[number, number, number][]>(
+    () => niches.map((n) => [Math.cos(n.a) * (R - 0.6), 1.2, Math.sin(n.a) * (R - 0.6)]),
+    [niches],
+  );
 
   // mesa encostada na parede oeste (a = π)
   const tx = -(R - 1.1);
   return (
     <group>
-      {niches.map((n, i) => (
-        // rotation.y = -(a) + π/2 faz o +z local apontar para o centro da sala
-        <group key={i} position={[n.x, 0, n.z]} rotation={[0, -n.a - Math.PI / 2, 0]}>
-          {/* fundo escuro do nicho + moldura de pedra */}
+      {niches.map((n) => (
+        // rotation.y faz o +z local apontar para o centro da sala
+        <group key={n.i} position={[n.x, 0, n.z]} rotation={[0, -n.a - Math.PI / 2, 0]}>
+          {/* moldura de madeira escura com filete dourado, e o quadro da constelação */}
           <mesh position={[0, 2.0, 0]}>
-            <boxGeometry args={[0.8, 1.5, 0.12]} />
-            <meshStandardMaterial color="#14102a" roughness={1} />
+            <boxGeometry args={[1.28, 1.28, 0.1]} />
+            <meshStandardMaterial color="#2a180e" roughness={0.6} />
           </mesh>
-          <mesh position={[0, 2.8, 0.04]}>
-            <boxGeometry args={[1.0, 0.12, 0.2]} />
+          <mesh position={[0, 2.0, 0.055]}>
+            <boxGeometry args={[1.18, 1.18, 0.02]} />
+            <meshStandardMaterial color="#b88a35" metalness={0.8} roughness={0.35} />
+          </mesh>
+          <mesh position={[0, 2.0, 0.07]}>
+            <planeGeometry args={[1.1, 1.1]} />
+            <meshBasicMaterial map={paintings[n.i]} toneMapped={false} />
+          </mesh>
+          {/* peitoril de pedra embaixo, como uma pequena prateleira */}
+          <mesh position={[0, 1.3, 0.1]}>
+            <boxGeometry args={[1.1, 0.08, 0.3]} />
             <meshStandardMaterial color="#6f6a90" roughness={0.85} />
-          </mesh>
-          <mesh position={[0, 1.2, 0.08]}>
-            <boxGeometry args={[1.0, 0.1, 0.3]} />
-            <meshStandardMaterial color="#6f6a90" roughness={0.85} />
-          </mesh>
-          {/* runa brilhante dentro do nicho */}
-          <mesh position={[0, 2.05, 0.1]} rotation={[0, 0, Math.PI / 4]}>
-            <octahedronGeometry args={[0.13, 0]} />
-            <meshBasicMaterial color={["#8fd8ff", "#c9a0ff", "#ffd27a"][i % 3]} toneMapped={false} />
           </mesh>
         </group>
       ))}

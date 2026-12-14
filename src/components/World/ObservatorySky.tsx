@@ -3,10 +3,9 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
-import { SIGNS, formatRange } from "../../data/constellations";
+import { SIGNS } from "../../data/constellations";
 import { mulberry32 } from "../Library/textures";
 import { createSkyTexture } from "./skyTexture";
-import { drawSignArt } from "./signArt";
 import { useStationState } from "./stationStore";
 import { useWorldState } from "./worldStore";
 
@@ -55,6 +54,27 @@ const TWINKLE_FRAG = /* glsl */ `
     gl_FragColor = vec4(vC * k, k);
   }
 `;
+// Estrelas da constelação no estilo "Cavaleiros do Zodíaco": núcleo branco, halo dourado e
+// uma cruz de raios longos (mais as diagonais curtas), como os brilhos das armaduras.
+const CON_STAR_FRAG = /* glsl */ `
+  varying vec3 vC;
+  varying float vA;
+  void main() {
+    vec2 q = gl_PointCoord - 0.5;
+    float d = length(q);
+    float core = smoothstep(0.12, 0.0, d);
+    float halo = pow(smoothstep(0.5, 0.0, d), 2.5) * 0.55;
+    float cross = max(0.0, 1.0 - abs(q.x) * 22.0) * max(0.0, 1.0 - abs(q.y) * 2.0)
+                + max(0.0, 1.0 - abs(q.y) * 22.0) * max(0.0, 1.0 - abs(q.x) * 2.0);
+    vec2 r = vec2(q.x + q.y, q.x - q.y) * 0.7071;
+    float diag = (max(0.0, 1.0 - abs(r.x) * 30.0) * max(0.0, 1.0 - abs(r.y) * 4.5)
+                + max(0.0, 1.0 - abs(r.y) * 30.0) * max(0.0, 1.0 - abs(r.x) * 4.5)) * 0.5;
+    float k = clamp(core + halo + cross * 0.9 + diag, 0.0, 1.0) * vA;
+    if (k < 0.01) discard;
+    vec3 col = mix(vec3(1.0, 0.82, 0.45), vec3(1.0), clamp(core * 1.5 + cross * 0.4, 0.0, 1.0));
+    gl_FragColor = vec4(col * k, k);
+  }
+`;
 // ---------- linhas da constelação (fitas finas que "se desenham") ----------
 const LINE_VERT = /* glsl */ `
   attribute float aSeg;
@@ -75,44 +95,11 @@ const LINE_FRAG = /* glsl */ `
   void main() {
     float across = 1.0 - abs(vUv.y * 2.0 - 1.0);
     float a = pow(across, 1.6) * step(vUv.x, vVis) * uOpacity;
-    gl_FragColor = vec4(vec3(0.62, 0.78, 1.0) * a, a);
+    gl_FragColor = vec4(vec3(1.0, 0.9, 0.62) * a, a);
   }
 `;
 
-function labelTexture(text: string, sub: string) {
-  const c = document.createElement("canvas");
-  c.width = 1024;
-  c.height = 256;
-  const ctx = c.getContext("2d");
-  if (!ctx) throw new Error("Canvas 2D indisponível neste navegador");
-  ctx.textAlign = "center";
-  ctx.fillStyle = "#ffe6a8";
-  ctx.font = "700 112px Georgia, serif";
-  ctx.shadowColor = "rgba(120,100,255,0.9)";
-  ctx.shadowBlur = 24;
-  ctx.fillText(text, 512, 120);
-  ctx.shadowBlur = 0;
-  ctx.fillStyle = "#b9c9ff";
-  ctx.font = "italic 52px Georgia, serif";
-  ctx.fillText(sub, 512, 200);
-  const t = new THREE.CanvasTexture(c);
-  t.colorSpace = THREE.SRGBColorSpace;
-  return t;
-}
 
-function glowTexture() {
-  const c = document.createElement("canvas");
-  c.width = c.height = 128;
-  const ctx = c.getContext("2d");
-  if (!ctx) throw new Error("Canvas 2D indisponível neste navegador");
-  const g = ctx.createRadialGradient(64, 64, 0, 64, 64, 64);
-  g.addColorStop(0, "rgba(160,170,255,0.55)");
-  g.addColorStop(0.5, "rgba(90,100,220,0.18)");
-  g.addColorStop(1, "rgba(0,0,0,0)");
-  ctx.fillStyle = g;
-  ctx.fillRect(0, 0, 128, 128);
-  return new THREE.CanvasTexture(c);
-}
 
 function meteorTexture() {
   const c = document.createElement("canvas");
@@ -145,15 +132,13 @@ function Sky() {
   const st = useStationState();
   const dome = useRef<THREE.Group>(null);
   const skyTex = useMemo(createSkyTexture, []);
-  const glow = useMemo(glowTexture, []);
   const meteorTex = useMemo(meteorTexture, []);
   useEffect(
     () => () => {
       skyTex.dispose();
-      glow.dispose();
       meteorTex.dispose();
     },
-    [skyTex, glow, meteorTex],
+    [skyTex, meteorTex],
   );
 
   // ---- estrelas que cintilam: ~500 pontos espalhados pelo domo -----
@@ -193,7 +178,7 @@ function Sky() {
     return { geo, mat };
   }, []);
 
-  // ---- constelação: estrelas + fitas de linha + nome ----
+  // ---- constelação: só o desenho (estrelas com brilho em cruz + linhas finas) ----
   const sign = SIGNS[st.sign] ?? SIGNS[0];
   const con = useMemo(() => {
     const rand = mulberry32(31 + st.sign);
@@ -214,7 +199,7 @@ function Sky() {
     sign.stars.forEach(([x, y], i) => {
       pos.set([x * S, y * S, 0], i * 3);
       phase[i] = rand();
-      size[i] = 42 + rand() * 40;
+      size[i] = 90 + rand() * 60;
       color.set([1, 0.93 - rand() * 0.1, 0.75 + rand() * 0.2], i * 3);
       appear[i] = Math.min(0.95, ((order.get(i) ?? 0) / total) * 0.85);
     });
@@ -226,7 +211,7 @@ function Sky() {
     starGeo.setAttribute("aAppear", new THREE.BufferAttribute(appear, 1));
 
     // fitas: cada linha vira um retângulo fino (2 triângulos) com uv.x ao longo e uv.y através
-    const W = 0.22;
+    const W = 0.11;
     const m = sign.lines.length;
     const lp = new Float32Array(m * 4 * 3);
     const luv = new Float32Array(m * 4 * 2);
@@ -254,10 +239,17 @@ function Sky() {
     lineGeo.setAttribute("aSeg", new THREE.BufferAttribute(seg, 1));
     lineGeo.setIndex(idx);
 
-    const starMat = twinkle.mat.clone();
-    starMat.uniforms = { uTime: { value: 0 }, uPix: { value: 1 }, uProgress: { value: 0 }, uPulse: { value: 1 } };
+    const starMat = new THREE.ShaderMaterial({
+      uniforms: { uTime: { value: 0 }, uPix: { value: 1 }, uProgress: { value: 0 }, uPulse: { value: 1 } },
+      vertexShader: TWINKLE_VERT,
+      fragmentShader: CON_STAR_FRAG,
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      fog: false,
+    });
     const lineMat = new THREE.ShaderMaterial({
-      uniforms: { uProgress: { value: 0 }, uCount: { value: m }, uOpacity: { value: 0.8 } },
+      uniforms: { uProgress: { value: 0 }, uCount: { value: m }, uOpacity: { value: 0.9 } },
       vertexShader: LINE_VERT,
       fragmentShader: LINE_FRAG,
       transparent: true,
@@ -266,27 +258,19 @@ function Sky() {
       side: THREE.DoubleSide,
       fog: false,
     });
-    const label = labelTexture(`${sign.glyph} ${sign.name}`, `${sign.constellation} · ${formatRange(sign)}`);
-    return { starGeo, lineGeo, starMat, lineMat, label };
-  }, [sign, st.sign, twinkle.mat]);
+    return { starGeo, lineGeo, starMat, lineMat };
+  }, [sign, st.sign]);
   useEffect(
     () => () => {
       con.starGeo.dispose();
       con.lineGeo.dispose();
       con.starMat.dispose();
       con.lineMat.dispose();
-      con.label.dispose();
     },
     [con],
   );
 
-  // Ilustração do signo (carneiro, touro, gêmeos...) desenhada atrás das estrelas
-  const art = useMemo(() => new THREE.CanvasTexture(drawSignArt(st.sign, 512)), [st.sign]);
-  useEffect(() => () => art.dispose(), [art]);
-  const artMat = useRef<THREE.MeshBasicMaterial>(null);
   const conGroup = useRef<THREE.Group>(null);
-  const labelMat = useRef<THREE.MeshBasicMaterial>(null);
-  const nebMat = useRef<THREE.MeshBasicMaterial>(null);
   const progress = useRef(0);
   const lastSign = useRef(-1);
 
@@ -325,9 +309,6 @@ function Sky() {
         con.starMat.uniforms.uPix.value = pr;
         con.starMat.uniforms.uProgress.value = p;
         con.lineMat.uniforms.uProgress.value = p;
-        if (labelMat.current) labelMat.current.opacity = THREE.MathUtils.smoothstep(p, 0.6, 1);
-        if (artMat.current) artMat.current.opacity = 0.55 * THREE.MathUtils.smoothstep(p, 0.25, 0.9);
-        if (nebMat.current) nebMat.current.opacity = 0.3 * THREE.MathUtils.smoothstep(p, 0, 0.5);
       }
     }
 
@@ -370,20 +351,8 @@ function Sky() {
 
       {/* constelação escolhida, desenhada no céu */}
       <group ref={conGroup} position={conPos} visible={false}>
-        <mesh position={[0, 0, -0.5]}>
-          <planeGeometry args={[SKY_SCALE * 3, SKY_SCALE * 3]} />
-          <meshBasicMaterial ref={nebMat} map={glow} transparent opacity={0} depthWrite={false} blending={THREE.AdditiveBlending} fog={false} toneMapped={false} />
-        </mesh>
-        <mesh position={[0, 0, -0.2]}>
-          <planeGeometry args={[SKY_SCALE * 2.7, SKY_SCALE * 2.7]} />
-          <meshBasicMaterial ref={artMat} map={art} transparent opacity={0} depthWrite={false} blending={THREE.AdditiveBlending} fog={false} toneMapped={false} />
-        </mesh>
         <mesh geometry={con.lineGeo} material={con.lineMat} frustumCulled={false} />
         <points geometry={con.starGeo} material={con.starMat} frustumCulled={false} />
-        <mesh position={[0, -SKY_SCALE - 4, 0]}>
-          <planeGeometry args={[18, 4.5]} />
-          <meshBasicMaterial ref={labelMat} map={con.label} transparent opacity={0} depthWrite={false} fog={false} toneMapped={false} />
-        </mesh>
       </group>
 
       {/* estrela cadente */}

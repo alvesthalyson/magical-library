@@ -13,10 +13,7 @@ import { mulberry32 } from "./textures";
 // Os dados (TABLES, DESK, CONSOLES e buildFurniture) são exportados para que a colisão
 // use exatamente as mesmas posições do visual.
 
-const WOOD = "#3a2415";
-const WOOD_LIGHT = "#5a3820";
 const BRONZE = "#9a7430";
-const LEATHER = "#6a2430";
 
 export type Table = { x: number; z: number; angle: number; w: number; d: number };
 

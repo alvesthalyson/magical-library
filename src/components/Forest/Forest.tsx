@@ -17,7 +17,6 @@ import { mulberry32 } from "../Library/textures";
 import { useQuality } from "../Quality/qualityStore";
 
 // Paleta noturna da referência 2: marinho profundo, ciano e dourado dos vaga-lumes.
-const BARK = "#2a2230";
 const CANOPY = ["#0f4a52", "#135a63", "#0b3a48"]; // três tons de copa
 
 /** Floresta encantada. Tudo aqui é relativo ao centro (FOREST.center), onde o grupo fica. */

@@ -8,9 +8,10 @@ import { createRuneTexture } from "../Forest/forestTextures";
 import { useQuality } from "../Quality/qualityStore";
 import Portal from "./Portal";
 import ObservatorySky from "./ObservatorySky";
-import { PEDESTALS } from "./secretData";
+import { PEDESTALS, TEMPLE } from "./secretData";
 import { SECRET_ROOM } from "./constants";
 import ObservatoryProps from "./ObservatoryProps";
+import Temple from "./Temple";
 import { useStationState } from "./stationStore";
 import { makeLeather, makeMarble, makeStoneWall } from "../Library/realTextures";
 
@@ -71,8 +72,18 @@ export default function SecretRoom() {
 
       {/* parede redonda (vista por dentro) e anel dourado no topo */}
       <mesh position={[0, H / 2, 0]}>
-        <cylinderGeometry args={[R + 0.05, R + 0.05, H, 48, 1, true]} />
+        {/* com um vão de um segmento (porta) virado para -z, que leva ao peristilo */}
+        <cylinderGeometry args={[R + 0.05, R + 0.05, H, 48, 1, true, Math.PI + TEMPLE.doorHalf, Math.PI * 2 - TEMPLE.doorHalf * 2]} />
         <meshStandardMaterial map={mats.wall.map} bumpMap={mats.wall.bump} bumpScale={1.2} color="#9c8fd0" roughness={0.9} side={THREE.BackSide} />
+      </mesh>
+      {/* face de fora da parede (agora que dá para sair da sala) e o topo da parede */}
+      <mesh position={[0, H / 2, 0]}>
+        <cylinderGeometry args={[R + 0.6, R + 0.6, H, 48, 1, true, Math.PI + TEMPLE.doorHalf, Math.PI * 2 - TEMPLE.doorHalf * 2]} />
+        <meshStandardMaterial map={mats.wall.map} bumpMap={mats.wall.bump} bumpScale={1.2} color="#8a7fc0" roughness={0.9} />
+      </mesh>
+      <mesh position={[0, H, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+        <ringGeometry args={[R + 0.05, R + 0.6, 48, 1, Math.PI / 2 + TEMPLE.doorHalf, Math.PI * 2 - TEMPLE.doorHalf * 2]} />
+        <meshStandardMaterial color="#7d72ad" roughness={0.9} />
       </mesh>
       <mesh position={[0, H, 0]} rotation={[Math.PI / 2, 0, 0]}>
         <torusGeometry args={[R + 0.1, 0.16, 8, 64]} />
@@ -80,6 +91,7 @@ export default function SecretRoom() {
       </mesh>
       {/* 12 nervuras de bronze ao longo da parede */}
       {Array.from({ length: 12 }, (_, i) => {
+        if (i === 9) return null; // aqui fica a porta
         const a = (i / 12) * Math.PI * 2;
         return (
           <mesh key={i} position={[Math.cos(a) * (R - 0.08), H / 2, Math.sin(a) * (R - 0.08)]}>
@@ -88,6 +100,17 @@ export default function SecretRoom() {
           </mesh>
         );
       })}
+
+      {/* batentes da porta: dois pilares de pedra nas pontas da parede */}
+      {[-1, 1].map((sx) => (
+        <mesh key={sx} position={[sx * 1.45, H / 2, -R]}>
+          <boxGeometry args={[0.45, H, 1.0]} />
+          <meshStandardMaterial map={mats.plinth.map} bumpMap={mats.plinth.bump} bumpScale={0.3} color="#8f86b8" roughness={0.5} />
+        </mesh>
+      ))}
+
+      {/* o templo em ruínas em volta da sala */}
+      <Temple />
 
       </group>
 

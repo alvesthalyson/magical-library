@@ -99,3 +99,10 @@ No térreo só existem as estantes das categorias (13 baias nas paredes laterais
 - **Sons**: passos mudam com o piso (pedra, madeira, grama, mármore); vento e grilos na floresta; zumbido no observatório (`Audio/synth.ts`).
 - Escada, palco e portais agora usam madeira/pedra procedurais, balaústres, tapete e runas.
 - **Constelações**: ao escolher uma data no observatório o céu toma a tela inteira e a constelação aparece (imagens em `public/constellations/`: `NN.webp` nos quadros da parede, `NN-sky.webp` com fundo transparente no céu).
+
+## Templo do observatório (estilo Partenon)
+A sala secreta agora fica dentro de um templo grego em ruínas: peristilo dórico 8 x 15 colunas
+(fustes com caneluras, capitel, arquitrave, friso com tríglifos, cornija e frontão na entrada),
+três degraus de mármore, tambores e blocos caídos, braseiras e colinas no horizonte.
+A parede redonda tem uma porta virada para o norte (-z): saia por ela e passeie pelo peristilo.
+Código: `World/Temple.tsx` (visual, tudo em instâncias) e `World/secretData.ts` (layout determinístico + colisores).

@@ -86,6 +86,7 @@ function Sky() {
   const lookM = useMemo(() => new THREE.Matrix4(), []);
   const lookQ = useMemo(() => new THREE.Quaternion(), []);
   const conWorld = useMemo(() => new THREE.Vector3(), []);
+  const eye = useMemo(() => new THREE.Vector3(), []);
   const euler = useMemo(() => new THREE.Euler(0, 0, 0, "YXZ"), []);
   const auto = useRef(true); // a câmera mira sozinha a constelação (até o visitante arrastar)
   const viewFov = useRef(SCOPE_FOV);
@@ -220,8 +221,16 @@ function Sky() {
   // posição da constelação no céu: de frente para o centro da sala
   const conPos = useMemo<[number, number, number]>(() => [0, Math.sin(SKY_ELEV) * SKY_D, -Math.cos(SKY_ELEV) * SKY_D], []);
   useEffect(() => {
-    conGroup.current?.lookAt(0, 0, 0);
-    meteor.current?.lookAt(0, 0, 0);
+    // A sala secreta fica a 400 m da origem do mundo: o "centro" para onde o desenho olha é o
+    // olho de quem está no meio da sala, não o ponto (0,0,0) do mundo.
+    const parent = conGroup.current?.parent;
+    if (parent) {
+      parent.updateWorldMatrix(true, false);
+      parent.getWorldPosition(eye);
+      eye.y += 1.65;
+      conGroup.current?.lookAt(eye);
+      meteor.current?.lookAt(eye);
+    }
   }, []);
 
   useFrame(({ clock }, dt) => {
@@ -272,7 +281,9 @@ function Sky() {
         const az = Math.random() * Math.PI * 2;
         const el = (30 + Math.random() * 40) * (Math.PI / 180);
         m.position.set(Math.cos(az) * Math.cos(el) * 58, Math.sin(el) * 58, Math.sin(az) * Math.cos(el) * 58);
-        m.lookAt(0, 0, 0);
+        m.parent?.getWorldPosition(eye);
+        eye.y += 1.65;
+        m.lookAt(eye);
         m.rotateZ(Math.random() * Math.PI * 2);
         ms.life = 0;
         ms.total = 0.7 + Math.random() * 0.5;

@@ -11,6 +11,7 @@ export default function ConstellationPanel() {
   const open = st.open === "stars";
   const [month, setMonth] = useState(1);
   const [day, setDay] = useState(1);
+  const [mini, setMini] = useState(false); // painel minimizado: só uma barrinha no rodapé
 
   // Ao abrir, começa na data de hoje
   useEffect(() => {
@@ -18,6 +19,7 @@ export default function ConstellationPanel() {
     const now = new Date();
     setMonth(now.getMonth() + 1);
     setDay(now.getDate());
+    setMini(false);
     stationStore.setSign(signIndexFor(now.getDate(), now.getMonth() + 1));
   }, [open]);
 
@@ -25,6 +27,7 @@ export default function ConstellationPanel() {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.code === "Escape") stationStore.close();
+      if (e.code === "KeyH") setMini((m) => !m); // H: esconde ou mostra o painel
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -49,6 +52,39 @@ export default function ConstellationPanel() {
     border: "1px solid rgba(243,227,192,0.55)",
     borderRadius: "0.4rem",
   };
+
+  if (mini) {
+    return (
+      <div
+        style={{
+          position: "absolute",
+          left: "50%",
+          bottom: "0.8rem",
+          transform: "translateX(-50%)",
+          display: "flex",
+          alignItems: "center",
+          gap: "0.6rem",
+          padding: "0.4rem 0.7rem",
+          background: "rgba(12,8,30,0.6)",
+          border: "1px solid rgba(190,160,255,0.45)",
+          borderRadius: "0.6rem",
+          zIndex: 40,
+          pointerEvents: "auto",
+          ...font,
+        }}
+      >
+        <span>
+          {sign.glyph} <b>{sign.name}</b>
+        </span>
+        <button style={{ ...select, cursor: "pointer", padding: "0.2rem 0.5rem" }} onClick={() => setMini(false)} title="Mostrar o painel (H)">
+          ▴ Mostrar <span style={{ opacity: 0.6 }}>(H)</span>
+        </button>
+        <button style={{ ...select, cursor: "pointer", padding: "0.2rem 0.5rem" }} onClick={() => stationStore.close()}>
+          Fechar <span style={{ opacity: 0.6 }}>(Esc)</span>
+        </button>
+      </div>
+    );
+  }
 
   return (
     <div
@@ -94,6 +130,9 @@ export default function ConstellationPanel() {
           </select>
         </label>
         <div style={{ flex: 1 }} />
+        <button style={{ ...select, cursor: "pointer" }} onClick={() => setMini(true)} title="Esconder o painel para ver melhor o céu (H)">
+          ▾ Minimizar <span style={{ opacity: 0.6 }}>(H)</span>
+        </button>
         <button style={{ ...select, cursor: "pointer" }} onClick={() => stationStore.recenter()} title="Voltar a mirar a constelação">
           Centralizar
         </button>

@@ -5,7 +5,6 @@ import * as THREE from "three";
 import { SECRET_ROOM } from "./constants";
 import { makeShelfWood } from "../Library/realTextures";
 import Halos from "../Atmosphere/Halos";
-import { drawConstellationArt } from "./constellationArt";
 
 // Detalhes do observatório: 12 quadros de constelações (um por signo) nas paredes e uma mesa de estudos com astrolábio, lunetas e um mapa estelar na parede.
 const R = SECRET_ROOM.radius;
@@ -61,7 +60,16 @@ export default function ObservatoryProps() {
       })),
     [],
   );
-  const paintings = useMemo(() => niches.map((n) => new THREE.CanvasTexture(drawConstellationArt(n.i, 512))), [niches]);
+  // as 12 imagens de constelação (public/constellations/01.webp ... 12.webp), uma por quadro
+  const paintings = useMemo(() => {
+    const loader = new THREE.TextureLoader();
+    return niches.map((n) => {
+      const t = loader.load(`/constellations/${String(n.i + 1).padStart(2, "0")}.webp`);
+      t.colorSpace = THREE.SRGBColorSpace;
+      t.anisotropy = 8;
+      return t;
+    });
+  }, [niches]);
   useEffect(() => () => paintings.forEach((t) => t.dispose()), [paintings]);
   // brilho suave no pé de cada quadro (arrays [x, y, z], como o componente Halos espera)
   const halos = useMemo<[number, number, number][]>(

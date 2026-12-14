@@ -11,6 +11,7 @@ import ObservatorySky from "./ObservatorySky";
 import { PEDESTALS } from "./secretData";
 import { SECRET_ROOM } from "./constants";
 import ObservatoryProps from "./ObservatoryProps";
+import { useStationState } from "./stationStore";
 import { makeLeather, makeMarble, makeStoneWall } from "../Library/realTextures";
 
 const ORB_COLORS = ["#ffd27a", "#8fd8ff", "#c9a0ff", "#ffb0d0"];
@@ -22,6 +23,9 @@ const ORB_COLORS = ["#ffd27a", "#8fd8ff", "#c9a0ff", "#ffb0d0"];
  */
 export default function SecretRoom() {
   const quality = useQuality();
+  const station = useStationState();
+  // Com a constelação aberta, o céu ocupa a tela toda: some tudo da sala (paredes, telescópio...)
+  const viewing = station.open === "stars" && station.shown;
   const rune = useMemo(createRuneTexture, []);
   useEffect(
     () => () => {
@@ -47,6 +51,7 @@ export default function SecretRoom() {
 
   return (
     <group position={[cx, cy, cz]}>
+      <group visible={!viewing}>
       {/* piso e círculo de runas */}
       <mesh rotation={[-Math.PI / 2, 0, 0]}>
         <circleGeometry args={[R + 0.4, 48]} />
@@ -84,8 +89,12 @@ export default function SecretRoom() {
         );
       })}
 
+      </group>
+
       {/* O teto é o céu: Via Láctea, estrelas que cintilam e a constelação escolhida */}
       <ObservatorySky />
+
+      <group visible={!viewing}>
 
       {/* telescópio no centro e pedestais com esferas de luz */}
       <Telescope position={[0, 0, 0]} />
@@ -134,6 +143,7 @@ export default function SecretRoom() {
         colorB="#ffd27a"
         lightColor="#ffcf8a"
       />
+      </group>
     </group>
   );
 }

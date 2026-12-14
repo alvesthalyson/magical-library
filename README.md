@@ -98,3 +98,4 @@ No térreo só existem as estantes das categorias (13 baias nas paredes laterais
 - **Tela de carregamento** com dicas (`Guide/LoadingScreen.tsx`).
 - **Sons**: passos mudam com o piso (pedra, madeira, grama, mármore); vento e grilos na floresta; zumbido no observatório (`Audio/synth.ts`).
 - Escada, palco e portais agora usam madeira/pedra procedurais, balaústres, tapete e runas.
+- **Constelações**: ao escolher uma data no observatório o céu toma a tela inteira e a constelação aparece (imagens em `public/constellations/`: `NN.webp` nos quadros da parede, `NN-sky.webp` com fundo transparente no céu).

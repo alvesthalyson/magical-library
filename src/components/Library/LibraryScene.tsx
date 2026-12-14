@@ -14,7 +14,6 @@ import Ivy from "./Ivy";
 import FloorDecor from "./FloorDecor";
 import Furniture from "./Furniture";
 import Banners from "./Banners";
-import Nooks from "./Nooks";
 import Bookshelves from "./Bookshelves";
 import Staircase from "./Staircase";
 import Colliders from "./Colliders";
@@ -94,7 +93,6 @@ export default function LibraryScene() {
           <FloorDecor />
           <Furniture />
           <Banners />
-          <Nooks />
           <LightFX />
           <Bookshelves />
           <Sconces />

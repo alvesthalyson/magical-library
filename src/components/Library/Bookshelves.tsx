@@ -82,6 +82,10 @@ export const WALLS: Wall[] = [
   ),
 ];
 
+// O andar de cima não tem estantes na parede da entrada (nem nos dois cantos de lá): ninguém
+// alcança aquelas prateleiras, então no lugar fica pedra lisa e o vitral (MagicWindow).
+const hasUpperShelf = (w: Wall) => !(w.origin[1] > 0);
+
 // Retângulo que a estante ocupa no chão (usado pela colisão): centro, giro e comprimento
 export function wallBox(w: Wall) {
   const mid = (w.from + w.to) / 2;
@@ -114,7 +118,7 @@ export const GROUND_BAYS: Wall[] = LAYOUT.bays.map((b) => ({ ...WALLS[b.wall], f
 // Blocos sólidos das estantes (para a colisão): trecho de parede + altura inicial e final
 export const SHELF_BLOCKS: { wall: Wall; y0: number; y1: number }[] = [
   ...GROUND_BAYS.map((wall) => ({ wall, y0: 0, y1: LEVELS[0].rows * LEVELS[0].rowH })),
-  ...WALLS.map((wall) => ({ wall, y0: LEVELS[1].baseY, y1: LEVELS[1].baseY + LEVELS[1].rows * LEVELS[1].rowH })),
+  ...WALLS.filter(hasUpperShelf).map((wall) => ({ wall, y0: LEVELS[1].baseY, y1: LEVELS[1].baseY + LEVELS[1].rows * LEVELS[1].rowH })),
 ];
 
 type Pick = { id: number; row: number; u: number };
@@ -255,8 +259,11 @@ export function getShelves(): Built {
     const picks = PICKS.filter((p) => p.wall === wi && p.u >= bay.from && p.u < bay.to);
     buildShelves({ ...bay, ...LEVELS[0], depth: SHELF_DEPTH, seed: seed++, picks }, out);
   });
-  // Andar de cima: todas as paredes
-  WALLS.forEach((wall) => buildShelves({ ...wall, ...LEVELS[1], depth: SHELF_DEPTH, seed: seed++ }, out));
+  // Andar de cima: laterais, fundo e os cantos do fundo (a entrada fica sem estantes)
+  WALLS.forEach((wall) => {
+    const s = seed++; // a semente avança sempre, para os livros das outras paredes não mudarem
+    if (hasUpperShelf(wall)) buildShelves({ ...wall, ...LEVELS[1], depth: SHELF_DEPTH, seed: s }, out);
+  });
   out.interactive.sort((a, b) => a.id - b.id);
   cache = out;
   return out;

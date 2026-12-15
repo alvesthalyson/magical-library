@@ -13,7 +13,8 @@ const BRONZE = "#9a7430";
  * O vitral circular com a árvore da vida, na parede do fundo.
  * É geometria real (disco + aro + raios), não uma imagem de fundo.
  */
-export default function MagicWindow() {
+export default function MagicWindow({ side = "back" }: { side?: "back" | "front" }) {
+  const front = side === "front"; // o vitral da entrada olha para o salão, sem luz própria
   const glass = useMemo(() => createStainedGlassTexture(), []);
   const stone = useMemo(() => makeStoneWall(3, 3), []);
 
@@ -29,7 +30,7 @@ export default function MagicWindow() {
 
   return (
     // 3 cm na frente da parede, para não "brigar" com ela na GPU (z-fighting)
-    <group position={[0, 11, -HALL.length / 2 + 0.03]}>
+    <group position={[0, 11, (front ? 1 : -1) * (HALL.length / 2 - 0.03)]} rotation={[0, front ? Math.PI : 0, 0]}>
       {/* O vidro: material "básico" não recebe luz, só mostra a própria imagem, como um
           vitral iluminado por trás. toneMapped={false} impede que a exposição global
           desbote as cores (era isso que deixava o vitral branco). */}
@@ -68,7 +69,7 @@ export default function MagicWindow() {
       </Instanced>
 
       {/* Luz azul-ciano na frente do vitral: é ela que banha o salão em azul */}
-      <pointLight position={[0, 0, 3]} color="#5ab8ff" intensity={LIGHTING.window} distance={40} />
+      {!front && <pointLight position={[0, 0, 3]} color="#5ab8ff" intensity={LIGHTING.window} distance={40} />}
     </group>
   );
 }

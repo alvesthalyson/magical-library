@@ -88,6 +88,8 @@ export default function LibraryScene() {
         <ZoneGroup zone="library">
           <Hall />
           <MagicWindow />
+          {/* Na parede da entrada, sem estantes lá em cima, outro vitral por cima do portal */}
+          <MagicWindow side="front" />
           <Dais />
           <Arches />
           <Ivy />

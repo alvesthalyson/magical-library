@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent, type KeyboardEvent as ReactKeyEvent } from "react";
 import { API_URL } from "../../lib/api";
 import { accountStore, explain, useAccount } from "../Account/accountStore";
-import { bookStore } from "../Books/bookStore";
+import { bookStore, useBookState } from "../Books/bookStore";
 
 const ROLE: Record<string, string> = { ADMIN: "Administrador", LIBRARIAN: "Bibliotecário", MEMBER: "Leitor" };
 const REASON: Record<string, string> = {
@@ -142,7 +142,7 @@ export default function AccountPanel() {
         {u && (
           <div style={{ overflowY: "auto", flex: 1, marginTop: "0.8rem", borderTop: "1px solid rgba(243,227,192,0.25)", paddingTop: "0.8rem" }}>
             <p style={{ margin: 0, fontSize: "1.1rem" }}>
-              {u.first_name} {u.last_name} <span style={{ opacity: 0.65 }}>· {ROLE[u.role] ?? u.role} · {u.member_number}</span>
+              {u.first_name} {u.last_name} <span style={{ opacity: 0.65 }}>· {ROLE[u.role] ?? u.role}{u.member_number ? ` · ${u.member_number}` : ""}</span>
             </p>
             {acc.borrowing && (
               <p style={{ margin: "0.4rem 0 0", fontSize: "0.95rem", color: acc.borrowing.can_borrow ? "#9be8b4" : "#ffb09a" }}>
@@ -194,6 +194,42 @@ export default function AccountPanel() {
 
         <p style={{ margin: "1rem 0 0", fontSize: "0.85rem", opacity: 0.55 }}>L ou Esc para fechar</p>
       </div>
+    </div>
+  );
+}
+
+/** Etiqueta fixa no canto da tela: quem está logado (ou um convite para entrar). Some durante a leitura. */
+export function AccountBadge() {
+  const acc = useAccount();
+  const book = useBookState();
+  if (acc.server !== "online" || book.phase !== "idle") return null;
+  const u = acc.user;
+  return (
+    <div
+      style={{
+        position: "absolute",
+        top: "0.8rem",
+        right: "0.8rem",
+        zIndex: 20,
+        padding: "0.35rem 0.8rem",
+        borderRadius: 999,
+        background: "rgba(20,14,8,0.65)",
+        border: "1px solid rgba(243,227,192,0.4)",
+        fontFamily: "Georgia, 'Times New Roman', serif",
+        fontSize: "0.9rem",
+        color: "#f3e3c0",
+        pointerEvents: "none",
+        textShadow: "0 1px 3px #000",
+      }}
+    >
+      {u ? (
+        <>
+          <span style={{ color: "#9be8b4" }}>●</span> {u.first_name || u.email} {u.last_name}
+          <span style={{ opacity: 0.65 }}> · {ROLE[u.role] ?? u.role}</span>
+        </>
+      ) : (
+        <span style={{ opacity: 0.8 }}>Visitante · aperte L para entrar</span>
+      )}
     </div>
   );
 }

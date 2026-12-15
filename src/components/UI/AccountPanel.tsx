@@ -1,0 +1,199 @@
+"use client";
+
+import { useEffect, useRef, useState, type CSSProperties, type FormEvent, type KeyboardEvent as ReactKeyEvent } from "react";
+import { API_URL } from "../../lib/api";
+import { accountStore, explain, useAccount } from "../Account/accountStore";
+import { bookStore } from "../Books/bookStore";
+
+const ROLE: Record<string, string> = { ADMIN: "Administrador", LIBRARIAN: "Bibliotecário", MEMBER: "Leitor" };
+const REASON: Record<string, string> = {
+  manual_block: "bloqueio manual",
+  unpaid_fines: "multas em aberto",
+  overdue_loans: "livro em atraso",
+  loan_limit_reached: "limite de empréstimos",
+};
+
+const font: CSSProperties = { fontFamily: "Georgia, 'Times New Roman', serif", color: "#f3e3c0" };
+const input: CSSProperties = {
+  ...font,
+  width: "100%",
+  padding: "0.5rem 0.7rem",
+  background: "rgba(20,14,8,0.75)",
+  border: "1px solid rgba(243,227,192,0.45)",
+  borderRadius: "0.4rem",
+  fontSize: "1rem",
+  boxSizing: "border-box",
+};
+const btn: CSSProperties = {
+  ...font,
+  padding: "0.45rem 1rem",
+  background: "rgba(90,60,10,0.8)",
+  border: "1px solid #f0cd7a",
+  borderRadius: "0.4rem",
+  cursor: "pointer",
+};
+const ghost: CSSProperties = { ...btn, background: "rgba(20,14,8,0.7)", border: "1px solid rgba(243,227,192,0.55)" };
+
+// Painel "Minha conta" (tecla L): entrar/criar conta no sistema da biblioteca e ver empréstimos,
+// reservas e situação (multas, atrasos). Quem é bibliotecário ganha o balcão na próxima etapa.
+export default function AccountPanel() {
+  const acc = useAccount();
+  const [open, setOpen] = useState(false);
+  const [mode, setMode] = useState<"login" | "register">("login");
+  const [error, setError] = useState("");
+  const openRef = useRef(false);
+
+  useEffect(() => {
+    void accountStore.init();
+    const show = (next: boolean) => {
+      openRef.current = next;
+      setOpen(next);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.repeat) return;
+      if (e.code === "Escape") show(false);
+      if (e.code === "KeyL" && bookStore.get().phase === "idle") {
+        const next = !openRef.current;
+        if (next && document.pointerLockElement) document.exitPointerLock();
+        if (next) void accountStore.refresh();
+        show(next);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  if (!open) return null;
+
+  const submit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const f = new FormData(e.currentTarget);
+    const v = (k: string) => String(f.get(k) ?? "").trim();
+    setError("");
+    try {
+      if (mode === "login") await accountStore.login(v("email"), String(f.get("password") ?? ""));
+      else
+        await accountStore.register({
+          email: v("email"),
+          password: String(f.get("password") ?? ""),
+          first_name: v("first_name"),
+          last_name: v("last_name"),
+        });
+    } catch (err) {
+      setError(explain(err));
+    }
+  };
+
+  // Digitar nos campos não pode acionar as teclas do jogo (R, F, P, WASD...)
+  const stopKeys = { onKeyDown: (e: ReactKeyEvent) => e.stopPropagation(), onKeyUp: (e: ReactKeyEvent) => e.stopPropagation() };
+
+  const u = acc.user;
+  const dueText = (d: string) => new Date(d + "T12:00:00").toLocaleDateString("pt-BR");
+
+  return (
+    <div
+      style={{ position: "absolute", inset: 0, zIndex: 40, display: "grid", placeItems: "center", background: "rgba(8,6,14,0.9)", pointerEvents: "auto", ...font }}
+      {...stopKeys}
+    >
+      <div style={{ width: "min(40rem, 92vw)", maxHeight: "86vh", display: "flex", flexDirection: "column" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
+          <h2 style={{ fontSize: "1.8rem", fontWeight: 400, letterSpacing: "0.06em", margin: 0 }}>Minha conta</h2>
+          <span style={{ fontSize: "0.85rem", opacity: 0.8 }}>
+            {acc.server === "online" ? "● servidor conectado" : acc.server === "offline" ? "○ servidor desligado" : "… conectando"}
+          </span>
+        </div>
+
+        {acc.server === "offline" && (
+          <p style={{ margin: "0.8rem 0", fontSize: "0.95rem", opacity: 0.85, lineHeight: 1.5 }}>
+            Não consegui falar com o sistema em <code>{API_URL}</code>. Ligue o Django (<code>docker compose up</code> no lms-project)
+            e confira o CORS. Enquanto isso, as reservas continuam salvas só neste navegador.
+          </p>
+        )}
+
+        {!u && (
+          <form onSubmit={submit} style={{ display: "grid", gap: "0.6rem", marginTop: "1rem" }}>
+            <div style={{ display: "flex", gap: "0.5rem" }}>
+              <button type="button" style={mode === "login" ? btn : ghost} onClick={() => setMode("login")}>Entrar</button>
+              <button type="button" style={mode === "register" ? btn : ghost} onClick={() => setMode("register")}>Criar conta</button>
+            </div>
+            {mode === "register" && (
+              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.6rem" }}>
+                <input name="first_name" placeholder="Nome" required style={input} autoComplete="given-name" />
+                <input name="last_name" placeholder="Sobrenome" required style={input} autoComplete="family-name" />
+              </div>
+            )}
+            <input name="email" type="email" placeholder="E-mail" required style={input} autoComplete="email" />
+            <input
+              name="password"
+              type="password"
+              placeholder={mode === "register" ? "Senha (8+ caracteres)" : "Senha"}
+              required
+              minLength={mode === "register" ? 8 : 1}
+              style={input}
+              autoComplete={mode === "register" ? "new-password" : "current-password"}
+            />
+            {error && <p style={{ color: "#ff9a8a", margin: 0 }}>{error}</p>}
+            <button type="submit" style={btn} disabled={acc.busy || acc.server === "offline"}>
+              {acc.busy ? "Aguarde…" : mode === "login" ? "Entrar" : "Criar conta"}
+            </button>
+          </form>
+        )}
+
+        {u && (
+          <div style={{ overflowY: "auto", flex: 1, marginTop: "0.8rem", borderTop: "1px solid rgba(243,227,192,0.25)", paddingTop: "0.8rem" }}>
+            <p style={{ margin: 0, fontSize: "1.1rem" }}>
+              {u.first_name} {u.last_name} <span style={{ opacity: 0.65 }}>· {ROLE[u.role] ?? u.role} · {u.member_number}</span>
+            </p>
+            {acc.borrowing && (
+              <p style={{ margin: "0.4rem 0 0", fontSize: "0.95rem", color: acc.borrowing.can_borrow ? "#9be8b4" : "#ffb09a" }}>
+                {acc.borrowing.can_borrow
+                  ? `Tudo certo: ${acc.borrowing.active_loans} de ${acc.borrowing.max_active_loans} empréstimos em uso.`
+                  : `Empréstimos bloqueados: ${acc.borrowing.reasons.map((r) => REASON[r] ?? r).join(", ")}.`}
+                {Number(acc.borrowing.unpaid_fines_total) > 0 && ` Multas: ${acc.borrowing.unpaid_fines_total}.`}
+              </p>
+            )}
+
+            <h3 style={{ fontWeight: 400, margin: "1.2rem 0 0.4rem" }}>Empréstimos ({acc.loans.length})</h3>
+            {acc.loans.length === 0 && <p style={{ opacity: 0.6, margin: 0 }}>Nenhum livro emprestado. Peça ao bibliotecário.</p>}
+            {acc.loans.map((l) => (
+              <div key={l.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "0.6rem", padding: "0.4rem 0", borderBottom: "1px solid rgba(243,227,192,0.12)" }}>
+                <span>
+                  {l.book.title}
+                  <br />
+                  <small style={{ color: l.status === "overdue" ? "#ffb09a" : undefined, opacity: l.status === "overdue" ? 1 : 0.7 }}>
+                    {l.status === "overdue" ? `atrasado ${l.days_overdue} dia(s) · era para ${dueText(l.due_date)}` : `devolver até ${dueText(l.due_date)}`}
+                    {l.renewal_count > 0 && ` · renovado ${l.renewal_count}x`}
+                  </small>
+                </span>
+                <button style={ghost} disabled={acc.busy} onClick={() => void accountStore.renew(l.id)}>Renovar</button>
+              </div>
+            ))}
+
+            <h3 style={{ fontWeight: 400, margin: "1.2rem 0 0.4rem" }}>Reservas ({acc.reservations.length})</h3>
+            {acc.reservations.length === 0 && <p style={{ opacity: 0.6, margin: 0 }}>Nenhuma reserva. Abra um livro e aperte R.</p>}
+            {acc.reservations.map((r) => (
+              <div key={r.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "0.6rem", padding: "0.4rem 0", borderBottom: "1px solid rgba(243,227,192,0.12)" }}>
+                <span>
+                  {r.book.title}
+                  <br />
+                  <small style={{ opacity: 0.75 }}>
+                    {r.status === "READY"
+                      ? `pronto para retirar no balcão${r.expires_at ? ` até ${new Date(r.expires_at).toLocaleString("pt-BR")}` : ""}`
+                      : `na fila, posição ${r.queue_position ?? "?"}`}
+                  </small>
+                </span>
+                <button style={ghost} disabled={acc.busy} onClick={() => void accountStore.cancelReservation(r.id)}>Cancelar</button>
+              </div>
+            ))}
+
+            <div style={{ marginTop: "1.4rem" }}>
+              <button style={ghost} onClick={() => void accountStore.logout()}>Sair da conta</button>
+            </div>
+          </div>
+        )}
+
+        <p style={{ margin: "1rem 0 0", fontSize: "0.85rem", opacity: 0.55 }}>L ou Esc para fechar</p>
+      </div>
+    </div>
+  );
+}

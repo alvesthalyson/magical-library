@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, type CSSProperties } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
 import { BOOKS, LEAVES } from "../../data/books";
 import { bookStore, useBookState } from "../Books/bookStore";
+import { accountStore, normTitle, useAccount } from "../Account/accountStore";
 
 // Interface HTML por cima da cena durante a leitura: título, botões para virar a página
 // e para fechar. O livro em si é 3D (BookInteraction). Esta camada cobre a tela toda
@@ -10,14 +11,27 @@ import { bookStore, useBookState } from "../Books/bookStore";
 export default function BookReader() {
   const s = useBookState();
 
+  const acc = useAccount();
+  const activeBook = s.activeId !== null ? BOOKS[s.activeId] : null;
+  // Se o livro existe no sistema da biblioteca e há alguém logado, a reserva vale no servidor
+  const remote = activeBook ? acc.remote[normTitle(activeBook.title)] : undefined;
+  const online = !!acc.user && !!remote;
+  const myRes = online ? acc.reservations.find((r) => r.book.id === remote.id) : undefined;
+  const toggleReserve = () => {
+    if (!activeBook) return;
+    if (online) {
+      if (myRes) void accountStore.cancelReservation(myRes.id);
+      else void accountStore.reserve(activeBook.title);
+    } else bookStore.toggleReserve(activeBook.id);
+  };
+  const toggleRef = useRef(toggleReserve);
+  toggleRef.current = toggleReserve;
+
   // R reserva (ou cancela a reserva) do livro aberto
   useEffect(() => {
     if (s.phase !== "reading") return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.code === "KeyR" && !e.repeat) {
-        const id = bookStore.get().activeId;
-        if (id !== null) bookStore.toggleReserve(id);
-      }
+      if (e.code === "KeyR" && !e.repeat) toggleRef.current();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -29,7 +43,7 @@ export default function BookReader() {
   const closing = s.phase === "closing";
   const reading = s.phase === "reading";
   const spreads = LEAVES + 1;
-  const reserved = s.reserved.includes(book.id);
+  const reserved = online ? !!myRes : s.reserved.includes(book.id);
 
   const font: CSSProperties = { fontFamily: "Georgia, 'Times New Roman', serif", color: "#f3e3c0" };
   const button = (enabled: boolean): CSSProperties => ({
@@ -86,6 +100,14 @@ export default function BookReader() {
         Fechar <span style={{ opacity: 0.6 }}>(Esc)</span>
       </button>
 
+      {/* Situação no sistema da biblioteca (só aparece se o livro existe no servidor) */}
+      {remote && (
+        <div style={{ position: "absolute", bottom: "8.2rem", left: 0, right: 0, textAlign: "center", ...font, textShadow: "0 1px 4px #000", fontSize: "0.95rem" }}>
+          No acervo: {remote.available} de {remote.total} {remote.total === 1 ? "exemplar disponível" : "exemplares disponíveis"}
+          {!acc.user && <span style={{ opacity: 0.7 }}> · aperte L para entrar na sua conta</span>}
+        </div>
+      )}
+
       {/* Reservar: depois de ler a sinopse, o visitante pode reservar o livro */}
       <div style={{ position: "absolute", bottom: "4.6rem", left: 0, right: 0, display: "flex", justifyContent: "center" }}>
         <button
@@ -97,9 +119,15 @@ export default function BookReader() {
             textShadow: "0 1px 4px #000",
           }}
           disabled={!reading}
-          onClick={() => bookStore.toggleReserve(book.id)}
+          onClick={toggleReserve}
         >
-          {reserved ? "★ Reservado · cancelar" : "☆ Reservar este livro"} <span style={{ opacity: 0.6 }}>(R)</span>
+          {reserved
+            ? online && myRes?.status === "READY"
+              ? "★ Pronto para retirar · cancelar"
+              : online && myRes?.queue_position
+                ? `★ Na fila (nº ${myRes.queue_position}) · cancelar`
+                : "★ Reservado · cancelar"
+            : "☆ Reservar este livro"} <span style={{ opacity: 0.6 }}>(R)</span>
         </button>
       </div>
 

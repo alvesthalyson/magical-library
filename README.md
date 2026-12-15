@@ -106,3 +106,14 @@ A sala secreta agora fica dentro de um templo grego em ruínas: peristilo dóric
 três degraus de mármore, tambores e blocos caídos, braseiras e colinas no horizonte.
 A sala não tem mais paredes redondas nem quadros: o telescópio fica aberto, direto sobre o piso do templo.
 Código: `World/Temple.tsx` (visual, tudo em instâncias) e `World/secretData.ts` (layout determinístico + colisores).
+
+## Sistema de biblioteca (ligado ao lms-project)
+O jogo conversa com a API Django do projeto `alvesthalyson/lms-project` (login JWT, livros, reservas, empréstimos).
+1. Suba o lms-project (`docker compose up`) e, em `backend/.env`, deixe o CORS aceitar o jogo:
+   `CORS_ALLOWED_ORIGINS=http://localhost:5173,http://localhost:3000`
+2. (Opcional) copie `.env.example` para `.env.local` se a API não estiver em `http://localhost:8000/api/v1`.
+3. No jogo, **L** abre "Minha conta": entrar/criar conta, ver empréstimos (renovar), reservas (cancelar) e bloqueios.
+4. Dentro de um livro, **R** reserva no servidor (entra na fila) quando o título existe no sistema e você está logado;
+   o leitor também mostra "X de Y exemplares disponíveis". Sem servidor, tudo segue como antes (reservas só no navegador).
+Regra da API: quem registra o empréstimo é o bibliotecário (próxima etapa: balcão 3D). Código: `src/lib/api.ts`,
+`src/components/Account/accountStore.ts`, `src/components/UI/AccountPanel.tsx`.

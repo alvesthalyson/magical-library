@@ -45,6 +45,7 @@ import StationPrompt from "../UI/StationPrompt";
 import GlobePanel from "../UI/GlobePanel";
 import ConstellationPanel from "../UI/ConstellationPanel";
 import ReservationsPanel from "../UI/ReservationsPanel";
+import AccountPanel from "../UI/AccountPanel";
 import Forest, { Sky } from "../Forest/Forest";
 import ForestColliders from "../Forest/ForestColliders";
 import { LIBRARY_PORTAL } from "../World/constants";
@@ -159,6 +160,7 @@ export default function LibraryScene() {
       <GlobePanel />
       <ConstellationPanel />
       <ReservationsPanel />
+      <AccountPanel />
       <StatsPanel />
     </div>
   );

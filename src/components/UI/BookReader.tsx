@@ -4,12 +4,17 @@ import { useEffect, useRef, type CSSProperties } from "react";
 import { BOOKS, LEAVES } from "../../data/books";
 import { bookStore, useBookState } from "../Books/bookStore";
 import { accountStore, normTitle, useAccount } from "../Account/accountStore";
+import { useLang } from "../../i18n/langStore";
+import { localBook } from "../../i18n/content";
+import { useT } from "../../i18n/t";
 
 // Interface HTML por cima da cena durante a leitura: título, botões para virar a página
 // e para fechar. O livro em si é 3D (BookInteraction). Esta camada cobre a tela toda
 // para que um clique acidental não "prenda" o mouse de novo no meio da leitura.
 export default function BookReader() {
   const s = useBookState();
+  const lang = useLang();
+  const t = useT();
 
   const acc = useAccount();
   const activeBook = s.activeId !== null ? BOOKS[s.activeId] : null;
@@ -39,7 +44,7 @@ export default function BookReader() {
 
   if (s.phase === "idle" || s.activeId === null) return null;
 
-  const book = BOOKS[s.activeId];
+  const book = { id: BOOKS[s.activeId].id, ...localBook(BOOKS[s.activeId], lang) };
   const closing = s.phase === "closing";
   const reading = s.phase === "reading";
   const spreads = LEAVES + 1;
@@ -87,24 +92,19 @@ export default function BookReader() {
         <div style={{ fontSize: "0.9rem", opacity: 0.65, marginTop: "0.35rem" }}>{book.description}</div>
       </div>
 
-      {/* Marca de versão da leitura (para conferir que a branch está atualizada) */}
-      <div style={{ position: "absolute", right: "1rem", bottom: "0.6rem", fontSize: "0.7rem", opacity: 0.4 }}>
-        leitura v3 · {s.phase}
-      </div>
-
       {/* Fechar */}
       <button
         style={{ ...button(true), position: "absolute", top: "1.2rem", right: "1.2rem" }}
         onClick={() => bookStore.requestClose(true)}
       >
-        Fechar <span style={{ opacity: 0.6 }}>(Esc)</span>
+        {t("reader.close")} <span style={{ opacity: 0.6 }}>(Esc)</span>
       </button>
 
       {/* Situação no sistema da biblioteca (só aparece se o livro existe no servidor) */}
       {remote && (
         <div style={{ position: "absolute", bottom: "8.2rem", left: 0, right: 0, textAlign: "center", ...font, textShadow: "0 1px 4px #000", fontSize: "0.95rem" }}>
-          No acervo: {remote.available} de {remote.total} {remote.total === 1 ? "exemplar disponível" : "exemplares disponíveis"}
-          {!acc.user && <span style={{ opacity: 0.7 }}> · aperte L para entrar na sua conta</span>}
+          {t(remote.total === 1 ? "reader.stockOne" : "reader.stockMany", { a: remote.available, b: remote.total })}
+          {!acc.user && <span style={{ opacity: 0.7 }}>{t("reader.loginHint")}</span>}
         </div>
       )}
 
@@ -123,11 +123,11 @@ export default function BookReader() {
         >
           {reserved
             ? online && myRes?.status === "READY"
-              ? "★ Pronto para retirar · cancelar"
+              ? t("reader.ready")
               : online && myRes?.queue_position
-                ? `★ Na fila (nº ${myRes.queue_position}) · cancelar`
-                : "★ Reservado · cancelar"
-            : "☆ Reservar este livro"} <span style={{ opacity: 0.6 }}>(R)</span>
+                ? t("reader.queue", { n: myRes.queue_position })
+                : t("reader.reserved")
+            : t("reader.reserve")} <span style={{ opacity: 0.6 }}>(R)</span>
         </button>
       </div>
 
@@ -149,17 +149,17 @@ export default function BookReader() {
           disabled={!reading || s.turned === 0}
           onClick={() => bookStore.turn(-1)}
         >
-          ‹ Anterior <span style={{ opacity: 0.6 }}>(A)</span>
+          {t("reader.prev")} <span style={{ opacity: 0.6 }}>(A)</span>
         </button>
         <span style={{ fontSize: "0.95rem", opacity: 0.8, minWidth: "7rem", textAlign: "center" }}>
-          Página {s.turned + 1} de {spreads}
+          {t("reader.page", { n: s.turned + 1, m: spreads })}
         </span>
         <button
           style={button(reading && s.turned < LEAVES)}
           disabled={!reading || s.turned === LEAVES}
           onClick={() => bookStore.turn(1)}
         >
-          Próxima <span style={{ opacity: 0.6 }}>(D)</span> ›
+          {t("reader.next")} <span style={{ opacity: 0.6 }}>(D)</span> ›
         </button>
       </div>
     </div>

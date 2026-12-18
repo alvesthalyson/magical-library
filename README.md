@@ -117,3 +117,11 @@ O jogo conversa com a API Django do projeto `alvesthalyson/lms-project` (login J
    o leitor também mostra "X de Y exemplares disponíveis". Sem servidor, tudo segue como antes (reservas só no navegador).
 Regra da API: quem registra o empréstimo é o bibliotecário (próxima etapa: balcão 3D). Código: `src/lib/api.ts`,
 `src/components/Account/accountStore.ts`, `src/components/UI/AccountPanel.tsx`.
+
+## Idiomas (português, inglês e japonês)
+
+- O botão **PT | EN | 日本語** fica no canto superior direito; a tecla **I** troca para o próximo idioma.
+- A escolha fica salva no navegador (`localStorage`). Na primeira visita usa o idioma do navegador.
+- Textos da interface: `src/i18n/strings.ts` (cada chave tem `[português, inglês, japonês]`).
+- Livros (títulos, autores, sinopses): `src/i18n/data/*.json`; a lógica está em `src/i18n/content.ts`.
+- Para adicionar um livro novo, inclua a tradução nos JSONs usando o título em português como chave.

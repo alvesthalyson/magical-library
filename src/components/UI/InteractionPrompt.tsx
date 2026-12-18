@@ -3,11 +3,16 @@
 import { useEffect, useState } from "react";
 import { BOOKS } from "../../data/books";
 import { useBookState } from "../Books/bookStore";
+import { useLang } from "../../i18n/langStore";
+import { localBook } from "../../i18n/content";
+import { useT } from "../../i18n/t";
 
 // Mira no centro da tela + dica "E · Ler «título»" quando há um livro apontado.
 // Só aparece com o mouse preso à cena (andando) e sem livro aberto.
 export default function InteractionPrompt() {
   const s = useBookState();
+  const lang = useLang();
+  const t = useT();
   const [locked, setLocked] = useState(false);
 
   useEffect(() => {
@@ -17,7 +22,8 @@ export default function InteractionPrompt() {
   }, []);
 
   if (!locked || s.phase !== "idle") return null;
-  const book = s.focusedId !== null ? BOOKS[s.focusedId] : null;
+  const raw = s.focusedId !== null ? BOOKS[s.focusedId] : null;
+  const book = raw ? { id: raw.id, ...localBook(raw, lang) } : null;
 
   return (
     <div style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
@@ -62,12 +68,12 @@ export default function InteractionPrompt() {
             >
               E
             </span>
-            ou clique · Ler «{book.title}»
+            {t("prompt.orClick")} · {t("prompt.read", { title: book.title })}
           </div>
           <div style={{ fontSize: "0.85rem", opacity: 0.75, marginTop: "0.25rem" }}>
             {book.author} · {book.section}
-            {s.read.includes(book.id) ? " · já lido ✓" : ""}
-            {s.reserved.includes(book.id) ? " · reservado ★" : ""}
+            {s.read.includes(book.id) ? t("prompt.alreadyRead") : ""}
+            {s.reserved.includes(book.id) ? t("prompt.reserved") : ""}
           </div>
         </div>
       )}

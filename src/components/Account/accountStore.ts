@@ -1,6 +1,8 @@
 import { useSyncExternalStore } from "react";
 import { api, ApiError, fetchAll, getTokens, setTokens, type Tokens } from "../../lib/api";
 import { worldStore } from "../World/worldStore";
+import { tNow } from "../../i18n/t";
+import type { StrKey } from "../../i18n/strings";
 
 // Estado da conta ligada ao sistema da biblioteca (lms-project). Se o servidor estiver
 // desligado, tudo continua funcionando como antes (reservas salvas só no navegador).
@@ -76,21 +78,11 @@ function toast(msg: string) {
 
 /** Texto amigável para os erros mais comuns da API. */
 export function explain(e: unknown): string {
-  if (!(e instanceof ApiError)) return "Algo deu errado.";
-  const map: Record<string, string> = {
-    network: "Servidor da biblioteca desligado ou inacessível.",
-    no_active_account: "E-mail ou senha incorretos.",
-    book_available: "Há exemplar disponível! Peça o empréstimo ao bibliotecário no balcão.",
-    already_reserved: "Você já está na fila deste livro.",
-    already_borrowed: "Você já está com este livro emprestado.",
-    member_blocked: "Sua conta está bloqueada (multa ou atraso). Fale com o bibliotecário.",
-    renewal_limit_reached: "Limite de renovações atingido.",
-    loan_overdue: "Empréstimo atrasado: devolva o livro.",
-    renewal_blocked_by_reservation: "Outra pessoa está na fila deste livro.",
-    throttled: "Muitas tentativas. Espere um minuto.",
-  };
+  if (!(e instanceof ApiError)) return tNow("err.generic");
+  const known = ["network", "no_active_account", "book_available", "already_reserved", "already_borrowed", "member_blocked", "renewal_limit_reached", "loan_overdue", "renewal_blocked_by_reservation", "throttled"];
+  if (known.includes(e.code)) return tNow(`err.${e.code}` as StrKey);
   const first = Object.values(e.fieldErrors)[0]?.[0];
-  return map[e.code] ?? first ?? e.message;
+  return first ?? e.message;
 }
 
 async function loadCatalogue() {
@@ -116,7 +108,7 @@ async function enter(data: { access: string; refresh: string; user: ApiUser }) {
   setTokens({ access: data.access, refresh: data.refresh } satisfies Tokens);
   set({ user: data.user });
   await loadMine().catch(() => {});
-  toast(`Bem-vindo(a), ${data.user.first_name || data.user.email}!`);
+  toast(tNow("acc.welcome", { name: data.user.first_name || data.user.email }));
 }
 
 async function guard<T>(fn: () => Promise<T>): Promise<T | undefined> {
@@ -188,7 +180,7 @@ export const accountStore = {
       await guard(async () => {
         const r = await api<ApiReservation>("/reservations/", { method: "POST", body: { book_id: rb.id } });
         await loadMine();
-        toast(r.queue_position ? `Reservado! Você é o nº ${r.queue_position} da fila.` : "Reservado!");
+        toast(r.queue_position ? tNow("acc.reservedQueue", { n: r.queue_position }) : tNow("acc.reservedOk"));
       });
     } catch (e) {
       toast(explain(e));
@@ -212,7 +204,7 @@ export const accountStore = {
       await guard(async () => {
         await api(`/loans/${loanId}/renew/`, { method: "POST" });
         await loadMine();
-        toast("Empréstimo renovado!");
+        toast(tNow("acc.renewedOk"));
       });
     } catch (e) {
       toast(explain(e));

@@ -1,5 +1,6 @@
 "use client";
 
+import { tNow } from "../../i18n/t";
 import { useEffect } from "react";
 import { LEAVES, SECRET_BOOK_ID } from "../../data/books";
 import { bookStore } from "../Books/bookStore";
@@ -17,7 +18,7 @@ export default function SecretManager() {
     const unsub = bookStore.subscribe(() => {
       const b = bookStore.get();
       if (b.activeId !== SECRET_BOOK_ID || b.turned < LEAVES || worldStore.get().secret) return;
-      worldStore.set({ secret: true, toast: "Um portal se abriu no salão, à esquerda do palco…" });
+      worldStore.set({ secret: true, toast: tNow("toast.secret") });
       timer = setTimeout(() => worldStore.set({ toast: null }), TOAST_MS);
     });
     return () => {

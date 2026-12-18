@@ -1,5 +1,8 @@
 import * as THREE from "three";
 import { LEAVES, type BookData } from "../../data/books";
+import { localBook } from "../../i18n/content";
+import { tr } from "../../i18n/t";
+import type { Lang } from "../../i18n/langStore";
 import {
   PAGE_PX,
   SPINE_PX,
@@ -38,16 +41,23 @@ function toTexture(canvas: HTMLCanvasElement, anisotropy: number) {
 }
 
 /** As páginas do livro: folha de rosto, 4 páginas de texto e "Fim" (6 no total). */
-export function pageSpecs(book: BookData): PageSpec[] {
+/** O livro com título/autor no idioma escolhido (o resto — cor, arte — não muda). */
+function localized(book: BookData, lang: Lang): BookData {
+  const l = localBook(book, lang);
+  return { ...book, title: l.title, author: l.author };
+}
+
+export function pageSpecs(book: BookData, lang: Lang): PageSpec[] {
+  const l = localBook(book, lang);
   return [
-    { kind: "title", title: book.title, author: book.author, art: book.art },
-    ...book.pages.map((p, i): PageSpec => ({ kind: "text", text: p.text, art: p.art, number: i + 2 })),
-    { kind: "end", art: book.art },
+    { kind: "title", title: l.title, author: l.author, art: book.art },
+    ...book.pages.map((p, i): PageSpec => ({ kind: "text", text: l.pages[i] ?? p.text, art: p.art, number: i + 2 })),
+    { kind: "end", art: book.art, endText: tr(lang, "book.end") },
   ];
 }
 
-export function createBookTextures(book: BookData, anisotropy = 4): BookTextures {
-  const specs = pageSpecs(book);
+export function createBookTextures(book: BookData, lang: Lang, anisotropy = 4): BookTextures {
+  const specs = pageSpecs(book, lang);
   const all: THREE.Texture[] = [];
 
   const pages = specs.slice(0, LEAVES * 2).map((spec, i) => {
@@ -66,7 +76,7 @@ export function createBookTextures(book: BookData, anisotropy = 4): BookTextures
   });
 
   const cov = makeCanvas(PAGE_PX.w, PAGE_PX.h);
-  drawCover(cov.ctx, book);
+  drawCover(cov.ctx, localized(book, lang));
   const cover = toTexture(cov.canvas, anisotropy);
   all.push(cover);
 
@@ -79,8 +89,18 @@ export function createBookTextures(book: BookData, anisotropy = 4): BookTextures
 }
 
 /** Textura da lombada (aparece na estante e no livro). Uma por livro, criada uma vez. */
-export function createSpineTexture(book: BookData, anisotropy = 4) {
+export function createSpineTexture(book: BookData, lang: Lang, anisotropy = 4) {
   const { canvas, ctx } = makeCanvas(SPINE_PX.w, SPINE_PX.h);
-  drawSpine(ctx, book);
+  drawSpine(ctx, localized(book, lang));
   return toTexture(canvas, anisotropy);
+}
+
+/** Redesenha a lombada já existente no novo idioma (sem recriar o material). */
+export function redrawSpineTexture(tex: THREE.Texture, book: BookData, lang: Lang) {
+  const canvas = tex.image as HTMLCanvasElement;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  drawSpine(ctx, localized(book, lang));
+  tex.needsUpdate = true;
 }

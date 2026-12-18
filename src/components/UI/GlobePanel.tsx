@@ -6,6 +6,9 @@ import { COUNTRY_GEO } from "../../data/geo";
 import { bookStore, useBookState } from "../Books/bookStore";
 import { GlobeRenderer, drawEarth, projectPoint } from "../World/earth";
 import { stationStore, useStationState } from "../World/stationStore";
+import { useLang } from "../../i18n/langStore";
+import { countryName, localBook } from "../../i18n/content";
+import { useT } from "../../i18n/t";
 
 const SIZE = 400; // lado do desenho do globo (px)
 const TILT = 0.35; // inclinação: mostra um pouco mais do hemisfério norte
@@ -24,6 +27,10 @@ export default function GlobePanel() {
 
 function Panel() {
   const state = useBookState();
+  const lang = useLang();
+  const t = useT();
+  const langRef = useRef(lang);
+  langRef.current = lang; // o desenho do globo (canvas) lê o idioma atual daqui
   const [country, setCountry] = useState<string | null>(null);
   const [bookId, setBookId] = useState<number | null>(null);
   const [hover, setHover] = useState<string | null>(null);
@@ -114,7 +121,7 @@ function Panel() {
           ctx.fillStyle = "#fff4d6";
           ctx.shadowColor = "#000";
           ctx.shadowBlur = 6;
-          ctx.fillText(name, x, y - 16);
+          ctx.fillText(countryName(name, langRef.current), x, y - 16);
           ctx.shadowBlur = 0;
         }
       }
@@ -157,7 +164,7 @@ function Panel() {
     cursor: "pointer",
   };
 
-  const book = bookId !== null ? BOOKS[bookId] : null;
+  const book = bookId !== null ? { id: bookId, ...localBook(BOOKS[bookId], lang) } : null;
   const ids = country ? (byCountry.get(country) ?? []) : [];
   const reserved = book ? state.reserved.includes(book.id) : false;
 
@@ -179,13 +186,13 @@ function Panel() {
       <div style={{ width: "min(62rem, 96vw)", maxHeight: "94vh", display: "flex", flexDirection: "column", gap: "0.8rem" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "1rem" }}>
           <div>
-            <h2 style={{ fontSize: "1.7rem", fontWeight: 400, letterSpacing: "0.06em", margin: 0 }}>Globo dos Livros</h2>
+            <h2 style={{ fontSize: "1.7rem", fontWeight: 400, letterSpacing: "0.06em", margin: 0 }}>{t("globe.title")}</h2>
             <p style={{ opacity: 0.7, margin: "0.2rem 0 0", fontSize: "0.95rem" }}>
-              Gire o globo, clique num ponto dourado (ou escolha na lista) e veja os livros daquele país.
+              {t("globe.help")}
             </p>
           </div>
           <button style={btn} onClick={() => stationStore.close()}>
-            Fechar <span style={{ opacity: 0.6 }}>(Esc)</span>
+            {t("globe.close")} <span style={{ opacity: 0.6 }}>(Esc)</span>
           </button>
         </div>
 
@@ -226,12 +233,12 @@ function Panel() {
             {/* 1) lista de países */}
             {!country && (
               <>
-                <div style={{ opacity: 0.8, marginBottom: "0.4rem" }}>Países com livros ({countries.length})</div>
+                <div style={{ opacity: 0.8, marginBottom: "0.4rem" }}>{t("globe.countries", { n: countries.length })}</div>
                 <div style={{ overflowY: "auto", borderTop: "1px solid rgba(243,227,192,0.25)" }}>
                   {countries.map((c) => (
                     <button key={c} style={row} onClick={() => select(c)} onMouseEnter={() => (view.current.hover = c)} onMouseLeave={() => (view.current.hover = null)}>
-                      <span>{c}</span>
-                      <span style={{ opacity: 0.6 }}>{byCountry.get(c)!.length} livros</span>
+                      <span>{countryName(c, lang)}</span>
+                      <span style={{ opacity: 0.6 }}>{t("globe.nBooks", { n: byCountry.get(c)!.length })}</span>
                     </button>
                   ))}
                 </div>
@@ -242,14 +249,14 @@ function Panel() {
             {country && !book && (
               <>
                 <button style={{ ...btn, alignSelf: "flex-start", marginBottom: "0.5rem" }} onClick={() => select(null)}>
-                  ‹ Todos os países
+                  {t("globe.allCountries")}
                 </button>
                 <div style={{ fontSize: "1.3rem", marginBottom: "0.4rem" }}>
-                  {country} <span style={{ opacity: 0.6, fontSize: "0.95rem" }}>· {ids.length} livros</span>
+                  {countryName(country, lang)} <span style={{ opacity: 0.6, fontSize: "0.95rem" }}>· {t("globe.nBooks", { n: ids.length })}</span>
                 </div>
                 <div style={{ overflowY: "auto", borderTop: "1px solid rgba(243,227,192,0.25)" }}>
                   {ids.map((id) => {
-                    const b = BOOKS[id];
+                    const b = localBook(BOOKS[id], lang);
                     return (
                       <button key={id} style={{ ...row, textAlign: "left" }} onClick={() => setBookId(id)}>
                         <span>
@@ -273,15 +280,15 @@ function Panel() {
             {book && (
               <div style={{ overflowY: "auto" }}>
                 <button style={{ ...btn, marginBottom: "0.6rem" }} onClick={() => setBookId(null)}>
-                  ‹ Livros de {country}
+                  {t("globe.booksOf", { c: countryName(country ?? "", lang) })}
                 </button>
                 <div style={{ fontSize: "1.4rem" }}>{book.title}</div>
                 <div style={{ opacity: 0.75, fontStyle: "italic", margin: "0.1rem 0 0.7rem" }}>
                   {book.author} · {book.section}
                 </div>
-                <p style={{ lineHeight: 1.55, margin: "0 0 0.6rem" }}>{book.pages[0].text}</p>
-                <p style={{ lineHeight: 1.55, margin: "0 0 0.6rem", opacity: 0.8 }}>{book.pages[1].text}</p>
-                <p style={{ whiteSpace: "pre-line", opacity: 0.6, fontSize: "0.9rem", margin: "0 0 1rem" }}>{book.pages[2].text}</p>
+                <p style={{ lineHeight: 1.55, margin: "0 0 0.6rem" }}>{book.pages[0]}</p>
+                <p style={{ lineHeight: 1.55, margin: "0 0 0.6rem", opacity: 0.8 }}>{book.pages[1]}</p>
+                <p style={{ whiteSpace: "pre-line", opacity: 0.6, fontSize: "0.9rem", margin: "0 0 1rem" }}>{book.pages[2]}</p>
                 <button
                   style={{
                     ...btn,
@@ -291,10 +298,10 @@ function Panel() {
                   }}
                   onClick={() => bookStore.toggleReserve(book.id)}
                 >
-                  {reserved ? "★ Reservado · cancelar" : "☆ Reservar este livro"}
+                  {reserved ? t("reader.reserved") : t("reader.reserve")}
                 </button>
                 <p style={{ opacity: 0.5, fontSize: "0.8rem", marginTop: "0.8rem" }}>
-                  Para ler o livro de verdade, procure-o na estante de {book.section}.
+                  {t("globe.shelfHint", { s: book.section })}
                 </p>
               </div>
             )}

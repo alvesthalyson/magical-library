@@ -2,11 +2,13 @@
 
 import { useEffect, useState } from "react";
 import { useBookState } from "../Books/bookStore";
+import { useT } from "../../i18n/t";
+import type { StrKey } from "../../i18n/strings";
 import { stationStore, useStationState, type Station } from "../World/stationStore";
 
-const TEXT: Record<Station, string> = {
-  globe: "Abrir o globo dos livros",
-  stars: "Consultar as estrelas",
+const TEXT: Record<Station, StrKey> = {
+  globe: "station.globe",
+  stars: "station.stars",
 };
 
 // Dica "E ou clique · ..." quando o visitante está perto do globo (salão) ou do astrolábio
@@ -14,6 +16,7 @@ const TEXT: Record<Station, string> = {
 export default function StationPrompt() {
   const st = useStationState();
   const book = useBookState();
+  const t = useT();
   const [locked, setLocked] = useState(false);
 
   useEffect(() => {
@@ -72,7 +75,7 @@ export default function StationPrompt() {
       >
         E
       </span>
-      ou clique · {TEXT[st.near]}
+      {t("prompt.orClick")} · {t(TEXT[st.near])}
     </div>
   );
 }

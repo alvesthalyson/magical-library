@@ -2,11 +2,14 @@
 
 import { useQuality } from "../Quality/qualityStore";
 import { useStats } from "../Quality/statsStore";
+import { useT } from "../../i18n/t";
+import type { StrKey } from "../../i18n/strings";
 
 // Painel de desempenho (tecla P). Mande um print dele quando relatar travadas.
 export default function StatsPanel() {
   const stats = useStats();
   const q = useQuality();
+  const t = useT();
   if (!stats.visible) return null;
   return (
     <div
@@ -26,15 +29,15 @@ export default function StatsPanel() {
     >
       <div>FPS: {stats.fps}</div>
       <div>Draw calls: {stats.calls}</div>
-      <div>Triângulos: {stats.triangles.toLocaleString("pt-BR")}</div>
+      <div>{t("stats.triangles")}: {stats.triangles.toLocaleString()}</div>
       <div>
-        Geometrias: {stats.geometries} · Texturas: {stats.textures}
+        {t("stats.geometries")}: {stats.geometries} · {t("stats.textures")}: {stats.textures}
       </div>
       <div>
-        Qualidade: {q.auto ? "auto · " : ""}
-        {q.label} (nitidez {q.dpr})
+        {t("stats.quality")}: {q.auto ? "auto · " : ""}
+        {t(`quality.${q.level}` as StrKey)} ({t("stats.sharpness")} {q.dpr})
       </div>
-      <div style={{ opacity: 0.6 }}>Q qualidade · P painel</div>
+      <div style={{ opacity: 0.6 }}>{t("stats.keys")}</div>
     </div>
   );
 }

@@ -1,13 +1,18 @@
 "use client";
 
 import { useEffect, useState, type CSSProperties } from "react";
-import { MONTHS, SIGNS, daysInMonth, formatRange, signIndexFor } from "../../data/constellations";
+import { MONTHS, SIGNS, daysInMonth, signIndexFor } from "../../data/constellations";
+import { useLang } from "../../i18n/langStore";
+import { elementName, monthName, rangeText, signName } from "../../i18n/content";
+import { useT } from "../../i18n/t";
 import { stationStore, useStationState } from "../World/stationStore";
 
 // Painel do observatório: o visitante escolhe dia e mês e a constelação do signo
 // correspondente aparece flutuando acima do astrolábio (ver ConstellationHologram).
 export default function ConstellationPanel() {
   const st = useStationState();
+  const lang = useLang();
+  const t = useT();
   const open = st.open === "stars";
   const [month, setMonth] = useState(1);
   const [day, setDay] = useState(1);
@@ -74,13 +79,13 @@ export default function ConstellationPanel() {
         }}
       >
         <span>
-          {sign.glyph} <b>{sign.name}</b>
+          {sign.glyph} <b>{signName(st.sign, lang)}</b>
         </span>
-        <button style={{ ...select, cursor: "pointer", padding: "0.2rem 0.5rem" }} onClick={() => setMini(false)} title="Mostrar o painel (H)">
+        <button style={{ ...select, cursor: "pointer", padding: "0.2rem 0.5rem" }} onClick={() => setMini(false)} title={t("sky.show")}>
           ▴ Mostrar <span style={{ opacity: 0.6 }}>(H)</span>
         </button>
         <button style={{ ...select, cursor: "pointer", padding: "0.2rem 0.5rem" }} onClick={() => stationStore.close()}>
-          Fechar <span style={{ opacity: 0.6 }}>(Esc)</span>
+          {t("sky.close")} <span style={{ opacity: 0.6 }}>(Esc)</span>
         </button>
       </div>
     );
@@ -104,13 +109,13 @@ export default function ConstellationPanel() {
         ...font,
       }}
     >
-      <div style={{ fontSize: "1.3rem", letterSpacing: "0.04em" }}>Observatório · Constelações</div>
+      <div style={{ fontSize: "1.3rem", letterSpacing: "0.04em" }}>{t("sky.title")}</div>
       <div style={{ opacity: 0.75, fontSize: "0.9rem", margin: "0.2rem 0 0.8rem" }}>
-        Escolha o dia e o mês: o céu ocupa a tela e a constelação do signo se desenha nele. Esc fecha.
+        {t("sky.help")}
       </div>
       <div style={{ display: "flex", gap: "0.6rem", flexWrap: "wrap", alignItems: "center" }}>
         <label>
-          Dia{" "}
+          {t("sky.day")}{" "}
           <select style={select} value={day} onChange={(e) => update(Number(e.target.value), month)}>
             {Array.from({ length: daysInMonth(month) }, (_, i) => i + 1).map((d) => (
               <option key={d} value={d}>
@@ -120,38 +125,38 @@ export default function ConstellationPanel() {
           </select>
         </label>
         <label>
-          Mês{" "}
+          {t("sky.month")}{" "}
           <select style={select} value={month} onChange={(e) => update(day, Number(e.target.value))}>
             {MONTHS.map((m, i) => (
               <option key={m} value={i + 1}>
-                {m}
+                {monthName(i, lang)}
               </option>
             ))}
           </select>
         </label>
         <div style={{ flex: 1 }} />
-        <button style={{ ...select, cursor: "pointer" }} onClick={() => setMini(true)} title="Esconder o painel para ver melhor o céu (H)">
-          ▾ Minimizar <span style={{ opacity: 0.6 }}>(H)</span>
+        <button style={{ ...select, cursor: "pointer" }} onClick={() => setMini(true)} title={t("sky.minimizeTip")}>
+          {t("sky.minimize")} <span style={{ opacity: 0.6 }}>(H)</span>
         </button>
-        <button style={{ ...select, cursor: "pointer" }} onClick={() => stationStore.recenter()} title="Voltar a mirar a constelação">
-          Centralizar
+        <button style={{ ...select, cursor: "pointer" }} onClick={() => stationStore.recenter()} title={t("sky.recenterTip")}>
+          {t("sky.recenter")}
         </button>
         <button
           style={{ ...select, cursor: "pointer" }}
           onClick={() => stationStore.close()}
         >
-          Fechar <span style={{ opacity: 0.6 }}>(Esc)</span>
+          {t("sky.close")} <span style={{ opacity: 0.6 }}>(Esc)</span>
         </button>
       </div>
       <div style={{ marginTop: "0.9rem", fontSize: "1.15rem" }}>
         <span style={{ fontSize: "1.6rem", marginRight: "0.4rem" }}>{sign.glyph}</span>
-        <b>{sign.name}</b> · constelação de {sign.constellation}
+        <b>{signName(st.sign, lang)}</b> · {t("sky.constellationOf", { c: sign.constellation })}
       </div>
       <div style={{ opacity: 0.75, fontSize: "0.9rem" }}>
-        {formatRange(sign)} · elemento {sign.element}
+        {rangeText(sign.from, sign.to, lang)} · {t("sky.element", { e: elementName(sign.element, lang) })}
       </div>
       <div style={{ opacity: 0.5, fontSize: "0.78rem", marginTop: "0.5rem" }}>
-        Arraste o mouse para mover o céu · roda do mouse: zoom · Centralizar volta à constelação. Datas do zodíaco tropical.
+        {t("sky.drag")}
       </div>
     </div>
   );

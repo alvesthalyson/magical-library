@@ -8,7 +8,8 @@ import { getShelves, type ShelfSlot } from "../Library/Bookshelves";
 import { BOOKS, LEAVES } from "../../data/books";
 import { BOOK, smoothstep } from "./bookGeometry";
 import { OpenBook } from "./OpenBook";
-import { createBookTextures, createSpineTexture, type BookTextures } from "./pageTextures";
+import { createBookTextures, createSpineTexture, redrawSpineTexture, type BookTextures } from "./pageTextures";
+import { langStore, useLang } from "../../i18n/langStore";
 import { bookStore } from "./bookStore";
 
 // Tudo da leitura que acontece DENTRO da cena 3D:
@@ -83,7 +84,7 @@ export default function BookInteraction() {
       fog: false,
     });
     const paper = new THREE.MeshStandardMaterial({ color: "#d9c79a", roughness: 0.95 });
-    const spines = BOOKS.map((b) => createSpineTexture(b, anisotropy));
+    const spines = BOOKS.map((b) => createSpineTexture(b, langStore.get(), anisotropy));
     const mats = BOOKS.map((b, i) => {
       const cover = new THREE.MeshStandardMaterial({
         color: b.color,
@@ -103,6 +104,13 @@ export default function BookInteraction() {
   }, [anisotropy]);
 
   const book = useMemo(() => new OpenBook(LEAVES), []);
+
+  // Ao trocar de idioma: redesenha as lombadas e manda refazer as páginas do livro aberto
+  const lang = useLang();
+  useEffect(() => {
+    resources.spines.forEach((t, i) => redrawSpineTexture(t, BOOKS[i], lang));
+    anim.current.builtFor = anim.current.builtFor === null ? null : -1;
+  }, [lang, resources]);
   const raycaster = useMemo(() => new THREE.Raycaster(), []);
 
   // O livro lido é desenhado numa SEGUNDA cena, por cima da principal (com a profundidade
@@ -266,7 +274,7 @@ export default function BookInteraction() {
     // Primeira vez com este livro: cria as texturas das páginas
     if (A.builtFor !== id) {
       A.textures?.dispose();
-      A.textures = createBookTextures(BOOKS[id], anisotropy);
+      A.textures = createBookTextures(BOOKS[id], langStore.get(), anisotropy);
       book.setBook(BOOKS[id].color, A.textures, resources.spines[id]);
       A.builtFor = id;
       A.p = 0;

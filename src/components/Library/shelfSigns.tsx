@@ -3,6 +3,8 @@
 import { useEffect, useMemo } from "react";
 import * as THREE from "three";
 import type { ShelfSign } from "./shelfLayout";
+import { useLang, type Lang } from "../../i18n/langStore";
+import { genreName } from "../../i18n/content";
 
 // Só precisa saber onde está cada parede (origem, direção e normal): quem chama passa isso,
 // assim este arquivo não depende de Bookshelves.tsx (evita importação circular).
@@ -13,7 +15,9 @@ const SIGN_H = 0.42;
 const PX_PER_M = 360;
 
 // Placa de madeira escura com o nome da categoria em dourado
-function drawSign(label: string, widthM: number) {
+const SERIF = 'Georgia, "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", serif';
+
+function drawSign(label: string, widthM: number, lang: Lang) {
   const w = Math.round(widthM * PX_PER_M);
   const h = Math.round(SIGN_H * PX_PER_M);
   const canvas = document.createElement("canvas");
@@ -33,12 +37,12 @@ function drawSign(label: string, widthM: number) {
   ctx.strokeRect(14, 14, w - 28, h - 28);
 
   // o texto encolhe até caber na largura da placa
-  const text = label.toUpperCase();
+  const text = genreName(label, lang).toUpperCase();
   let size = h * 0.5;
-  ctx.font = `700 ${size}px Georgia, serif`;
+  ctx.font = `700 ${size}px ${SERIF}`;
   while (ctx.measureText(text).width > w - 90 && size > 12) {
     size -= 2;
-    ctx.font = `700 ${size}px Georgia, serif`;
+    ctx.font = `700 ${size}px ${SERIF}`;
   }
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
@@ -60,6 +64,7 @@ function drawSign(label: string, widthM: number) {
 
 /** Uma placa pendurada na estante, acima de cada baia de categoria. */
 export default function ShelfSigns({ signs, walls, depth }: { signs: ShelfSign[]; walls: SignWall[]; depth: number }) {
+  const lang = useLang(); // ao trocar o idioma, as placas são redesenhadas
   const items = useMemo(
     () =>
       signs.map((s) => {
@@ -71,13 +76,13 @@ export default function ShelfSigns({ signs, walls, depth }: { signs: ShelfSign[]
         return {
           key: `${s.wall}-${s.label}`,
           width: s.width,
-          texture: drawSign(s.label, s.width),
+          texture: drawSign(s.label, s.width, lang),
           position: [ox + ax * s.u + nx * v, SIGN_Y, oz + az * s.u + nz * v] as [number, number, number],
           // o plano olha para +z; girar por atan2(nx, nz) faz ele olhar para o salão
           rotationY: Math.atan2(nx, nz),
         };
       }),
-    [signs, walls, depth],
+    [signs, walls, depth, lang],
   );
   useEffect(() => () => items.forEach((i) => i.texture.dispose()), [items]);
 

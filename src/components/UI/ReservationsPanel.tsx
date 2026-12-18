@@ -3,12 +3,17 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { BOOKS } from "../../data/books";
 import { bookStore, useBookState } from "../Books/bookStore";
+import { useLang } from "../../i18n/langStore";
+import { localBook } from "../../i18n/content";
+import { useT } from "../../i18n/t";
 
 // Painel "Minhas reservas": tecla R (fora da leitura) abre e fecha. Mostra os livros
 // reservados, deixa cancelar cada um e copiar a lista. As reservas ficam salvas no
 // navegador (ver Progress/progress.ts); por enquanto não vão para nenhum servidor.
 export default function ReservationsPanel() {
   const book = useBookState();
+  const lang = useLang();
+  const t = useT();
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const openRef = useRef(false); // espelho de "open" para o ouvinte de teclado
@@ -33,7 +38,7 @@ export default function ReservationsPanel() {
 
   if (!open || book.phase !== "idle") return null;
 
-  const items = book.reserved.map((id) => BOOKS[id]).filter(Boolean);
+  const items = book.reserved.filter((id) => BOOKS[id]).map((id) => ({ id, ...localBook(BOOKS[id], lang) }));
   const font: CSSProperties = { fontFamily: "Georgia, 'Times New Roman', serif", color: "#f3e3c0" };
   const btn: CSSProperties = {
     ...font,
@@ -70,13 +75,13 @@ export default function ReservationsPanel() {
     >
       <div style={{ width: "min(36rem, 92vw)", maxHeight: "80vh", display: "flex", flexDirection: "column" }}>
         <h2 style={{ fontSize: "1.8rem", fontWeight: 400, letterSpacing: "0.06em", margin: 0 }}>
-          Minhas reservas ({items.length})
+          {t("res.title", { n: items.length })}
         </h2>
         <p style={{ opacity: 0.7, margin: "0.4rem 0 1rem", fontSize: "0.95rem" }}>
-          Leia a sinopse e aperte <b>R</b> dentro do livro para reservar. A lista fica salva neste navegador.
+          {t("res.help1")}<b>R</b>{t("res.help2")}
         </p>
         <div style={{ overflowY: "auto", flex: 1, borderTop: "1px solid rgba(243,227,192,0.25)" }}>
-          {items.length === 0 && <p style={{ opacity: 0.6, padding: "1rem 0" }}>Você ainda não reservou nenhum livro.</p>}
+          {items.length === 0 && <p style={{ opacity: 0.6, padding: "1rem 0" }}>{t("res.empty")}</p>}
           {items.map((b) => (
             <div
               key={b.id}
@@ -96,7 +101,7 @@ export default function ReservationsPanel() {
                 </div>
               </div>
               <button style={btn} onClick={() => bookStore.toggleReserve(b.id)}>
-                Cancelar
+                {t("res.cancel")}
               </button>
             </div>
           ))}
@@ -104,14 +109,14 @@ export default function ReservationsPanel() {
         <div style={{ display: "flex", gap: "0.8rem", marginTop: "1rem", justifyContent: "flex-end" }}>
           {items.length > 0 && (
             <button style={btn} onClick={copy}>
-              {copied ? "Copiado ✓" : "Copiar lista"}
+              {copied ? t("res.copied") : t("res.copy")}
             </button>
           )}
           <button style={btn} onClick={() => {
               openRef.current = false;
               setOpen(false);
             }}>
-            Fechar <span style={{ opacity: 0.6 }}>(R)</span>
+            {t("res.close")} <span style={{ opacity: 0.6 }}>(R)</span>
           </button>
         </div>
       </div>

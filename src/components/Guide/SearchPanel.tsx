@@ -6,6 +6,9 @@ import { bookStore } from "../Books/bookStore";
 import { getShelves } from "../Library/Bookshelves";
 import { worldStore } from "../World/worldStore";
 import { guideStore, useGuideState } from "./guideStore";
+import { useLang } from "../../i18n/langStore";
+import { localBook, searchText } from "../../i18n/content";
+import { useT } from "../../i18n/t";
 
 const font: CSSProperties = { fontFamily: "Georgia, 'Times New Roman', serif", color: "#f3e3c0" };
 
@@ -15,6 +18,8 @@ const norm = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCa
 // resultado, um feixe de luz aparece sobre o livro na estante .
 export default function SearchPanel() {
   const g = useGuideState();
+  const lang = useLang();
+  const t = useT();
   const [q, setQ] = useState("");
   const input = useRef<HTMLInputElement>(null);
 
@@ -62,7 +67,9 @@ export default function SearchPanel() {
   if (!g.searchOpen) return null;
 
   const nq = norm(q.trim());
-  const results = BOOKS.filter((b) => slots.has(b.id) && (!nq || norm(`${b.title} ${b.author} ${b.section}`).includes(nq))).slice(0, 8);
+  const results = BOOKS.filter((b) => slots.has(b.id) && (!nq || norm(searchText(b)).includes(nq)))
+    .slice(0, 8)
+    .map((b) => ({ id: b.id, ...localBook(b, lang) }));
 
   const pick = (id: number) => {
     guideStore.set({ targetId: id, target: slots.get(id) ?? null, searchOpen: false });
@@ -76,7 +83,7 @@ export default function SearchPanel() {
       }}
     >
       <div style={{ ...font, width: "min(520px, 92vw)", background: "rgba(24,16,9,0.94)", border: "1px solid rgba(243,227,192,0.5)", borderRadius: "0.6rem", padding: "1.1rem" }}>
-        <div style={{ fontSize: "1.2rem", marginBottom: "0.6rem" }}>🔍 Procurar um livro</div>
+        <div style={{ fontSize: "1.2rem", marginBottom: "0.6rem" }}>{t("search.title")}</div>
         <input
           ref={input}
           value={q}
@@ -84,7 +91,7 @@ export default function SearchPanel() {
           onKeyDown={(e) => {
             if (e.key === "Enter" && results[0]) pick(results[0].id);
           }}
-          placeholder="Título, autor ou categoria..."
+          placeholder={t("search.placeholder")}
           style={{ ...font, width: "100%", boxSizing: "border-box", padding: "0.55rem 0.7rem", background: "rgba(0,0,0,0.4)", border: "1px solid rgba(243,227,192,0.5)", borderRadius: "0.4rem", fontSize: "1rem", outline: "none" }}
         />
         <div style={{ marginTop: "0.6rem", display: "flex", flexDirection: "column", gap: "0.3rem" }}>
@@ -98,13 +105,13 @@ export default function SearchPanel() {
               <span style={{ opacity: 0.7, fontSize: "0.85rem" }}> — {b.author} · {b.section}</span>
             </button>
           ))}
-          {results.length === 0 && <div style={{ opacity: 0.7 }}>Nenhum livro encontrado.</div>}
+          {results.length === 0 && <div style={{ opacity: 0.7 }}>{t("search.none")}</div>}
         </div>
         <div style={{ marginTop: "0.7rem", fontSize: "0.8rem", opacity: 0.7, display: "flex", justifyContent: "space-between" }}>
-          <span>Enter escolhe o primeiro · Esc fecha</span>
+          <span>{t("search.hint")}</span>
           {g.targetId !== null && (
             <button onClick={() => guideStore.clear()} style={{ ...font, background: "none", border: "none", textDecoration: "underline", cursor: "pointer" }}>
-              Limpar guia
+              {t("search.clear")}
             </button>
           )}
         </div>

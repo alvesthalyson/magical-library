@@ -1,0 +1,452 @@
+{
+  "Código Limpo": {
+    "title": "Clean Code",
+    "author": "Robert C. Martin",
+    "summary": "Teaches how to write programs that other people can read: clear names, small functions and code that explains itself.",
+    "about": "Robert C. Martin, known as “Uncle Bob,” is a software engineer and an advocate of agile practices."
+  },
+  "O Programador Pragmático": {
+    "title": "The Pragmatic Programmer",
+    "author": "Andrew Hunt",
+    "summary": "Practical advice for programmers: automate the repetitive, don't duplicate knowledge and never stop learning.",
+    "about": "Andrew Hunt wrote the book with David Thomas; the two signed the Agile Manifesto."
+  },
+  "Dom Casmurro": {
+    "title": "Dom Casmurro",
+    "author": "Machado de Assis",
+    "summary": "Bentinho tells of his passion for Capitu, and the reader is left in doubt: did she betray him, or did jealousy invent it all?",
+    "about": "Machado de Assis was one of the founders of the Brazilian Academy of Letters."
+  },
+  "Memórias Póstumas de Brás Cubas": {
+    "title": "The Posthumous Memoirs of Brás Cubas",
+    "author": "Machado de Assis",
+    "summary": "A dead man narrates his own life with irony and acid humor, and Brazilian literature takes on a new tone.",
+    "about": "Published in 1881, it is seen as the landmark that inaugurated Realism in Brazil."
+  },
+  "Gabriela, Cravo e Canela": {
+    "title": "Gabriela, Clove and Cinnamon",
+    "author": "Jorge Amado",
+    "summary": "In Ilhéus in the 1920s, Nacib's bar gets a new cook who becomes the great love of the town.",
+    "about": "Jorge Amado was born in Bahia, and the state appears in almost all of his books."
+  },
+  "Norwegian Wood": {
+    "title": "Norwegian Wood",
+    "author": "Haruki Murakami",
+    "summary": "A man looks back on love, loss and friendship during his university years in Tokyo in the 1960s.",
+    "about": "The title comes from a Beatles song."
+  },
+  "The Tale of Genji": {
+    "title": "The Tale of Genji",
+    "author": "Murasaki Shikibu",
+    "summary": "Written in the 11th century, it follows Prince Genji, his love affairs and life at court in the Heian era.",
+    "about": "It is considered one of the first novels in history."
+  },
+  "The English Patient": {
+    "title": "The English Patient",
+    "author": "Michael Ondaatje",
+    "summary": "In an Italian villa at the end of World War II, four wounded people take shelter and their secrets intertwine.",
+    "about": "Ondaatje was born in Sri Lanka and lives in Canada. The book won the 1992 Booker Prize."
+  },
+  "Brick Lane": {
+    "title": "Brick Lane",
+    "author": "Monica Ali",
+    "summary": "Nazneen, a young woman from Bangladesh, lives in an arranged marriage in London and gradually finds her own voice.",
+    "about": "Brick Lane is a street in London with a large community of Bengali origin."
+  },
+  "A Hora da Estrela": {
+    "title": "The Hour of the Star",
+    "author": "Clarice Lispector",
+    "summary": "A narrator tells the simple life of Macabéa, a typist from the Northeast living in Rio de Janeiro, and questions his right to tell it.",
+    "about": "It was the last book Clarice Lispector published in her lifetime."
+  },
+  "O Alquimista": {
+    "title": "The Alchemist",
+    "author": "Paulo Coelho",
+    "summary": "The shepherd Santiago crosses the desert in search of treasure and discovers that the journey matters as much as the destination.",
+    "about": "It is one of the most translated and best-selling Brazilian books in the world."
+  },
+  "Grande Sertão: Veredas": {
+    "title": "The Devil to Pay in the Backlands",
+    "author": "João Guimarães Rosa",
+    "summary": "Riobaldo, a former jagunço (backlands gunman), tells of his life in the sertão and his doubt between love, courage and a possible pact with the devil.",
+    "about": "Its language invents words and breaks rules: it is a landmark of Brazilian literature."
+  },
+  "Vidas Secas": {
+    "title": "Barren Lives",
+    "author": "Graciliano Ramos",
+    "summary": "A family of migrants crosses the drought-stricken sertão; the dog Baleia is one of the most memorable characters.",
+    "about": "Graciliano Ramos is known for his lean, unadorned style."
+  },
+  "Macunaíma": {
+    "title": "Macunaíma",
+    "author": "Mário de Andrade",
+    "summary": "The hero with no character at all is born in the forest, travels to São Paulo and blends legends from all over Brazil.",
+    "about": "Published in 1928, it is one of the central books of Brazilian Modernism."
+  },
+  "Kokoro": {
+    "title": "Kokoro",
+    "author": "Natsume Sōseki",
+    "summary": "A student's friendship with an older man, the Sensei, leads to a confession about guilt and loneliness.",
+    "about": "Sōseki is one of the greatest writers of modern Japan."
+  },
+  "I Am a Cat": {
+    "title": "I Am a Cat",
+    "author": "Natsume Sōseki",
+    "summary": "A nameless cat ironically observes the humans in a teacher's house during the Meiji era.",
+    "about": "It was Sōseki's first novel and made him a famous author."
+  },
+  "No Longer Human": {
+    "title": "No Longer Human",
+    "author": "Osamu Dazai",
+    "summary": "A man tells how he always pretended to be fine among others and yet never felt part of the world.",
+    "about": "Dazai is one of the most widely read Japanese authors of the 20th century."
+  },
+  "Snow Country": {
+    "title": "Snow Country",
+    "author": "Yasunari Kawabata",
+    "summary": "A man from Tokyo visits a hot-spring town in the snowy mountains and becomes involved with a geisha.",
+    "about": "Kawabata won the Nobel Prize in Literature in 1968."
+  },
+  "Rashōmon and Other Stories": {
+    "title": "Rashōmon and Other Stories",
+    "author": "Ryūnosuke Akutagawa",
+    "summary": "Short, dark tales inspired by ancient legends, about selfishness, doubt and the difficulty of knowing the truth.",
+    "about": "Akutagawa's name is given to one of Japan's most famous literary prizes."
+  },
+  "Convenience Store Woman": {
+    "title": "Convenience Store Woman",
+    "author": "Sayaka Murata",
+    "summary": "Keiko has worked in a convenience store for years and does not fit what society expects of her.",
+    "about": "The book won the Akutagawa Prize in 2016."
+  },
+  "Kafka on the Shore": {
+    "title": "Kafka on the Shore",
+    "author": "Haruki Murakami",
+    "summary": "A teenager runs away from home and an old man who talks to cats follows another path; the trails slowly draw closer.",
+    "about": "Murakami blends everyday life and fantasy in almost all of his books."
+  },
+  "Noli Me Tangere": {
+    "title": "Noli Me Tangere",
+    "author": "José Rizal",
+    "summary": "A young man returns from Europe to the Philippines and confronts the abuses of the colonial authorities and the Church.",
+    "about": "José Rizal, a physician and writer, is a national hero of the Philippines."
+  },
+  "El Filibusterismo": {
+    "title": "El Filibusterismo",
+    "author": "José Rizal",
+    "summary": "Sequel to Noli Me Tangere: a return marked by revenge and a plan against the colonial order.",
+    "about": "Rizal was executed in 1896 by the Spanish authorities."
+  },
+  "The Seven Moons of Maali Almeida": {
+    "title": "The Seven Moons of Maali Almeida",
+    "author": "Shehan Karunatilaka",
+    "summary": "A photographer wakes up dead in the middle of the civil war and has seven moons to find out who killed him.",
+    "about": "The book won the 2022 Booker Prize."
+  },
+  "Anil's Ghost": {
+    "title": "Anil's Ghost",
+    "author": "Michael Ondaatje",
+    "summary": "A forensic anthropologist returns to war-torn Sri Lanka to investigate deaths linked to political violence.",
+    "about": "Ondaatje was born in Sri Lanka and lives in Canada."
+  },
+  "Funny Boy": {
+    "title": "Funny Boy",
+    "author": "Shyam Selvadurai",
+    "summary": "A Tamil boy grows up in Colombo amid political tensions and the discovery of his own sexuality.",
+    "about": "Selvadurai was born in Colombo and lives in Canada."
+  },
+  "Reef": {
+    "title": "Reef",
+    "author": "Romesh Gunesekera",
+    "summary": "Triton, a young cook, serves a marine biologist in Colombo while the country changes around him.",
+    "about": "Gunesekera was born in Sri Lanka and lives in the United Kingdom."
+  },
+  "Chinaman: The Legend of Pradeep Mathew": {
+    "title": "Chinaman: The Legend of Pradeep Mathew",
+    "author": "Shehan Karunatilaka",
+    "summary": "A bohemian journalist searches for a mysterious cricket player who is said to have been the greatest of all.",
+    "about": "It was Karunatilaka's first novel."
+  },
+  "Cinnamon Gardens": {
+    "title": "Cinnamon Gardens",
+    "author": "Shyam Selvadurai",
+    "summary": "In 1920s Ceylon, a young woman wants to study and an elegant family hides secrets beneath the rules of society.",
+    "about": "The title is the name of an upscale neighborhood in Colombo."
+  },
+  "Island of a Thousand Mirrors": {
+    "title": "Island of a Thousand Mirrors",
+    "author": "Nayomi Munaweera",
+    "summary": "Two women from different families have their lives marked by Sri Lanka's civil war.",
+    "about": "Nayomi Munaweera was born in Sri Lanka."
+  },
+  "Palpasa Cafe": {
+    "title": "Palpasa Cafe",
+    "author": "Narayan Wagle",
+    "summary": "A painter meets Palpasa amid the conflict in Nepal and sees the war change the way he looks at things.",
+    "about": "Narayan Wagle is a Nepali journalist."
+  },
+  "Arresting God in Kathmandu": {
+    "title": "Arresting God in Kathmandu",
+    "author": "Samrat Upadhyay",
+    "summary": "Stories about the desires, taboos and dilemmas of ordinary people in Kathmandu.",
+    "about": "Samrat Upadhyay writes in English about Nepal."
+  },
+  "The Guru of Love": {
+    "title": "The Guru of Love",
+    "author": "Samrat Upadhyay",
+    "summary": "A mathematics teacher in Kathmandu sees his life grow complicated between his wife and a young student.",
+    "about": "Samrat Upadhyay writes in English about Nepal."
+  },
+  "The Tutor of History": {
+    "title": "The Tutor of History",
+    "author": "Manjushree Thapa",
+    "summary": "A novel about family, politics and choices in a small town in Nepal.",
+    "about": "Manjushree Thapa is a Nepali writer."
+  },
+  "The Gurkha's Daughter": {
+    "title": "The Gurkha's Daughter",
+    "author": "Prajwal Parajuly",
+    "summary": "Stories about families of Nepali origin, from the Darjeeling region to abroad.",
+    "about": "Prajwal Parajuly is a writer of Nepali origin."
+  },
+  "Karnali Blues": {
+    "title": "Karnali Blues",
+    "author": "Buddhisagar",
+    "summary": "A young man narrates his family's life and the burden of a sick father, with the Karnali region in the background.",
+    "about": "Buddhisagar is a Nepali writer."
+  },
+  "A Golden Age": {
+    "title": "A Golden Age",
+    "author": "Tahmima Anam",
+    "summary": "A widow tries to protect her children during Bangladesh's war of independence in 1971.",
+    "about": "Tahmima Anam was born in Dhaka."
+  },
+  "The Good Muslim": {
+    "title": "The Good Muslim",
+    "author": "Tahmima Anam",
+    "summary": "After the 1971 war, a sister and brother follow opposite paths: she, medicine; he, faith.",
+    "about": "It is the sequel to A Golden Age."
+  },
+  "Lajja": {
+    "title": "Lajja",
+    "author": "Taslima Nasrin",
+    "summary": "Portrays a Hindu family in Bangladesh after the destruction of a temple in India. The book was banned in the country.",
+    "about": "Taslima Nasrin is a writer and an advocate for women's rights."
+  },
+  "In the Light of What We Know": {
+    "title": "In the Light of What We Know",
+    "author": "Zia Haider Rahman",
+    "summary": "Between London, Oxford and Afghanistan, two friends from different backgrounds revisit their choices and identity.",
+    "about": "Zia Haider Rahman was born in Bangladesh and lives in the United Kingdom."
+  },
+  "Sultana's Dream": {
+    "title": "Sultana's Dream",
+    "author": "Rokeya Sakhawat Hossain",
+    "summary": "A 1905 short story about a country where women rule and men stay at home.",
+    "about": "Rokeya Sakhawat Hossain was a pioneer in advocating for women's education."
+  },
+  "Tree Without Roots": {
+    "title": "Tree Without Roots",
+    "author": "Syed Waliullah",
+    "summary": "Majeed arrives in a village and becomes a religious leader by exploiting the peasants' faith.",
+    "about": "Syed Waliullah is a classic of Bengali literature."
+  },
+  "The Black Coat": {
+    "title": "The Black Coat",
+    "author": "Neamat Imam",
+    "summary": "A novel by Neamat Imam, a writer from Bangladesh. See the full synopsis in the LMS catalog.",
+    "about": "Neamat Imam is a writer from Bangladesh."
+  },
+  "Dream of the Red Chamber": {
+    "title": "Dream of the Red Chamber",
+    "author": "Cao Xueqin",
+    "summary": "The saga of a declining noble family in 18th-century China, with love affairs, rituals and the fall of the Jia clan.",
+    "about": "It is one of the four great classic Chinese novels."
+  },
+  "To Live": {
+    "title": "To Live",
+    "author": "Yu Hua",
+    "summary": "Fugui loses his fortune gambling and lives through decades of change in China, losing almost everyone he loves.",
+    "about": "Yu Hua is one of the most translated contemporary Chinese writers."
+  },
+  "Red Sorghum": {
+    "title": "Red Sorghum",
+    "author": "Mo Yan",
+    "summary": "The saga of a peasant family and its resistance to the Japanese invasion, among fields of red sorghum.",
+    "about": "Mo Yan received the Nobel Prize in Literature in 2012."
+  },
+  "The Blue Sky": {
+    "title": "The Blue Sky",
+    "author": "Galsan Tschinag",
+    "summary": "A boy from a nomadic people of the Altai mountains grows up among herds, rituals and nature.",
+    "about": "Galsan Tschinag was born among nomads of the Altai region."
+  },
+  "Mongolian Folktales": {
+    "title": "Mongolian Folktales",
+    "author": "Hilary Roe Metternich",
+    "summary": "A collection of Mongolian folktales, with talking animals, heroes and the wisdom of the steppe.",
+    "about": "The name on the cover is that of the translator who gathered the tales in English."
+  },
+  "The Gray Mare": {
+    "title": "The Gray Mare",
+    "author": "Galsan Tschinag",
+    "summary": "A novel about nomadic life and the relationship between people and animals in Mongolia.",
+    "about": "Galsan Tschinag writes about the nomadic culture of the Altai."
+  },
+  "Capitães da Areia": {
+    "title": "Captains of the Sands",
+    "author": "Jorge Amado",
+    "summary": "Abandoned boys of Salvador live as a gang in a warehouse and fight for a place in the world.",
+    "about": "Jorge Amado was born in Bahia."
+  },
+  "Water Margin": {
+    "title": "Water Margin",
+    "author": "Shi Nai'an",
+    "summary": "One hundred and eight outlaws gather in the marshes of Liangshan against government corruption.",
+    "about": "It is one of the four great classic Chinese novels."
+  },
+  "Journey to the West": {
+    "title": "Journey to the West",
+    "author": "Wu Cheng'en",
+    "summary": "The monk Xuanzang travels to India in search of sacred scriptures, protected by the Monkey King and other companions.",
+    "about": "It has inspired countless films, series and cartoons."
+  },
+  "Geser": {
+    "title": "Geser",
+    "author": "Anonymous",
+    "summary": "The epic of the hero Geser, who descends to Earth to fight demons and injustice.",
+    "about": "It is sung by bards in several regions of Central Asia."
+  },
+  "The Epic of Jangar": {
+    "title": "The Epic of Jangar",
+    "author": "Anonymous",
+    "summary": "A Mongolian epic, sung by bards, about Jangar and his brave warriors in search of a just kingdom.",
+    "about": "It was passed down orally for generations."
+  },
+  "Antologia Poética": {
+    "title": "Antologia Poética",
+    "author": "Carlos Drummond de Andrade",
+    "summary": "Gathers poems about everyday life, the city, memory and the difficulty of saying what one feels.",
+    "about": "Drummond was born in Itabira, Minas Gerais, a town that appears in many of his verses."
+  },
+  "Poesias Completas": {
+    "title": "Poesias Completas",
+    "author": "Fernando Pessoa",
+    "summary": "Verses by Fernando Pessoa, the poet who also wrote as Alberto Caeiro, Ricardo Reis and Álvaro de Campos.",
+    "about": "These names are heteronyms: each has his own biography, style and worldview."
+  },
+  "Muna Madan": {
+    "title": "Muna Madan",
+    "author": "Laxmi Prasad Devkota",
+    "summary": "A narrative poem about a young man who leaves his wife to work in Tibet and about the price of leaving.",
+    "about": "Devkota is called Mahakavi, the great poet of Nepal."
+  },
+  "Sapiens": {
+    "title": "Sapiens",
+    "author": "Yuval Noah Harari",
+    "summary": "Tells the story of humankind, from the Stone Age to today, and how shared myths allow us to cooperate on a massive scale.",
+    "about": "Harari is a historian and professor at the Hebrew University of Jerusalem."
+  },
+  "Casa-Grande & Senzala": {
+    "title": "The Masters and the Slaves",
+    "author": "Gilberto Freyre",
+    "summary": "Studies the formation of Brazilian society from life on the sugar plantations and the mixing of peoples in the colonial period.",
+    "about": "Gilberto Freyre was a sociologist from Pernambuco. The work is still widely debated."
+  },
+  "Romance of the Three Kingdoms": {
+    "title": "Romance of the Three Kingdoms",
+    "author": "Luo Guanzhong",
+    "summary": "A historical novel about the wars between the kingdoms of Wei, Shu and Wu at the end of the Han dynasty.",
+    "about": "It is one of the four great classic Chinese novels."
+  },
+  "The Secret History of the Mongols": {
+    "title": "The Secret History of the Mongols",
+    "author": "Anonymous",
+    "summary": "A 13th-century chronicle about the life of Genghis Khan and the origin of the Mongol people.",
+    "about": "It is the oldest known text written in Mongolian."
+  },
+  "Altan Tobchi": {
+    "title": "Altan Tobchi",
+    "author": "Lubsang Danzan",
+    "summary": "A 17th-century Mongolian chronicle that tells the history of the Mongols starting with Genghis Khan.",
+    "about": "The title means “Golden Summary.”"
+  },
+  "Forget Kathmandu": {
+    "title": "Forget Kathmandu",
+    "author": "Manjushree Thapa",
+    "summary": "An essay on the recent history of Nepal, from the monarchy to the civil war, written by a Nepali woman.",
+    "about": "Manjushree Thapa is a Nepali writer."
+  },
+  "Of Blood and Fire": {
+    "title": "Of Blood and Fire",
+    "author": "Jahanara Imam",
+    "summary": "The diary of a mother who lost her son in the 1971 war in Bangladesh.",
+    "about": "Jahanara Imam became known as the “mother of the martyrs.”"
+  },
+  "Running in the Family": {
+    "title": "Running in the Family",
+    "author": "Michael Ondaatje",
+    "summary": "A family memoir: the author returns to the island where he was born and reconstructs the eccentric lives of his relatives.",
+    "about": "It blends memoir, interviews and poems."
+  },
+  "A República": {
+    "title": "The Republic",
+    "author": "Plato",
+    "summary": "In dialogues, Socrates discusses what justice is and what an ideal city governed by reason would look like.",
+    "about": "Plato was a student of Socrates and founded the Academy in Athens."
+  },
+  "Assim Falou Zaratustra": {
+    "title": "Thus Spoke Zarathustra",
+    "author": "Friedrich Nietzsche",
+    "summary": "A prophet comes down from the mountain and preaches the overman, the death of God and the creation of new values.",
+    "about": "Nietzsche wrote the work in parts, beginning in 1883."
+  },
+  "The Art of War": {
+    "title": "The Art of War",
+    "author": "Sun Tzu",
+    "summary": "An ancient treatise on strategy: know yourself and your enemy, and win without fighting whenever possible.",
+    "about": "Sun Tzu is regarded as a general and strategist of ancient China."
+  },
+  "Tao Te Ching": {
+    "title": "Tao Te Ching",
+    "author": "Laozi",
+    "summary": "A short book of 81 chapters about the Tao, the natural flow of things and simplicity.",
+    "about": "Laozi is the figure traditionally associated with Taoism."
+  },
+  "The Analects": {
+    "title": "The Analects",
+    "author": "Confucius",
+    "summary": "Sayings and conversations of Confucius and his disciples about virtue, respect, study and good government.",
+    "about": "Confucius lived more than 2,400 years ago and shaped East Asian culture."
+  },
+  "Uma Breve História do Tempo": {
+    "title": "A Brief History of Time",
+    "author": "Stephen Hawking",
+    "summary": "Explains the Big Bang, black holes and the nature of time to the general public, without requiring formulas.",
+    "about": "Stephen Hawking was a theoretical physicist at the University of Cambridge."
+  },
+  "Cosmos": {
+    "title": "Cosmos",
+    "author": "Carl Sagan",
+    "summary": "A journey through science and the universe, from the stars to the origins of life, written for the curious.",
+    "about": "The book was born alongside a TV series presented by Carl Sagan."
+  },
+  "The Three-Body Problem": {
+    "title": "The Three-Body Problem",
+    "author": "Liu Cixin",
+    "summary": "Science fiction: contact with an alien civilization threatens Earth, starting from a scientific mystery.",
+    "about": "Liu Cixin is China's best-known science fiction author."
+  },
+  "A História da Arte": {
+    "title": "The Story of Art",
+    "author": "E. H. Gombrich",
+    "summary": "Spans millennia of art, from the caves to the 20th century, in simple and welcoming language.",
+    "about": "Gombrich was born in Vienna and lived in London."
+  },
+  "Modos de Ver": {
+    "title": "Ways of Seeing",
+    "author": "John Berger",
+    "summary": "Shows how our way of looking is shaped by images, advertising and history, and invites us to look at paintings with a critical eye.",
+    "about": "The book grew out of a BBC series presented by John Berger."
+  }
+}

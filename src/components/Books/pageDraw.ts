@@ -13,13 +13,32 @@ export const SPINE_PX = { w: 96, h: 512 } as const;
 
 const INK = "#3a2a1a";
 const GOLD = "#b0832a";
-const SERIF = "Georgia, 'Times New Roman', serif";
+const SERIF = "Georgia, 'Times New Roman', 'Yu Mincho', 'Hiragino Mincho ProN', 'Noto Serif JP', serif";
+
+// Japonês não usa espaços: cada caractere CJK pode quebrar a linha; o resto quebra por palavra.
+const CJK = /[\u3000-\u30ff\u3400-\u9fff\uff00-\uffef]/;
+function tokenize(para: string): string[] {
+  const out: string[] = [];
+  let word = "";
+  for (const ch of para) {
+    if (CJK.test(ch)) {
+      if (word) out.push(word), (word = "");
+      out.push(ch);
+    } else {
+      word += ch;
+      if (ch === " ") out.push(word), (word = "");
+    }
+  }
+  if (word) out.push(word);
+  return out;
+}
 
 export type PageSpec = {
   kind: "title" | "text" | "end";
   title?: string;
   author?: string;
   text?: string;
+  endText?: string; // "FIM" no idioma atual (página final)
   art?: ArtKind;
   number?: number;
 };
@@ -62,16 +81,16 @@ function wrapLines(ctx: Ctx, text: string, maxW: number): string[] {
   const lines: string[] = [];
   for (const para of text.split("\n")) {
     let line = "";
-    for (const word of para.split(" ")) {
-      const test = line ? `${line} ${word}` : word;
-      if (line && ctx.measureText(test).width > maxW) {
-        lines.push(line);
+    for (const word of tokenize(para)) {
+      const test = line + word;
+      if (line && ctx.measureText(test.trimEnd()).width > maxW) {
+        lines.push(line.trimEnd());
         line = word;
       } else {
         line = test;
       }
     }
-    lines.push(line);
+    lines.push(line.trimEnd());
   }
   return lines;
 }
@@ -318,7 +337,7 @@ export function drawPage(ctx: Ctx, spec: PageSpec, side: "recto" | "verso", seed
   } else if (spec.kind === "end") {
     if (spec.art) drawArt(ctx, spec.art, x + tw / 2, h * 0.38, 170);
     ornament(ctx, x + tw / 2, h * 0.55, tw * 0.5);
-    fitText(ctx, "FIM", x, h * 0.58, tw, 60, { max: 44, min: 30, align: "center", style: "bold", color: "#6b4a22" });
+    fitText(ctx, spec.endText ?? "FIM", x, h * 0.58, tw, 60, { max: 44, min: 30, align: "center", style: "bold", color: "#6b4a22" });
   } else {
     let top = 62;
     if (spec.art) {

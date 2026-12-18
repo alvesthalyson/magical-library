@@ -47,6 +47,7 @@ import ConstellationPanel from "../UI/ConstellationPanel";
 import ReservationsPanel from "../UI/ReservationsPanel";
 import AccountPanel, { AccountBadge } from "../UI/AccountPanel";
 import LangSwitcher from "../UI/LangSwitcher";
+import StoryNarrator from "../Forest/StoryNarrator";
 import Forest, { Sky } from "../Forest/Forest";
 import ForestColliders from "../Forest/ForestColliders";
 import { LIBRARY_PORTAL } from "../World/constants";
@@ -166,6 +167,7 @@ export default function LibraryScene() {
       <AccountPanel />
       <AccountBadge />
       <LangSwitcher />
+      <StoryNarrator />
       <StatsPanel />
     </div>
   );

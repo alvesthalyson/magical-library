@@ -10,6 +10,7 @@ import { FOREST } from "../World/constants";
 import { GIANT, buildForest } from "./forestData";
 import { createBarkTexture, createGroundPatchTexture, createGroundTexture, createMistTexture, createMoonTexture, createNeedleTexture, createRuneTexture, createShaftTexture } from "./forestTextures";
 import Waterways from "./Waterways";
+import StoryCampfire from "./StoryCampfire";
 import CherryTree from "./CherryTree";
 import Undergrowth from "./Undergrowth";
 import { makeJaggedTier } from "./pineGeometry";
@@ -168,6 +169,9 @@ export default function Forest() {
         </mesh>
                 <pointLight position={[0, 1.6, 0]} color="#ffcf6a" intensity={90} distance={14} />
       </group>
+
+      {/* Fogueira + raposa: surgem quando o visitante chega perto da cerejeira (a história começa) */}
+      <StoryCampfire position={[gx + 3.4, 0, gz + 9]} />
 
       {/* Neblina rasteira em 3 camadas que deslizam devagar */}
       <Mist tex={mist} />

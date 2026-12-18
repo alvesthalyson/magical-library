@@ -132,3 +132,13 @@ Regra da API: quem registra o empréstimo é o bibliotecário (próxima etapa: b
 - **Bibliotecário/administrador** (entre pela tecla **L**): *Emprestar* (escolhe o leitor e o livro), *Devolver* (inclusive "danificado", que pode gerar multa) e *Atrasos e multas* (receber; o administrador também pode perdoar).
 - **Leitor**: vê as reservas prontas para retirar. Quem empresta é sempre o bibliotecário (regra da API do lms-project).
 - Precisa do Django do lms-project rodando (ver a seção anterior sobre `NEXT_PUBLIC_API_URL`).
+
+### Cadastrar o acervo no sistema (uma vez)
+
+Com o Django ligado, rode (como bibliotecário ou administrador):
+
+```
+node scripts/seed-lms.mjs SEU_EMAIL SUA_SENHA
+```
+
+Use `--dry` para só simular e `--copies=3` para mudar o número de exemplares por livro (padrão 2). O script cria categorias, autores e os livros que faltarem (compara pelo título), então pode ser rodado de novo sem duplicar. Os ISBNs são fictícios. Se mudar a lista de livros em `src/data`, rode antes `node scripts/export-acervo.cjs`.

@@ -1,0 +1,1739 @@
+[
+ {
+  "title": "Código Limpo",
+  "author": "Robert C. Martin",
+  "country": "EUA",
+  "genre": "Programação",
+  "year": 2008,
+  "summary": "Ensina a escrever programas que outras pessoas conseguem ler: nomes claros, funções pequenas e código que se explica sozinho.",
+  "about": "Robert C. Martin, o \"Uncle Bob\", é engenheiro de software e defensor de práticas ágeis."
+ },
+ {
+  "title": "O Programador Pragmático",
+  "author": "Andrew Hunt",
+  "country": "EUA",
+  "genre": "Programação",
+  "year": 1999,
+  "summary": "Conselhos práticos para quem programa: automatizar o repetitivo, não duplicar conhecimento e nunca parar de aprender.",
+  "about": "Andrew Hunt escreveu o livro com David Thomas; os dois assinaram o Manifesto Ágil."
+ },
+ {
+  "title": "Dom Casmurro",
+  "author": "Machado de Assis",
+  "country": "Brasil",
+  "genre": "Romance",
+  "year": 1899,
+  "summary": "Bentinho conta sua paixão por Capitu, e o leitor fica em dúvida: ela o traiu ou o ciúme inventou tudo?",
+  "about": "Machado de Assis foi um dos fundadores da Academia Brasileira de Letras."
+ },
+ {
+  "title": "Memórias Póstumas de Brás Cubas",
+  "author": "Machado de Assis",
+  "country": "Brasil",
+  "genre": "Romance",
+  "year": 1881,
+  "summary": "Um defunto narra a própria vida com ironia e humor ácido, e a literatura brasileira ganha um tom novo.",
+  "about": "Publicado em 1881, é visto como o marco que inaugura o Realismo no Brasil."
+ },
+ {
+  "title": "Gabriela, Cravo e Canela",
+  "author": "Jorge Amado",
+  "country": "Brasil",
+  "genre": "Romance",
+  "year": 0,
+  "summary": "Em Ilhéus, nos anos 1920, o bar de Nacib ganha uma cozinheira que se torna o grande amor da cidade.",
+  "about": "Jorge Amado nasceu na Bahia, e o estado aparece em quase todos os seus livros."
+ },
+ {
+  "title": "Norwegian Wood",
+  "author": "Haruki Murakami",
+  "country": "Japão",
+  "genre": "Romance",
+  "year": 1987,
+  "summary": "Um homem relembra amor, perda e amizade nos anos de universidade em Tóquio, na década de 1960.",
+  "about": "O título vem de uma canção dos Beatles."
+ },
+ {
+  "title": "The Tale of Genji",
+  "author": "Murasaki Shikibu",
+  "country": "Japão",
+  "genre": "Romance",
+  "year": 0,
+  "summary": "Escrito no século XI, acompanha o príncipe Genji, seus amores e a vida na corte da era Heian.",
+  "about": "É considerado um dos primeiros romances da história."
+ },
+ {
+  "title": "The English Patient",
+  "author": "Michael Ondaatje",
+  "country": "Sri Lanka",
+  "genre": "Romance",
+  "year": 0,
+  "summary": "Numa vila italiana, no fim da Segunda Guerra, quatro pessoas feridas se abrigam e cruzam seus segredos.",
+  "about": "Ondaatje nasceu no Sri Lanka e vive no Canadá. O livro ganhou o Booker Prize de 1992."
+ },
+ {
+  "title": "Brick Lane",
+  "author": "Monica Ali",
+  "country": "Bangladesh",
+  "genre": "Romance",
+  "year": 0,
+  "summary": "Nazneen, jovem de Bangladesh, vive um casamento arranjado em Londres e aos poucos encontra a própria voz.",
+  "about": "Brick Lane é uma rua de Londres com grande comunidade de origem bengali."
+ },
+ {
+  "title": "A Hora da Estrela",
+  "author": "Clarice Lispector",
+  "country": "Brasil",
+  "genre": "Ficção",
+  "year": 1977,
+  "summary": "Um narrador conta a vida simples de Macabéa, datilógrafa nordestina no Rio de Janeiro, e questiona o direito de contá-la.",
+  "about": "Foi o último livro que Clarice Lispector publicou em vida."
+ },
+ {
+  "title": "O Alquimista",
+  "author": "Paulo Coelho",
+  "country": "Brasil",
+  "genre": "Ficção",
+  "year": 1988,
+  "summary": "O pastor Santiago cruza o deserto atrás de um tesouro e descobre que o caminho importa tanto quanto o destino.",
+  "about": "É um dos livros brasileiros mais traduzidos e vendidos do mundo."
+ },
+ {
+  "title": "Grande Sertão: Veredas",
+  "author": "João Guimarães Rosa",
+  "country": "Brasil",
+  "genre": "Ficção",
+  "year": 0,
+  "summary": "Riobaldo, ex-jagunço, conta sua vida no sertão e sua dúvida entre amor, coragem e um possível pacto com o diabo.",
+  "about": "A linguagem inventa palavras e quebra regras: é um marco da literatura brasileira."
+ },
+ {
+  "title": "Vidas Secas",
+  "author": "Graciliano Ramos",
+  "country": "Brasil",
+  "genre": "Ficção",
+  "year": 0,
+  "summary": "Uma família de retirantes atravessa o sertão da seca; a cachorra Baleia é das personagens mais lembradas.",
+  "about": "Graciliano Ramos é conhecido pelo estilo enxuto, sem enfeites."
+ },
+ {
+  "title": "Macunaíma",
+  "author": "Mário de Andrade",
+  "country": "Brasil",
+  "genre": "Ficção",
+  "year": 1928,
+  "summary": "O herói sem nenhum caráter nasce na floresta, viaja até São Paulo e mistura lendas de todo o Brasil.",
+  "about": "Publicado em 1928, é um dos livros centrais do Modernismo brasileiro."
+ },
+ {
+  "title": "Kokoro",
+  "author": "Natsume Soseki",
+  "country": "Japão",
+  "genre": "Ficção",
+  "year": 1914,
+  "summary": "A amizade de um estudante com um homem mais velho, o Sensei, leva a uma confissão sobre culpa e solidão.",
+  "about": "Soseki é um dos maiores escritores do Japão moderno."
+ },
+ {
+  "title": "I Am a Cat",
+  "author": "Natsume Soseki",
+  "country": "Japão",
+  "genre": "Ficção",
+  "year": 0,
+  "summary": "Um gato sem nome observa com ironia os humanos da casa de um professor, na era Meiji.",
+  "about": "Foi o primeiro romance de Soseki e fez dele um autor famoso."
+ },
+ {
+  "title": "No Longer Human",
+  "author": "Osamu Dazai",
+  "country": "Japão",
+  "genre": "Ficção",
+  "year": 0,
+  "summary": "Um homem conta como sempre fingiu estar bem entre os outros e, mesmo assim, não se sentiu parte do mundo.",
+  "about": "Dazai é um dos autores japoneses mais lidos do século XX."
+ },
+ {
+  "title": "Snow Country",
+  "author": "Yasunari Kawabata",
+  "country": "Japão",
+  "genre": "Ficção",
+  "year": 0,
+  "summary": "Um homem de Tóquio visita uma estação termal nas montanhas nevadas e se envolve com uma gueixa.",
+  "about": "Kawabata ganhou o Nobel de Literatura em 1968."
+ },
+ {
+  "title": "Rashōmon and Other Stories",
+  "author": "Ryūnosuke Akutagawa",
+  "country": "Japão",
+  "genre": "Ficção",
+  "year": 0,
+  "summary": "Contos curtos e sombrios, inspirados em lendas antigas, sobre egoísmo, dúvida e a dificuldade de saber a verdade.",
+  "about": "O nome de Akutagawa batiza um dos prêmios literários mais famosos do Japão."
+ },
+ {
+  "title": "Convenience Store Woman",
+  "author": "Sayaka Murata",
+  "country": "Japão",
+  "genre": "Ficção",
+  "year": 0,
+  "summary": "Keiko trabalha há anos numa loja de conveniência e não se encaixa no que a sociedade espera dela.",
+  "about": "O livro venceu o Prêmio Akutagawa em 2016."
+ },
+ {
+  "title": "Kafka on the Shore",
+  "author": "Haruki Murakami",
+  "country": "Japão",
+  "genre": "Ficção",
+  "year": 2002,
+  "summary": "Um adolescente foge de casa e um senhor que conversa com gatos segue outro caminho; as trilhas se aproximam aos poucos.",
+  "about": "Murakami mistura cotidiano e fantasia em quase todos os seus livros."
+ },
+ {
+  "title": "Noli Me Tangere",
+  "author": "Jose Rizal",
+  "country": "Filipinas",
+  "genre": "Ficção",
+  "year": 1887,
+  "summary": "Um jovem volta da Europa às Filipinas e enfrenta os abusos das autoridades coloniais e da Igreja.",
+  "about": "José Rizal, médico e escritor, é herói nacional das Filipinas."
+ },
+ {
+  "title": "El Filibusterismo",
+  "author": "Jose Rizal",
+  "country": "Filipinas",
+  "genre": "Ficção",
+  "year": 1891,
+  "summary": "Continuação de Noli Me Tangere: uma volta marcada por vingança e um plano contra a ordem colonial.",
+  "about": "Rizal foi executado em 1896 pelas autoridades espanholas."
+ },
+ {
+  "title": "The Seven Moons of Maali Almeida",
+  "author": "Shehan Karunatilaka",
+  "country": "Sri Lanka",
+  "genre": "Ficção",
+  "year": 0,
+  "summary": "Um fotógrafo acorda morto, em plena guerra civil, e tem sete luas para descobrir quem o matou.",
+  "about": "O livro venceu o Booker Prize de 2022."
+ },
+ {
+  "title": "Anil's Ghost",
+  "author": "Michael Ondaatje",
+  "country": "Sri Lanka",
+  "genre": "Ficção",
+  "year": 0,
+  "summary": "Uma antropóloga forense volta ao Sri Lanka em guerra para investigar mortes ligadas à violência política.",
+  "about": "Ondaatje nasceu no Sri Lanka e vive no Canadá."
+ },
+ {
+  "title": "Funny Boy",
+  "author": "Shyam Selvadurai",
+  "country": "Sri Lanka",
+  "genre": "Ficção",
+  "year": 0,
+  "summary": "Um menino tâmil cresce em Colombo entre tensões políticas e a descoberta da própria sexualidade.",
+  "about": "Selvadurai nasceu em Colombo e vive no Canadá."
+ },
+ {
+  "title": "Reef",
+  "author": "Romesh Gunesekera",
+  "country": "Sri Lanka",
+  "genre": "Ficção",
+  "year": 0,
+  "summary": "Triton, um jovem cozinheiro, serve a um biólogo marinho em Colombo enquanto o país muda ao redor.",
+  "about": "Gunesekera nasceu no Sri Lanka e vive no Reino Unido."
+ },
+ {
+  "title": "Chinaman: The Legend of Pradeep Mathew",
+  "author": "Shehan Karunatilaka",
+  "country": "Sri Lanka",
+  "genre": "Ficção",
+  "year": 0,
+  "summary": "Um jornalista boêmio procura um misterioso jogador de críquete que teria sido o maior de todos.",
+  "about": "Foi o primeiro romance de Karunatilaka."
+ },
+ {
+  "title": "Cinnamon Gardens",
+  "author": "Shyam Selvadurai",
+  "country": "Sri Lanka",
+  "genre": "Ficção",
+  "year": 0,
+  "summary": "No Ceilão dos anos 1920, uma jovem quer estudar e uma família elegante esconde segredos sob as regras da sociedade.",
+  "about": "O título é o nome de um bairro nobre de Colombo."
+ },
+ {
+  "title": "Island of a Thousand Mirrors",
+  "author": "Nayomi Munaweera",
+  "country": "Sri Lanka",
+  "genre": "Ficção",
+  "year": 0,
+  "summary": "Duas mulheres de famílias diferentes têm a vida marcada pela guerra civil do Sri Lanka.",
+  "about": "Nayomi Munaweera nasceu no Sri Lanka."
+ },
+ {
+  "title": "Palpasa Cafe",
+  "author": "Narayan Wagle",
+  "country": "Nepal",
+  "genre": "Ficção",
+  "year": 0,
+  "summary": "Um pintor conhece Palpasa em meio ao conflito no Nepal e vê a guerra mudar seu jeito de olhar.",
+  "about": "Narayan Wagle é jornalista nepalês."
+ },
+ {
+  "title": "Arresting God in Kathmandu",
+  "author": "Samrat Upadhyay",
+  "country": "Nepal",
+  "genre": "Ficção",
+  "year": 0,
+  "summary": "Contos sobre desejos, tabus e dilemas de pessoas comuns em Katmandu.",
+  "about": "Samrat Upadhyay escreve em inglês sobre o Nepal."
+ },
+ {
+  "title": "The Guru of Love",
+  "author": "Samrat Upadhyay",
+  "country": "Nepal",
+  "genre": "Ficção",
+  "year": 0,
+  "summary": "Um professor de matemática de Katmandu vê a vida se complicar entre a esposa e uma jovem aluna.",
+  "about": "Samrat Upadhyay escreve em inglês sobre o Nepal."
+ },
+ {
+  "title": "The Tutor of History",
+  "author": "Manjushree Thapa",
+  "country": "Nepal",
+  "genre": "Ficção",
+  "year": 0,
+  "summary": "Um romance sobre família, política e escolhas numa pequena cidade do Nepal.",
+  "about": "Manjushree Thapa é escritora nepalesa."
+ },
+ {
+  "title": "The Gurkha's Daughter",
+  "author": "Prajwal Parajuly",
+  "country": "Nepal",
+  "genre": "Ficção",
+  "year": 0,
+  "summary": "Contos sobre famílias de origem nepalesa, da região de Darjeeling ao exterior.",
+  "about": "Prajwal Parajuly é escritor de origem nepalesa."
+ },
+ {
+  "title": "Karnali Blues",
+  "author": "Buddhisagar",
+  "country": "Nepal",
+  "genre": "Ficção",
+  "year": 0,
+  "summary": "Um jovem narra a vida da família e o peso de um pai doente, com a região de Karnali ao fundo.",
+  "about": "Buddhisagar é um escritor nepalês."
+ },
+ {
+  "title": "A Golden Age",
+  "author": "Tahmima Anam",
+  "country": "Bangladesh",
+  "genre": "Ficção",
+  "year": 0,
+  "summary": "Uma viúva tenta proteger os filhos durante a guerra de independência de Bangladesh, em 1971.",
+  "about": "Tahmima Anam nasceu em Daca."
+ },
+ {
+  "title": "The Good Muslim",
+  "author": "Tahmima Anam",
+  "country": "Bangladesh",
+  "genre": "Ficção",
+  "year": 0,
+  "summary": "Depois da guerra de 1971, uma irmã e um irmão seguem caminhos opostos: ela, a medicina; ele, a fé.",
+  "about": "É a continuação de A Golden Age."
+ },
+ {
+  "title": "Lajja",
+  "author": "Taslima Nasrin",
+  "country": "Bangladesh",
+  "genre": "Ficção",
+  "year": 0,
+  "summary": "Retrata uma família hindu em Bangladesh após a destruição de um templo na Índia. O livro foi proibido no país.",
+  "about": "Taslima Nasrin é escritora e defensora dos direitos das mulheres."
+ },
+ {
+  "title": "In the Light of What We Know",
+  "author": "Zia Haider Rahman",
+  "country": "Bangladesh",
+  "genre": "Ficção",
+  "year": 0,
+  "summary": "Entre Londres, Oxford e o Afeganistão, dois amigos de origens diferentes revisitam escolhas e identidade.",
+  "about": "Zia Haider Rahman nasceu em Bangladesh e vive no Reino Unido."
+ },
+ {
+  "title": "Sultana's Dream",
+  "author": "Rokeya Sakhawat Hossain",
+  "country": "Bangladesh",
+  "genre": "Ficção",
+  "year": 1905,
+  "summary": "Conto de 1905 sobre um país onde as mulheres governam e os homens ficam em casa.",
+  "about": "Rokeya Sakhawat Hossain foi pioneira na defesa da educação das mulheres."
+ },
+ {
+  "title": "Tree Without Roots",
+  "author": "Syed Waliullah",
+  "country": "Bangladesh",
+  "genre": "Ficção",
+  "year": 0,
+  "summary": "Majeed chega a uma aldeia e se torna líder religioso explorando a fé dos camponeses.",
+  "about": "Syed Waliullah é um clássico da literatura bengali."
+ },
+ {
+  "title": "The Black Coat",
+  "author": "Neamat Imam",
+  "country": "Bangladesh",
+  "genre": "Ficção",
+  "year": 0,
+  "summary": "Romance de Neamat Imam, escritor de Bangladesh. Veja a sinopse completa no catálogo do LMS.",
+  "about": "Neamat Imam é escritor de Bangladesh."
+ },
+ {
+  "title": "Dream of the Red Chamber",
+  "author": "Cao Xueqin",
+  "country": "China",
+  "genre": "Ficção",
+  "year": 0,
+  "summary": "Saga de uma família nobre em declínio na China do século XVIII, com amores, rituais e a queda do clã Jia.",
+  "about": "É um dos quatro grandes romances clássicos chineses."
+ },
+ {
+  "title": "To Live",
+  "author": "Yu Hua",
+  "country": "China",
+  "genre": "Ficção",
+  "year": 0,
+  "summary": "Fugui perde a fortuna no jogo e atravessa décadas de mudanças na China, perdendo quase todos que ama.",
+  "about": "Yu Hua é um dos escritores chineses contemporâneos mais traduzidos."
+ },
+ {
+  "title": "Red Sorghum",
+  "author": "Mo Yan",
+  "country": "China",
+  "genre": "Ficção",
+  "year": 0,
+  "summary": "Saga de uma família camponesa e da resistência à invasão japonesa, entre campos de sorgo vermelho.",
+  "about": "Mo Yan recebeu o Nobel de Literatura em 2012."
+ },
+ {
+  "title": "The Blue Sky",
+  "author": "Galsan Tschinag",
+  "country": "Mongólia",
+  "genre": "Ficção",
+  "year": 0,
+  "summary": "Um menino de um povo nômade das montanhas Altai cresce entre rebanhos, rituais e a natureza.",
+  "about": "Galsan Tschinag nasceu entre nômades da região do Altai."
+ },
+ {
+  "title": "Mongolian Folktales",
+  "author": "Hilary Roe Metternich",
+  "country": "Mongólia",
+  "genre": "Ficção",
+  "year": 0,
+  "summary": "Coletânea de contos populares da Mongólia, com animais falantes, heróis e a sabedoria da estepe.",
+  "about": "O nome na capa é o da tradutora que reuniu os contos em inglês."
+ },
+ {
+  "title": "The Gray Mare",
+  "author": "Galsan Tschinag",
+  "country": "Mongólia",
+  "genre": "Ficção",
+  "year": 0,
+  "summary": "Romance sobre a vida nômade e a relação entre pessoas e animais na Mongólia.",
+  "about": "Galsan Tschinag escreve sobre a cultura nômade do Altai."
+ },
+ {
+  "title": "Capitães da Areia",
+  "author": "Jorge Amado",
+  "country": "Brasil",
+  "genre": "Aventura",
+  "year": 0,
+  "summary": "Meninos abandonados de Salvador vivem em bando num trapiche e lutam por um lugar no mundo.",
+  "about": "Jorge Amado nasceu na Bahia."
+ },
+ {
+  "title": "Water Margin",
+  "author": "Shi Nai'an",
+  "country": "China",
+  "genre": "Aventura",
+  "year": 0,
+  "summary": "Cento e oito foras-da-lei se reúnem no pântano de Liangshan contra a corrupção do governo.",
+  "about": "É um dos quatro grandes romances clássicos chineses."
+ },
+ {
+  "title": "Journey to the West",
+  "author": "Wu Cheng'en",
+  "country": "China",
+  "genre": "Fantasia",
+  "year": 0,
+  "summary": "O monge Xuanzang viaja à Índia atrás de escrituras sagradas, protegido pelo Rei Macaco e outros companheiros.",
+  "about": "Inspirou incontáveis filmes, séries e desenhos animados."
+ },
+ {
+  "title": "Geser",
+  "author": "Anônimo",
+  "country": "Mongólia",
+  "genre": "Fantasia",
+  "year": 0,
+  "summary": "Épico do herói Geser, que desce à Terra para combater demônios e injustiças.",
+  "about": "É cantado por bardos em várias regiões da Ásia Central."
+ },
+ {
+  "title": "The Epic of Jangar",
+  "author": "Anônimo",
+  "country": "Mongólia",
+  "genre": "Fantasia",
+  "year": 0,
+  "summary": "Épico mongol, cantado por bardos, sobre Jangar e seus bravos guerreiros em busca de um reino justo.",
+  "about": "Foi transmitido oralmente por gerações."
+ },
+ {
+  "title": "Antologia Poética",
+  "author": "Carlos Drummond de Andrade",
+  "country": "Brasil",
+  "genre": "Poesia",
+  "year": 1962,
+  "summary": "Reúne poemas sobre o cotidiano, a cidade, a memória e a dificuldade de dizer o que se sente.",
+  "about": "Drummond nasceu em Itabira, Minas Gerais, cidade que aparece em muitos de seus versos."
+ },
+ {
+  "title": "Poesias Completas",
+  "author": "Fernando Pessoa",
+  "country": "Portugal",
+  "genre": "Poesia",
+  "year": 1942,
+  "summary": "Versos de Fernando Pessoa, o poeta que também escreveu como Alberto Caeiro, Ricardo Reis e Álvaro de Campos.",
+  "about": "Esses nomes são heterônimos: cada um tem biografia, estilo e visão de mundo próprios."
+ },
+ {
+  "title": "Muna Madan",
+  "author": "Laxmi Prasad Devkota",
+  "country": "Nepal",
+  "genre": "Poesia",
+  "year": 0,
+  "summary": "Poema narrativo sobre um jovem que deixa a esposa para trabalhar no Tibete e sobre o preço de partir.",
+  "about": "Devkota é chamado de Mahakavi, o grande poeta do Nepal."
+ },
+ {
+  "title": "Sapiens",
+  "author": "Yuval Noah Harari",
+  "country": "Israel",
+  "genre": "História",
+  "year": 2011,
+  "summary": "Conta a história da humanidade, da Idade da Pedra até hoje, e como mitos compartilhados nos permitem cooperar em massa.",
+  "about": "Harari é historiador e professor na Universidade Hebraica de Jerusalém."
+ },
+ {
+  "title": "Casa-Grande & Senzala",
+  "author": "Gilberto Freyre",
+  "country": "Brasil",
+  "genre": "História",
+  "year": 1933,
+  "summary": "Estuda a formação da sociedade brasileira a partir da vida nos engenhos e da mistura de povos no período colonial.",
+  "about": "Gilberto Freyre foi sociólogo pernambucano. A obra segue muito debatida."
+ },
+ {
+  "title": "Romance of the Three Kingdoms",
+  "author": "Luo Guanzhong",
+  "country": "China",
+  "genre": "História",
+  "year": 0,
+  "summary": "Romance histórico sobre as guerras entre os reinos Wei, Shu e Wu, no fim da dinastia Han.",
+  "about": "É um dos quatro grandes romances clássicos chineses."
+ },
+ {
+  "title": "The Secret History of the Mongols",
+  "author": "Anônimo",
+  "country": "Mongólia",
+  "genre": "História",
+  "year": 0,
+  "summary": "Crônica do século XIII sobre a vida de Gengis Khan e a origem do povo mongol.",
+  "about": "É o mais antigo texto conhecido escrito em mongol."
+ },
+ {
+  "title": "Altan Tobchi",
+  "author": "Lubsang Danzan",
+  "country": "Mongólia",
+  "genre": "História",
+  "year": 0,
+  "summary": "Crônica mongol do século XVII que narra a história dos mongóis a partir de Gengis Khan.",
+  "about": "O título significa \"Resumo Dourado\"."
+ },
+ {
+  "title": "Forget Kathmandu",
+  "author": "Manjushree Thapa",
+  "country": "Nepal",
+  "genre": "História",
+  "year": 0,
+  "summary": "Ensaio sobre a história recente do Nepal, da monarquia à guerra civil, escrito por uma nepalesa.",
+  "about": "Manjushree Thapa é escritora nepalesa."
+ },
+ {
+  "title": "Of Blood and Fire",
+  "author": "Jahanara Imam",
+  "country": "Bangladesh",
+  "genre": "História",
+  "year": 0,
+  "summary": "Diário de uma mãe que perdeu o filho na guerra de 1971, em Bangladesh.",
+  "about": "Jahanara Imam ficou conhecida como a \"mãe dos mártires\"."
+ },
+ {
+  "title": "Running in the Family",
+  "author": "Michael Ondaatje",
+  "country": "Sri Lanka",
+  "genre": "Biografia",
+  "year": 0,
+  "summary": "Memória de família: o autor volta à ilha onde nasceu e reconstrói a vida excêntrica dos parentes.",
+  "about": "Mistura memórias, entrevistas e poemas."
+ },
+ {
+  "title": "A República",
+  "author": "Platão",
+  "country": "Grécia",
+  "genre": "Filosofia",
+  "year": 0,
+  "summary": "Em diálogos, Sócrates discute o que é a justiça e como seria uma cidade ideal governada pela razão.",
+  "about": "Platão foi discípulo de Sócrates e fundou a Academia, em Atenas."
+ },
+ {
+  "title": "Assim Falou Zaratustra",
+  "author": "Friedrich Nietzsche",
+  "country": "Alemanha",
+  "genre": "Filosofia",
+  "year": 1883,
+  "summary": "Um profeta desce da montanha e prega o além-do-homem, a morte de Deus e a criação de novos valores.",
+  "about": "Nietzsche escreveu a obra em partes, a partir de 1883."
+ },
+ {
+  "title": "The Art of War",
+  "author": "Sun Tzu",
+  "country": "China",
+  "genre": "Filosofia",
+  "year": 0,
+  "summary": "Tratado antigo sobre estratégia: conhecer a si e ao inimigo e vencer sem lutar sempre que possível.",
+  "about": "Sun Tzu é tido como general e estrategista da China antiga."
+ },
+ {
+  "title": "Tao Te Ching",
+  "author": "Laozi",
+  "country": "China",
+  "genre": "Filosofia",
+  "year": 0,
+  "summary": "Pequeno livro de 81 capítulos sobre o Tao, o fluir natural das coisas e a simplicidade.",
+  "about": "Laozi é a figura tradicionalmente ligada ao taoísmo."
+ },
+ {
+  "title": "The Analects",
+  "author": "Confucius",
+  "country": "China",
+  "genre": "Filosofia",
+  "year": 0,
+  "summary": "Ditos e conversas de Confúcio e seus discípulos sobre virtude, respeito, estudo e bom governo.",
+  "about": "Confúcio viveu há mais de 2.400 anos e marcou a cultura do Leste Asiático."
+ },
+ {
+  "title": "Uma Breve História do Tempo",
+  "author": "Stephen Hawking",
+  "country": "Reino Unido",
+  "genre": "Ciência",
+  "year": 1988,
+  "summary": "Explica ao grande público o Big Bang, os buracos negros e a natureza do tempo, sem exigir fórmulas.",
+  "about": "Stephen Hawking foi físico teórico na Universidade de Cambridge."
+ },
+ {
+  "title": "Cosmos",
+  "author": "Carl Sagan",
+  "country": "EUA",
+  "genre": "Ciência",
+  "year": 1980,
+  "summary": "Uma viagem pela ciência e pelo universo, das estrelas às origens da vida, escrita para quem tem curiosidade.",
+  "about": "O livro nasceu junto de uma série de TV apresentada por Carl Sagan."
+ },
+ {
+  "title": "The Three-Body Problem",
+  "author": "Liu Cixin",
+  "country": "China",
+  "genre": "Ciência",
+  "year": 0,
+  "summary": "Ficção científica: o contato com uma civilização alienígena ameaça a Terra, a partir de um mistério científico.",
+  "about": "Liu Cixin é o autor de ficção científica mais conhecido da China."
+ },
+ {
+  "title": "A História da Arte",
+  "author": "E. H. Gombrich",
+  "country": "Reino Unido",
+  "genre": "Arte",
+  "year": 1950,
+  "summary": "Percorre milênios de arte, das cavernas ao século XX, em linguagem simples e acolhedora.",
+  "about": "Gombrich nasceu em Viena e viveu em Londres."
+ },
+ {
+  "title": "Modos de Ver",
+  "author": "John Berger",
+  "country": "Reino Unido",
+  "genre": "Arte",
+  "year": 1972,
+  "summary": "Mostra como o olhar é moldado por imagens, publicidade e história, e convida a ver pinturas com olhos críticos.",
+  "about": "O livro nasceu de uma série da BBC apresentada por John Berger."
+ },
+ {
+  "title": "Dom Quixote",
+  "author": "Miguel de Cervantes",
+  "country": "Espanha",
+  "genre": "Aventura",
+  "year": 1605,
+  "summary": "Um fidalgo enlouquece de tanto ler romances de cavalaria e sai pelo mundo como cavaleiro andante, com o fiel Sancho Pança.",
+  "about": "Cervantes publicou a primeira parte em 1605 e a segunda em 1615."
+ },
+ {
+  "title": "Moby Dick",
+  "author": "Herman Melville",
+  "country": "EUA",
+  "genre": "Aventura",
+  "year": 1851,
+  "summary": "O capitão Ahab persegue a baleia branca que lhe arrancou uma perna e arrasta toda a tripulação do Pequod nessa obsessão.",
+  "about": "O livro foi pouco notado na época e só depois virou clássico."
+ },
+ {
+  "title": "Vinte Mil Léguas Submarinas",
+  "author": "Júlio Verne",
+  "country": "França",
+  "genre": "Aventura",
+  "year": 1870,
+  "summary": "O misterioso capitão Nemo leva três prisioneiros numa viagem a bordo do submarino Náutilus pelos oceanos do mundo.",
+  "about": "Verne é considerado um dos pais da ficção científica."
+ },
+ {
+  "title": "A Volta ao Mundo em 80 Dias",
+  "author": "Júlio Verne",
+  "country": "França",
+  "genre": "Aventura",
+  "year": 1872,
+  "summary": "O inglês Phileas Fogg aposta que dá a volta ao mundo em 80 dias e parte com seu criado Passepartout.",
+  "about": "Na época, ferrovias e navios a vapor encurtavam as distâncias como nunca."
+ },
+ {
+  "title": "A Ilha do Tesouro",
+  "author": "Robert Louis Stevenson",
+  "country": "Reino Unido",
+  "genre": "Aventura",
+  "year": 1883,
+  "summary": "O jovem Jim Hawkins parte atrás de um tesouro com piratas a bordo, entre eles o astuto Long John Silver.",
+  "about": "O livro criou muitas imagens que associamos aos piratas."
+ },
+ {
+  "title": "O Livro da Selva",
+  "author": "Rudyard Kipling",
+  "country": "Reino Unido",
+  "genre": "Aventura",
+  "year": 1894,
+  "summary": "Mogli, um menino criado por lobos na Índia, aprende as leis da selva com Baloo, o urso, e Bagheera, a pantera.",
+  "about": "Kipling nasceu na Índia, e o livro reúne contos que se passam lá."
+ },
+ {
+  "title": "O Velho e o Mar",
+  "author": "Ernest Hemingway",
+  "country": "EUA",
+  "genre": "Aventura",
+  "year": 1952,
+  "summary": "Um velho pescador cubano enfrenta sozinho, no mar, um peixe enorme depois de muitos dias sem pescar nada.",
+  "about": "Hemingway recebeu o Nobel de Literatura em 1954."
+ },
+ {
+  "title": "Alice no País das Maravilhas",
+  "author": "Lewis Carroll",
+  "country": "Reino Unido",
+  "genre": "Fantasia",
+  "year": 1865,
+  "summary": "Alice cai numa toca de coelho e encontra um mundo sem lógica: chás sem fim, gatos que somem e uma Rainha de Copas.",
+  "about": "Lewis Carroll era o nome de pena do matemático Charles Dodgson."
+ },
+ {
+  "title": "O Pequeno Príncipe",
+  "author": "Antoine de Saint-Exupéry",
+  "country": "França",
+  "genre": "Fantasia",
+  "year": 1943,
+  "summary": "Um piloto perdido no deserto encontra um menino vindo de outro planeta, que lhe ensina o que realmente importa.",
+  "about": "Saint-Exupéry era aviador, e o livro nasceu de suas viagens."
+ },
+ {
+  "title": "Peter Pan",
+  "author": "J. M. Barrie",
+  "country": "Reino Unido",
+  "genre": "Fantasia",
+  "year": 1911,
+  "summary": "O menino que não cresce leva Wendy e os irmãos à Terra do Nunca, onde enfrentam piratas e o Capitão Gancho.",
+  "about": "Peter Pan apareceu primeiro numa peça de teatro."
+ },
+ {
+  "title": "O Hobbit",
+  "author": "J. R. R. Tolkien",
+  "country": "Reino Unido",
+  "genre": "Fantasia",
+  "year": 1937,
+  "summary": "Bilbo Bolseiro é arrastado por treze anões e um mago para recuperar um tesouro guardado por um dragão.",
+  "about": "Tolkien foi professor em Oxford e estudioso de línguas antigas."
+ },
+ {
+  "title": "O Senhor dos Anéis",
+  "author": "J. R. R. Tolkien",
+  "country": "Reino Unido",
+  "genre": "Fantasia",
+  "year": 1954,
+  "summary": "O hobbit Frodo parte para destruir um anel que pode devolver o poder ao Senhor das Trevas.",
+  "about": "A história continua O Hobbit e foi publicada em três volumes."
+ },
+ {
+  "title": "O Leão, a Feiticeira e o Guarda-Roupa",
+  "author": "C. S. Lewis",
+  "country": "Reino Unido",
+  "genre": "Fantasia",
+  "year": 1950,
+  "summary": "Quatro irmãos atravessam um guarda-roupa e chegam a Nárnia, terra de animais falantes e de um inverno sem fim.",
+  "about": "É o primeiro livro publicado das Crônicas de Nárnia."
+ },
+ {
+  "title": "As Mil e Uma Noites",
+  "author": "Anônimo",
+  "country": "Oriente Médio",
+  "genre": "Fantasia",
+  "year": 0,
+  "summary": "Xerazade conta uma história por noite ao rei para adiar a própria morte, e cada conto abre outro.",
+  "about": "Reúne contos de origens variadas, como o de Simbad, o marujo."
+ },
+ {
+  "title": "Frankenstein",
+  "author": "Mary Shelley",
+  "country": "Reino Unido",
+  "genre": "Ficção",
+  "year": 1818,
+  "summary": "Um jovem cientista dá vida a uma criatura feita de partes de corpos e foge da própria criação.",
+  "about": "Mary Shelley começou a escrever aos 18 anos, num verão chuvoso na Suíça."
+ },
+ {
+  "title": "Drácula",
+  "author": "Bram Stoker",
+  "country": "Irlanda",
+  "genre": "Ficção",
+  "year": 1897,
+  "summary": "Um advogado viaja à Transilvânia e descobre que seu cliente, o conde Drácula, é um vampiro rumo a Londres.",
+  "about": "O livro é contado por cartas, diários e recortes de jornal."
+ },
+ {
+  "title": "O Retrato de Dorian Gray",
+  "author": "Oscar Wilde",
+  "country": "Irlanda",
+  "genre": "Ficção",
+  "year": 1890,
+  "summary": "Um jovem permanece belo para sempre, enquanto seu retrato envelhece e guarda as marcas de seus erros.",
+  "about": "Oscar Wilde foi dramaturgo e famoso pelo humor afiado."
+ },
+ {
+  "title": "Os Miseráveis",
+  "author": "Victor Hugo",
+  "country": "França",
+  "genre": "Ficção",
+  "year": 1862,
+  "summary": "Jean Valjean, ex-presidiário, tenta recomeçar a vida e é perseguido pelo policial Javert na França do século XIX.",
+  "about": "Hugo levou mais de quinze anos para terminar a obra."
+ },
+ {
+  "title": "Crime e Castigo",
+  "author": "Fiódor Dostoiévski",
+  "country": "Rússia",
+  "genre": "Ficção",
+  "year": 1866,
+  "summary": "Um estudante pobre comete um crime e é consumido pela culpa e pelo medo de ser descoberto.",
+  "about": "Foi publicado em capítulos numa revista."
+ },
+ {
+  "title": "A Metamorfose",
+  "author": "Franz Kafka",
+  "country": "Tchéquia",
+  "genre": "Ficção",
+  "year": 1915,
+  "summary": "Gregor Samsa acorda transformado num inseto gigante e vê a família se afastar aos poucos.",
+  "about": "Kafka nasceu em Praga e escrevia em alemão."
+ },
+ {
+  "title": "O Processo",
+  "author": "Franz Kafka",
+  "country": "Tchéquia",
+  "genre": "Ficção",
+  "year": 1925,
+  "summary": "Josef K. é preso e julgado sem nunca saber de que é acusado.",
+  "about": "Foi publicado depois da morte do autor."
+ },
+ {
+  "title": "1984",
+  "author": "George Orwell",
+  "country": "Reino Unido",
+  "genre": "Ficção",
+  "year": 1949,
+  "summary": "Num país vigiado pelo Grande Irmão, Winston tenta guardar pensamentos livres.",
+  "about": "George Orwell é o nome de pena de Eric Blair."
+ },
+ {
+  "title": "A Revolução dos Bichos",
+  "author": "George Orwell",
+  "country": "Reino Unido",
+  "genre": "Ficção",
+  "year": 1945,
+  "summary": "Os animais de uma fazenda expulsam o dono e criam o próprio governo, que aos poucos se corrompe.",
+  "about": "É uma fábula sobre poder e política."
+ },
+ {
+  "title": "Cem Anos de Solidão",
+  "author": "Gabriel García Márquez",
+  "country": "Colômbia",
+  "genre": "Ficção",
+  "year": 1967,
+  "summary": "A saga da família Buendía na cidade imaginária de Macondo, entre amores, guerras e acontecimentos mágicos.",
+  "about": "García Márquez recebeu o Nobel de Literatura em 1982."
+ },
+ {
+  "title": "Hamlet",
+  "author": "William Shakespeare",
+  "country": "Reino Unido",
+  "genre": "Ficção",
+  "year": 0,
+  "summary": "O príncipe da Dinamarca descobre que o tio matou seu pai e hesita entre vingar-se e duvidar de tudo.",
+  "about": "Escrita por volta de 1600, é uma das peças mais encenadas do mundo."
+ },
+ {
+  "title": "Um Conto de Natal",
+  "author": "Charles Dickens",
+  "country": "Reino Unido",
+  "genre": "Ficção",
+  "year": 1843,
+  "summary": "Scrooge, um avarento, recebe a visita de três fantasmas na noite de Natal e começa a enxergar a própria vida.",
+  "about": "Dickens publicou o livro pouco antes do Natal de 1843."
+ },
+ {
+  "title": "O Cortiço",
+  "author": "Aluísio Azevedo",
+  "country": "Brasil",
+  "genre": "Ficção",
+  "year": 1890,
+  "summary": "Retrata a vida dos moradores de um cortiço no Rio de Janeiro e a ambição de seu dono, João Romão.",
+  "about": "É um dos grandes exemplos do Naturalismo brasileiro."
+ },
+ {
+  "title": "O Alienista",
+  "author": "Machado de Assis",
+  "country": "Brasil",
+  "genre": "Ficção",
+  "year": 1882,
+  "summary": "O doutor Bacamarte funda um hospício em Itaguaí e passa a internar quase toda a cidade.",
+  "about": "É uma sátira sobre ciência, poder e quem decide o que é loucura."
+ },
+ {
+  "title": "Romeu e Julieta",
+  "author": "William Shakespeare",
+  "country": "Reino Unido",
+  "genre": "Romance",
+  "year": 0,
+  "summary": "Dois jovens de famílias rivais de Verona se apaixonam e pagam caro pelo ódio entre os clãs.",
+  "about": "A história se passa em poucos dias."
+ },
+ {
+  "title": "Orgulho e Preconceito",
+  "author": "Jane Austen",
+  "country": "Reino Unido",
+  "genre": "Romance",
+  "year": 1813,
+  "summary": "Elizabeth Bennet e o orgulhoso Sr. Darcy precisam vencer os próprios preconceitos antes de se entenderem.",
+  "about": "Jane Austen publicou seus romances sem assinar com o próprio nome."
+ },
+ {
+  "title": "Anna Kariênina",
+  "author": "Liev Tolstói",
+  "country": "Rússia",
+  "genre": "Romance",
+  "year": 1877,
+  "summary": "Anna deixa o marido por um amor proibido e enfrenta a dura sociedade russa de sua época.",
+  "about": "Foi publicado em capítulos entre 1875 e 1877."
+ },
+ {
+  "title": "Iracema",
+  "author": "José de Alencar",
+  "country": "Brasil",
+  "genre": "Romance",
+  "year": 1865,
+  "summary": "A indígena Iracema se apaixona pelo guerreiro português Martim, e o amor deles simboliza o encontro entre dois povos.",
+  "about": "O nome Iracema é um anagrama de América."
+ },
+ {
+  "title": "O Guarani",
+  "author": "José de Alencar",
+  "country": "Brasil",
+  "genre": "Romance",
+  "year": 1857,
+  "summary": "O indígena Peri protege Ceci, filha de um fidalgo português, no Brasil colonial.",
+  "about": "Foi publicado primeiro em capítulos num jornal."
+ },
+ {
+  "title": "Quincas Borba",
+  "author": "Machado de Assis",
+  "country": "Brasil",
+  "genre": "Romance",
+  "year": 1891,
+  "summary": "Rubião herda a fortuna do filósofo Quincas Borba e de seu cachorro, e é cercado por falsos amigos.",
+  "about": "A filosofia do \"Humanitismo\" é uma sátira criada por Machado."
+ },
+ {
+  "title": "Guerra e Paz",
+  "author": "Liev Tolstói",
+  "country": "Rússia",
+  "genre": "História",
+  "year": 1869,
+  "summary": "Famílias da aristocracia russa vivem amores e perdas durante as guerras contra Napoleão.",
+  "about": "Tolstói publicou o livro entre 1865 e 1869."
+ },
+ {
+  "title": "Os Sertões",
+  "author": "Euclides da Cunha",
+  "country": "Brasil",
+  "genre": "História",
+  "year": 1902,
+  "summary": "Relata a Guerra de Canudos, no sertão da Bahia, e tenta explicar a terra e o povo que a viveu.",
+  "about": "Euclides acompanhou o conflito como jornalista."
+ },
+ {
+  "title": "Odisseia",
+  "author": "Homero",
+  "country": "Grécia",
+  "genre": "Poesia",
+  "year": 0,
+  "summary": "Depois da guerra de Troia, Ulisses leva anos para voltar a Ítaca, enfrentando monstros, deuses e tentações.",
+  "about": "É atribuída a Homero e foi cantada de memória antes de ser escrita."
+ },
+ {
+  "title": "Ilíada",
+  "author": "Homero",
+  "country": "Grécia",
+  "genre": "Poesia",
+  "year": 0,
+  "summary": "Conta a fúria do guerreiro Aquiles durante a guerra de Troia.",
+  "about": "É atribuída a Homero, e a Odisseia é sua continuação em espírito."
+ },
+ {
+  "title": "A Divina Comédia",
+  "author": "Dante Alighieri",
+  "country": "Itália",
+  "genre": "Poesia",
+  "year": 0,
+  "summary": "Dante atravessa o Inferno, o Purgatório e o Paraíso, guiado por Virgílio e depois por Beatriz.",
+  "about": "Foi escrita em italiano, e não em latim, e ajudou a fixar a língua."
+ },
+ {
+  "title": "Os Lusíadas",
+  "author": "Luís de Camões",
+  "country": "Portugal",
+  "genre": "Poesia",
+  "year": 1572,
+  "summary": "Poema épico que canta a viagem de Vasco da Gama às Índias e a história de Portugal.",
+  "about": "É a obra mais importante de Camões."
+ },
+ {
+  "title": "Folhas de Relva",
+  "author": "Walt Whitman",
+  "country": "EUA",
+  "genre": "Poesia",
+  "year": 1855,
+  "summary": "Poemas de versos livres que celebram o corpo, a natureza e a gente comum dos Estados Unidos.",
+  "about": "Whitman revisou o livro durante toda a vida."
+ },
+ {
+  "title": "O Diário de Anne Frank",
+  "author": "Anne Frank",
+  "country": "Países Baixos",
+  "genre": "Biografia",
+  "year": 1947,
+  "summary": "Uma menina judia escreve em seu diário durante os dois anos em que se escondeu dos nazistas, em Amsterdã.",
+  "about": "Anne Frank nasceu na Alemanha e começou o diário aos 13 anos."
+ },
+ {
+  "title": "Meditações",
+  "author": "Marco Aurélio",
+  "country": "Itália",
+  "genre": "Filosofia",
+  "year": 0,
+  "summary": "Notas pessoais de um imperador romano sobre dever, serenidade e aceitar o que não se pode controlar.",
+  "about": "Foram escritas para si mesmo, sem intenção de publicar."
+ },
+ {
+  "title": "O Príncipe",
+  "author": "Nicolau Maquiavel",
+  "country": "Itália",
+  "genre": "Filosofia",
+  "year": 1532,
+  "summary": "Conselhos a um governante sobre como conquistar e manter o poder.",
+  "about": "Foi escrito por volta de 1513 e publicado depois da morte do autor."
+ },
+ {
+  "title": "Ética a Nicômaco",
+  "author": "Aristóteles",
+  "country": "Grécia",
+  "genre": "Filosofia",
+  "year": 0,
+  "summary": "Investiga o que é uma vida boa e defende que a felicidade nasce de agir com virtude.",
+  "about": "Aristóteles foi aluno de Platão e professor de Alexandre, o Grande."
+ },
+ {
+  "title": "Walden",
+  "author": "Henry David Thoreau",
+  "country": "EUA",
+  "genre": "Filosofia",
+  "year": 1854,
+  "summary": "Thoreau relata dois anos vivendo numa cabana junto a um lago, em busca de simplicidade.",
+  "about": "O livro é um clássico sobre viver com menos."
+ },
+ {
+  "title": "A Origem das Espécies",
+  "author": "Charles Darwin",
+  "country": "Reino Unido",
+  "genre": "Ciência",
+  "year": 1859,
+  "summary": "Apresenta a seleção natural como explicação para a diversidade da vida.",
+  "about": "Darwin passou anos reunindo provas depois de sua viagem a bordo do Beagle."
+ },
+ {
+  "title": "Um Estudo em Vermelho",
+  "author": "Arthur Conan Doyle",
+  "country": "Reino Unido",
+  "genre": "Mistério",
+  "year": 1887,
+  "summary": "Primeira aventura do detetive Sherlock Holmes e do dr. Watson, em Londres, diante de um crime sangrento.",
+  "about": "Conan Doyle escreveu quatro romances e dezenas de contos com Holmes."
+ },
+ {
+  "title": "Assassinato no Expresso do Oriente",
+  "author": "Agatha Christie",
+  "country": "Reino Unido",
+  "genre": "Mistério",
+  "year": 1934,
+  "summary": "Num trem parado pela neve, o detetive Hercule Poirot investiga um crime em que todos são suspeitos.",
+  "about": "Agatha Christie escreveu mais de 60 romances policiais."
+ },
+ {
+  "title": "Memórias de um Sargento de Milícias",
+  "author": "Manuel Antônio de Almeida",
+  "country": "Brasil",
+  "genre": "Ficção",
+  "year": 1853,
+  "summary": "Leonardo, um rapaz esperto e brincalhão, se mete em confusões no Rio de Janeiro do tempo do rei.",
+  "about": "O livro foi publicado primeiro em capítulos num jornal."
+ },
+ {
+  "title": "A Moreninha",
+  "author": "Joaquim Manuel de Macedo",
+  "country": "Brasil",
+  "genre": "Romance",
+  "year": 1844,
+  "summary": "Um estudante de medicina aposta que não se apaixona, e uma temporada numa ilha muda seus planos.",
+  "about": "É um dos primeiros romances de sucesso do Brasil."
+ },
+ {
+  "title": "Senhora",
+  "author": "José de Alencar",
+  "country": "Brasil",
+  "genre": "Romance",
+  "year": 1875,
+  "summary": "Aurélia, agora rica, compra um marido que a abandonou quando ela era pobre, e o casamento vira um acerto de contas.",
+  "about": "Alencar critica nele a ideia de tratar o casamento como negócio."
+ },
+ {
+  "title": "O Ateneu",
+  "author": "Raul Pompeia",
+  "country": "Brasil",
+  "genre": "Ficção",
+  "year": 1888,
+  "summary": "Sérgio conta a vida num colégio interno elegante, onde a disciplina esconde vaidade e injustiça.",
+  "about": "O livro mistura memória e crítica à educação da época."
+ },
+ {
+  "title": "Triste Fim de Policarpo Quaresma",
+  "author": "Lima Barreto",
+  "country": "Brasil",
+  "genre": "Ficção",
+  "year": 1915,
+  "summary": "Um funcionário público apaixonado pelo Brasil tenta pôr em prática seus ideais e se decepciona.",
+  "about": "Lima Barreto escreveu sobre o Rio de Janeiro e a vida dos pobres e dos negros."
+ },
+ {
+  "title": "Sagarana",
+  "author": "João Guimarães Rosa",
+  "country": "Brasil",
+  "genre": "Ficção",
+  "year": 1946,
+  "summary": "Nove contos ambientados no sertão de Minas, com vaqueiros, bois e jagunços e uma linguagem cheia de invenção.",
+  "about": "Foi o primeiro livro de Guimarães Rosa."
+ },
+ {
+  "title": "Laços de Família",
+  "author": "Clarice Lispector",
+  "country": "Brasil",
+  "genre": "Ficção",
+  "year": 1960,
+  "summary": "Contos em que gestos comuns, como um passeio de bonde, revelam de repente o que as pessoas sentem por dentro.",
+  "about": "Clarice nasceu na Ucrânia e veio bebê para o Brasil."
+ },
+ {
+  "title": "A Paixão Segundo G.H.",
+  "author": "Clarice Lispector",
+  "country": "Brasil",
+  "genre": "Ficção",
+  "year": 1964,
+  "summary": "Uma mulher encontra uma barata no quarto da empregada e, a partir daí, repensa toda a sua vida.",
+  "about": "É um dos livros mais intensos e difíceis de Clarice Lispector."
+ },
+ {
+  "title": "Auto da Compadecida",
+  "author": "Ariano Suassuna",
+  "country": "Brasil",
+  "genre": "Ficção",
+  "year": 1955,
+  "summary": "João Grilo e Chicó enganam padres, cangaceiros e fazendeiros, e no fim a Compadecida intercede por eles.",
+  "about": "É uma peça de teatro inspirada na cultura popular do Nordeste."
+ },
+ {
+  "title": "Dona Flor e Seus Dois Maridos",
+  "author": "Jorge Amado",
+  "country": "Brasil",
+  "genre": "Romance",
+  "year": 1966,
+  "summary": "Viúva de um marido boêmio, Dona Flor se casa de novo com um farmacêutico, e o primeiro marido volta em espírito.",
+  "about": "O livro se passa em Salvador."
+ },
+ {
+  "title": "Menino de Engenho",
+  "author": "José Lins do Rego",
+  "country": "Brasil",
+  "genre": "Ficção",
+  "year": 1932,
+  "summary": "Carlinhos cresce num engenho de açúcar da Paraíba e vê de perto o mundo dos senhores e dos trabalhadores.",
+  "about": "José Lins do Rego se inspirou na própria infância."
+ },
+ {
+  "title": "O Quinze",
+  "author": "Rachel de Queiroz",
+  "country": "Brasil",
+  "genre": "Ficção",
+  "year": 1930,
+  "summary": "A seca de 1915 empurra retirantes pelo Ceará, enquanto Conceição e Vicente vivem um amor difícil.",
+  "about": "Rachel de Queiroz tinha cerca de 20 anos quando o publicou."
+ },
+ {
+  "title": "Quarto de Despejo",
+  "author": "Carolina Maria de Jesus",
+  "country": "Brasil",
+  "genre": "Biografia",
+  "year": 1960,
+  "summary": "Diário de uma catadora de papel que vive numa favela de São Paulo e escreve sobre a fome e o dia a dia.",
+  "about": "O livro foi um sucesso e foi traduzido para vários idiomas."
+ },
+ {
+  "title": "Raízes do Brasil",
+  "author": "Sérgio Buarque de Holanda",
+  "country": "Brasil",
+  "genre": "História",
+  "year": 1936,
+  "summary": "Ensaio sobre a formação do Brasil e o jeito de ser brasileiro, a partir da herança portuguesa.",
+  "about": "É famoso o conceito do \"homem cordial\" apresentado no livro."
+ },
+ {
+  "title": "Romanceiro da Inconfidência",
+  "author": "Cecília Meireles",
+  "country": "Brasil",
+  "genre": "Poesia",
+  "year": 1953,
+  "summary": "Poemas que contam a Inconfidência Mineira, a conspiração de 1789 em Minas Gerais.",
+  "about": "Cecília Meireles também escreveu para crianças."
+ },
+ {
+  "title": "Libertinagem",
+  "author": "Manuel Bandeira",
+  "country": "Brasil",
+  "genre": "Poesia",
+  "year": 1930,
+  "summary": "Poemas curtos e coloquiais, com humor e cenas de rua, que marcam o Modernismo brasileiro.",
+  "about": "Bandeira passou parte da vida lutando contra a tuberculose."
+ },
+ {
+  "title": "Eu e Outras Poesias",
+  "author": "Augusto dos Anjos",
+  "country": "Brasil",
+  "genre": "Poesia",
+  "year": 1912,
+  "summary": "Versos sombrios sobre a morte, o corpo e a dor, com palavras vindas da ciência.",
+  "about": "Augusto dos Anjos é um poeta paraibano de estilo inconfundível."
+ },
+ {
+  "title": "Reinações de Narizinho",
+  "author": "Monteiro Lobato",
+  "country": "Brasil",
+  "genre": "Fantasia",
+  "year": 1931,
+  "summary": "No sítio da vovó, Narizinho, a boneca Emília e o Visconde de Sabugosa vivem aventuras no País da Fantasia.",
+  "about": "É o início da série do Sítio do Picapau Amarelo."
+ },
+ {
+  "title": "Os Maias",
+  "author": "Eça de Queirós",
+  "country": "Portugal",
+  "genre": "Romance",
+  "year": 1888,
+  "summary": "A história de três gerações de uma família de Lisboa, e de um amor que esconde um segredo terrível.",
+  "about": "Eça de Queirós é um dos maiores romancistas de língua portuguesa."
+ },
+ {
+  "title": "O Primo Basílio",
+  "author": "Eça de Queirós",
+  "country": "Portugal",
+  "genre": "Romance",
+  "year": 1878,
+  "summary": "Luísa, casada e entediada, se deixa levar por um primo que volta a Lisboa, e uma empregada descobre tudo.",
+  "about": "O livro critica os costumes da burguesia de Lisboa."
+ },
+ {
+  "title": "Amor de Perdição",
+  "author": "Camilo Castelo Branco",
+  "country": "Portugal",
+  "genre": "Romance",
+  "year": 1862,
+  "summary": "Simão e Teresa se amam contra a vontade das famílias, e a paixão deles termina em tragédia.",
+  "about": "Camilo escreveu o livro enquanto esteve preso."
+ },
+ {
+  "title": "Memorial do Convento",
+  "author": "José Saramago",
+  "country": "Portugal",
+  "genre": "Ficção",
+  "year": 1982,
+  "summary": "Mistura a construção do convento de Mafra, no século XVIII, com o amor de Blimunda e Baltasar e uma máquina de voar.",
+  "about": "Saramago recebeu o Nobel de Literatura em 1998."
+ },
+ {
+  "title": "Ensaio sobre a Cegueira",
+  "author": "José Saramago",
+  "country": "Portugal",
+  "genre": "Ficção",
+  "year": 1995,
+  "summary": "Uma epidemia de cegueira branca atinge uma cidade inteira, e só uma mulher continua enxergando.",
+  "about": "Saramago escrevia com pontuação pouco comum, com diálogos sem travessão."
+ },
+ {
+  "title": "Mensagem",
+  "author": "Fernando Pessoa",
+  "country": "Portugal",
+  "genre": "Poesia",
+  "year": 1934,
+  "summary": "Poemas sobre a história e o destino de Portugal, de reis e navegadores a um futuro sonhado.",
+  "about": "É o único livro de poemas em português que Pessoa publicou em vida."
+ },
+ {
+  "title": "Livro do Desassossego",
+  "author": "Fernando Pessoa",
+  "country": "Portugal",
+  "genre": "Filosofia",
+  "year": 1982,
+  "summary": "Fragmentos em prosa de um ajudante de guarda-livros de Lisboa sobre o tédio, os sonhos e a vida por dentro.",
+  "about": "O livro foi montado a partir de papéis encontrados depois da morte de Pessoa."
+ },
+ {
+  "title": "Cândido, ou o Otimismo",
+  "author": "Voltaire",
+  "country": "França",
+  "genre": "Ficção",
+  "year": 1759,
+  "summary": "Cândido aprende que \"tudo vai pelo melhor\" e é jogado em desastres pelo mundo, na sátira mais famosa de Voltaire.",
+  "about": "Voltaire foi um dos grandes nomes do Iluminismo."
+ },
+ {
+  "title": "O Estrangeiro",
+  "author": "Albert Camus",
+  "country": "Argélia",
+  "genre": "Ficção",
+  "year": 1942,
+  "summary": "Meursault vive de modo distante e sem emoção, e é julgado mais pelo que sente do que pelo que fez.",
+  "about": "Camus ganhou o Nobel de Literatura em 1957."
+ },
+ {
+  "title": "A Peste",
+  "author": "Albert Camus",
+  "country": "Argélia",
+  "genre": "Ficção",
+  "year": 1947,
+  "summary": "Uma epidemia isola a cidade de Orã, e o médico Rieux luta contra ela sem esperar glória.",
+  "about": "O livro fala de solidariedade em tempos de crise."
+ },
+ {
+  "title": "O Nome da Rosa",
+  "author": "Umberto Eco",
+  "country": "Itália",
+  "genre": "Mistério",
+  "year": 1980,
+  "summary": "Num mosteiro medieval, o frade Guilherme investiga mortes ligadas a um livro proibido na biblioteca.",
+  "about": "Eco foi também professor e especialista em Idade Média."
+ },
+ {
+  "title": "O Perfume",
+  "author": "Patrick Süskind",
+  "country": "Alemanha",
+  "genre": "Ficção",
+  "year": 1985,
+  "summary": "Grenouille, sem cheiro próprio, tem olfato prodigioso e persegue o perfume perfeito na França do século XVIII.",
+  "about": "O livro foi traduzido para dezenas de idiomas."
+ },
+ {
+  "title": "Os Irmãos Karamázov",
+  "author": "Fiódor Dostoiévski",
+  "country": "Rússia",
+  "genre": "Ficção",
+  "year": 1880,
+  "summary": "Três irmãos muito diferentes e seu pai violento se envolvem num crime que levanta questões de fé e culpa.",
+  "about": "Foi o último romance de Dostoiévski."
+ },
+ {
+  "title": "O Apanhador no Campo de Centeio",
+  "author": "J. D. Salinger",
+  "country": "EUA",
+  "genre": "Ficção",
+  "year": 1951,
+  "summary": "Holden, expulso do colégio, vaga por Nova York, desconfiado da falsidade dos adultos.",
+  "about": "O livro é narrado em tom de conversa, com gírias da época."
+ },
+ {
+  "title": "O Grande Gatsby",
+  "author": "F. Scott Fitzgerald",
+  "country": "EUA",
+  "genre": "Romance",
+  "year": 1925,
+  "summary": "Nos anos 1920, um milionário dá festas enormes na esperança de reencontrar um antigo amor.",
+  "about": "É narrado por Nick, vizinho de Gatsby."
+ },
+ {
+  "title": "As Vinhas da Ira",
+  "author": "John Steinbeck",
+  "country": "EUA",
+  "genre": "Ficção",
+  "year": 1939,
+  "summary": "A família Joad deixa a terra seca de Oklahoma e viaja para a Califórnia em busca de trabalho.",
+  "about": "Steinbeck recebeu o Nobel de Literatura em 1962."
+ },
+ {
+  "title": "O Sol é para Todos",
+  "author": "Harper Lee",
+  "country": "EUA",
+  "genre": "Ficção",
+  "year": 1960,
+  "summary": "Scout, uma menina, vê seu pai, um advogado, defender um homem negro acusado injustamente numa cidade do sul dos EUA.",
+  "about": "O livro ganhou o Prêmio Pulitzer em 1961."
+ },
+ {
+  "title": "Jane Eyre",
+  "author": "Charlotte Brontë",
+  "country": "Reino Unido",
+  "genre": "Romance",
+  "year": 1847,
+  "summary": "Uma jovem órfã se torna governanta numa mansão misteriosa e se apaixona pelo dono, o Sr. Rochester.",
+  "about": "Charlotte Brontë publicou o livro com o pseudônimo Currer Bell."
+ },
+ {
+  "title": "O Morro dos Ventos Uivantes",
+  "author": "Emily Brontë",
+  "country": "Reino Unido",
+  "genre": "Romance",
+  "year": 1847,
+  "summary": "O amor intenso e destrutivo entre Heathcliff e Catherine marca duas gerações numa casa isolada.",
+  "about": "Foi o único romance de Emily Brontë."
+ },
+ {
+  "title": "Grandes Esperanças",
+  "author": "Charles Dickens",
+  "country": "Reino Unido",
+  "genre": "Ficção",
+  "year": 1861,
+  "summary": "Pip, um órfão pobre, recebe de um benfeitor desconhecido a chance de virar um cavalheiro.",
+  "about": "Dickens publicou o romance em capítulos semanais."
+ },
+ {
+  "title": "Oliver Twist",
+  "author": "Charles Dickens",
+  "country": "Reino Unido",
+  "genre": "Ficção",
+  "year": 1838,
+  "summary": "Um menino órfão foge de um asilo e cai nas mãos de ladrões de Londres.",
+  "about": "O livro chamou a atenção para a pobreza infantil."
+ },
+ {
+  "title": "Mulherzinhas",
+  "author": "Louisa May Alcott",
+  "country": "EUA",
+  "genre": "Romance",
+  "year": 1868,
+  "summary": "As quatro irmãs March crescem durante a Guerra Civil americana: Meg, Jo, Beth e Amy.",
+  "about": "Jo, a escritora, é inspirada na própria autora."
+ },
+ {
+  "title": "As Aventuras de Tom Sawyer",
+  "author": "Mark Twain",
+  "country": "EUA",
+  "genre": "Aventura",
+  "year": 1876,
+  "summary": "Tom, um menino travesso às margens do rio Mississippi, vive peripécias, tesouros e confusões com o amigo Huck.",
+  "about": "Mark Twain é o nome de pena de Samuel Clemens."
+ },
+ {
+  "title": "O Mágico de Oz",
+  "author": "L. Frank Baum",
+  "country": "EUA",
+  "genre": "Fantasia",
+  "year": 1900,
+  "summary": "Um tornado leva Dorothy ao país de Oz, onde ela segue a estrada de tijolos amarelos até a Cidade das Esmeraldas.",
+  "about": "A série tem mais de uma dezena de livros."
+ },
+ {
+  "title": "A História sem Fim",
+  "author": "Michael Ende",
+  "country": "Alemanha",
+  "genre": "Fantasia",
+  "year": 1979,
+  "summary": "Bastian, um menino que ama livros, lê sobre o reino de Fantasia, ameaçado pelo Nada, e acaba entrando na história.",
+  "about": "Michael Ende também escreveu Momo."
+ },
+ {
+  "title": "Harry Potter e a Pedra Filosofal",
+  "author": "J. K. Rowling",
+  "country": "Reino Unido",
+  "genre": "Fantasia",
+  "year": 1997,
+  "summary": "Harry, um menino órfão, descobre que é bruxo e vai estudar em Hogwarts, onde faz amigos e enfrenta um perigo.",
+  "about": "É o primeiro livro de uma série com sete volumes."
+ },
+ {
+  "title": "Admirável Mundo Novo",
+  "author": "Aldous Huxley",
+  "country": "Reino Unido",
+  "genre": "Ficção",
+  "year": 1932,
+  "summary": "Numa sociedade em que todos são condicionados à felicidade, um visitante \"selvagem\" desafia a ordem.",
+  "about": "Costuma ser lido junto com 1984, de Orwell."
+ },
+ {
+  "title": "Fahrenheit 451",
+  "author": "Ray Bradbury",
+  "country": "EUA",
+  "genre": "Ficção",
+  "year": 1953,
+  "summary": "Num futuro em que livros são proibidos, um bombeiro que queima livros começa a duvidar de seu trabalho.",
+  "about": "O título é a temperatura em que o papel pega fogo, segundo o autor."
+ },
+ {
+  "title": "Duna",
+  "author": "Frank Herbert",
+  "country": "EUA",
+  "genre": "Fantasia",
+  "year": 1965,
+  "summary": "No planeta deserto Arrakis, o jovem Paul Atreides se vê no centro de uma luta pelo bem mais precioso do universo: a especiaria.",
+  "about": "É um clássico da ficção científica."
+ },
+ {
+  "title": "Fundação",
+  "author": "Isaac Asimov",
+  "country": "EUA",
+  "genre": "Ciência",
+  "year": 1951,
+  "summary": "Um matemático prevê a queda de um império galáctico e cria um plano para encurtar a era de trevas.",
+  "about": "Asimov escreveu ou editou centenas de livros."
+ },
+ {
+  "title": "A Guerra dos Mundos",
+  "author": "H. G. Wells",
+  "country": "Reino Unido",
+  "genre": "Ciência",
+  "year": 1898,
+  "summary": "Alienígenas de Marte invadem a Inglaterra com máquinas de guerra, e a humanidade tenta sobreviver.",
+  "about": "Wells é outro nome ligado ao início da ficção científica."
+ },
+ {
+  "title": "A Máquina do Tempo",
+  "author": "H. G. Wells",
+  "country": "Reino Unido",
+  "genre": "Ciência",
+  "year": 1895,
+  "summary": "Um inventor viaja ao futuro e encontra dois povos muito diferentes, os Elóis e os Morlocks.",
+  "about": "Foi o primeiro romance de Wells."
+ },
+ {
+  "title": "Robinson Crusoé",
+  "author": "Daniel Defoe",
+  "country": "Reino Unido",
+  "genre": "Aventura",
+  "year": 1719,
+  "summary": "Náufrago numa ilha deserta, Crusoé aprende a plantar, construir e sobreviver por quase três décadas.",
+  "about": "É considerado um dos primeiros romances em inglês."
+ },
+ {
+  "title": "Os Três Mosqueteiros",
+  "author": "Alexandre Dumas",
+  "country": "França",
+  "genre": "Aventura",
+  "year": 1844,
+  "summary": "O jovem d'Artagnan chega a Paris para ser mosqueteiro e se junta a Athos, Porthos e Aramis.",
+  "about": "O lema do grupo é \"um por todos, todos por um\"."
+ },
+ {
+  "title": "O Conde de Monte Cristo",
+  "author": "Alexandre Dumas",
+  "country": "França",
+  "genre": "Aventura",
+  "year": 1844,
+  "summary": "Preso injustamente, Edmond Dantès foge, encontra um tesouro e planeja uma vingança cuidadosa.",
+  "about": "O livro foi publicado em capítulos num jornal."
+ },
+ {
+  "title": "O Cão dos Baskervilles",
+  "author": "Arthur Conan Doyle",
+  "country": "Reino Unido",
+  "genre": "Mistério",
+  "year": 1902,
+  "summary": "Sherlock Holmes investiga a lenda de um cão fantasma que ronda a casa de uma família nobre.",
+  "about": "É um dos romances mais famosos de Holmes."
+ },
+ {
+  "title": "O Assassinato de Roger Ackroyd",
+  "author": "Agatha Christie",
+  "country": "Reino Unido",
+  "genre": "Mistério",
+  "year": 1926,
+  "summary": "Poirot investiga a morte de um homem rico numa vila inglesa, com um final que surpreendeu os leitores.",
+  "about": "O livro marcou a carreira de Agatha Christie."
+ },
+ {
+  "title": "Os Crimes da Rua Morgue",
+  "author": "Edgar Allan Poe",
+  "country": "EUA",
+  "genre": "Mistério",
+  "year": 1841,
+  "summary": "Um detetive amador resolve, só pela lógica, o crime de um quarto trancado em Paris.",
+  "about": "É considerado um dos primeiros contos policiais."
+ },
+ {
+  "title": "Discurso do Método",
+  "author": "René Descartes",
+  "country": "França",
+  "genre": "Filosofia",
+  "year": 1637,
+  "summary": "Descartes duvida de tudo para descobrir o que é certo e chega ao famoso \"penso, logo existo\".",
+  "about": "O livro foi escrito em francês, e não em latim, para chegar a mais gente."
+ },
+ {
+  "title": "O Contrato Social",
+  "author": "Jean-Jacques Rousseau",
+  "country": "França",
+  "genre": "Filosofia",
+  "year": 1762,
+  "summary": "Defende que o poder legítimo nasce de um acordo entre os cidadãos e deve servir ao bem de todos.",
+  "about": "As ideias de Rousseau inspiraram a Revolução Francesa."
+ },
+ {
+  "title": "O Mito de Sísifo",
+  "author": "Albert Camus",
+  "country": "Argélia",
+  "genre": "Filosofia",
+  "year": 1942,
+  "summary": "Ensaio sobre o absurdo: como viver numa vida sem sentido dado, imaginando Sísifo feliz com sua pedra.",
+  "about": "Camus liga o ensaio ao romance O Estrangeiro."
+ },
+ {
+  "title": "Utopia",
+  "author": "Thomas More",
+  "country": "Reino Unido",
+  "genre": "Filosofia",
+  "year": 1516,
+  "summary": "Um viajante descreve uma ilha ideal, sem propriedade privada e com leis justas, para criticar a Europa de seu tempo.",
+  "about": "A palavra \"utopia\" nasceu deste livro."
+ },
+ {
+  "title": "O Gene Egoísta",
+  "author": "Richard Dawkins",
+  "country": "Reino Unido",
+  "genre": "Ciência",
+  "year": 1976,
+  "summary": "Explica a evolução do ponto de vista dos genes, que \"competem\" para se copiar.",
+  "about": "O livro criou a palavra \"meme\"."
+ },
+ {
+  "title": "Armas, Germes e Aço",
+  "author": "Jared Diamond",
+  "country": "EUA",
+  "genre": "História",
+  "year": 1997,
+  "summary": "Pergunta por que algumas sociedades dominaram outras e responde com geografia, plantas e animais.",
+  "about": "O livro ganhou o Prêmio Pulitzer."
+ },
+ {
+  "title": "Longa Caminhada até a Liberdade",
+  "author": "Nelson Mandela",
+  "country": "África do Sul",
+  "genre": "Biografia",
+  "year": 1994,
+  "summary": "Autobiografia de Mandela: da infância no campo aos 27 anos de prisão e à presidência da África do Sul.",
+  "about": "Mandela recebeu o Nobel da Paz em 1993."
+ },
+ {
+  "title": "Refatoração",
+  "author": "Martin Fowler",
+  "country": "Reino Unido",
+  "genre": "Programação",
+  "year": 1999,
+  "summary": "Mostra como melhorar a estrutura de um código existente, em passos pequenos, sem mudar o que ele faz.",
+  "about": "Fowler também escreve sobre arquitetura e métodos ágeis."
+ },
+ {
+  "title": "Padrões de Projeto",
+  "author": "Erich Gamma",
+  "country": "Suíça",
+  "genre": "Programação",
+  "year": 1994,
+  "summary": "Catálogo de 23 soluções clássicas para problemas que aparecem toda hora em programas orientados a objetos.",
+  "about": "O livro é conhecido como \"Gang of Four\", por ter quatro autores."
+ },
+ {
+  "title": "Introdução a Algoritmos",
+  "author": "Thomas H. Cormen",
+  "country": "EUA",
+  "genre": "Programação",
+  "year": 1990,
+  "summary": "Referência sobre algoritmos e estruturas de dados, de ordenação a grafos, com análise de eficiência.",
+  "about": "É muito usado em cursos de computação."
+ },
+ {
+  "title": "O Mítico Homem-Mês",
+  "author": "Frederick Brooks",
+  "country": "EUA",
+  "genre": "Programação",
+  "year": 1975,
+  "summary": "Ensaios sobre gerência de projetos de software e por que botar mais gente num projeto atrasado o atrasa mais.",
+  "about": "Brooks liderou o desenvolvimento do sistema OS/360 da IBM."
+ },
+ {
+  "title": "Eloquent JavaScript",
+  "author": "Marijn Haverbeke",
+  "country": "Países Baixos",
+  "genre": "Programação",
+  "year": 2011,
+  "summary": "Ensina JavaScript do zero, com exemplos e exercícios, e passa por programação funcional e pelo navegador.",
+  "about": "A versão online do livro é gratuita."
+ },
+ {
+  "title": "Estrutura e Interpretação de Programas de Computador",
+  "author": "Harold Abelson",
+  "country": "EUA",
+  "genre": "Programação",
+  "year": 1985,
+  "summary": "Clássico curso do MIT que ensina a pensar em abstrações e em programas que constroem programas.",
+  "about": "É conhecido pela sigla SICP."
+ }
+]

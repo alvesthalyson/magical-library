@@ -9,6 +9,7 @@ import { stationStore, useStationState, type Station } from "../World/stationSto
 const TEXT: Record<Station, StrKey> = {
   globe: "station.globe",
   stars: "station.stars",
+  desk: "station.desk",
 };
 
 // Dica "E ou clique · ..." quando o visitante está perto do globo (salão) ou do astrolábio

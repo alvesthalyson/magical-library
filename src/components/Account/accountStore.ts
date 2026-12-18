@@ -79,7 +79,7 @@ function toast(msg: string) {
 /** Texto amigável para os erros mais comuns da API. */
 export function explain(e: unknown): string {
   if (!(e instanceof ApiError)) return tNow("err.generic");
-  const known = ["network", "no_active_account", "book_available", "already_reserved", "already_borrowed", "member_blocked", "renewal_limit_reached", "loan_overdue", "renewal_blocked_by_reservation", "throttled"];
+  const known = ["network", "no_active_account", "book_available", "already_reserved", "already_borrowed", "member_blocked", "renewal_limit_reached", "loan_overdue", "renewal_blocked_by_reservation", "throttled", "loan_limit_reached", "no_copy_available", "copy_not_available", "copy_held_for_other_member", "loan_already_returned", "fine_already_settled"];
   if (known.includes(e.code)) return tNow(`err.${e.code}` as StrKey);
   const first = Object.values(e.fieldErrors)[0]?.[0];
   return first ?? e.message;

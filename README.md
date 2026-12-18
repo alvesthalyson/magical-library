@@ -125,3 +125,10 @@ Regra da API: quem registra o empréstimo é o bibliotecário (próxima etapa: b
 - Textos da interface: `src/i18n/strings.ts` (cada chave tem `[português, inglês, japonês]`).
 - Livros (títulos, autores, sinopses): `src/i18n/data/*.json`; a lógica está em `src/i18n/content.ts`.
 - Para adicionar um livro novo, inclua a tradução nos JSONs usando o título em português como chave.
+
+## Balcão da biblioteca (sistema de empréstimos)
+
+- Perto do balcão longo do salão, a tecla **E** (ou clique) abre o painel do balcão.
+- **Bibliotecário/administrador** (entre pela tecla **L**): *Emprestar* (escolhe o leitor e o livro), *Devolver* (inclusive "danificado", que pode gerar multa) e *Atrasos e multas* (receber; o administrador também pode perdoar).
+- **Leitor**: vê as reservas prontas para retirar. Quem empresta é sempre o bibliotecário (regra da API do lms-project).
+- Precisa do Django do lms-project rodando (ver a seção anterior sobre `NEXT_PUBLIC_API_URL`).

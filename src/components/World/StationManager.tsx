@@ -8,6 +8,7 @@ import { worldStore, type Zone } from "./worldStore";
 // Onde ficam as estações e a que distância elas ficam "ao alcance" (em metros, no plano do chão).
 const STATIONS: { zone: Zone; kind: Station; x: number; z: number; reach: number }[] = [
   { zone: "library", kind: "globe", x: 0, z: 0, reach: 2.8 },
+  { zone: "library", kind: "desk", x: 0, z: -5.2, reach: 2.4 }, // em frente ao balcão longo (DESK em Furniture.tsx)
   { zone: "secret", kind: "stars", x: SECRET_ROOM.center[0], z: SECRET_ROOM.center[2], reach: 2.8 },
 ];
 

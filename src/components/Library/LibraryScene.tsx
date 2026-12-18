@@ -43,6 +43,7 @@ import StationManager from "../World/StationManager";
 import EarthGlobe from "./EarthGlobe";
 import StationPrompt from "../UI/StationPrompt";
 import GlobePanel from "../UI/GlobePanel";
+import DeskPanel from "../UI/DeskPanel";
 import ConstellationPanel from "../UI/ConstellationPanel";
 import ReservationsPanel from "../UI/ReservationsPanel";
 import AccountPanel, { AccountBadge } from "../UI/AccountPanel";
@@ -162,6 +163,7 @@ export default function LibraryScene() {
       <Toast />
       <StationPrompt />
       <GlobePanel />
+      <DeskPanel />
       <ConstellationPanel />
       <ReservationsPanel />
       <AccountPanel />

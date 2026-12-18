@@ -3,9 +3,10 @@ import { useSyncExternalStore } from "react";
 // "Estações" são objetos do cenário que abrem um painel quando o visitante chega perto:
 //   globe = globo terrestre do salão (livros por país)
 //   stars = astrolábio do observatório (constelação do signo)
+//   desk = balcão do bibliotecário (empréstimos, devoluções, multas)
 // Fica fora do React, como os outros stores: o jogo lê 60 vezes por segundo,
 // o React só é avisado quando algo muda.
-export type Station = "globe" | "stars";
+export type Station = "globe" | "stars" | "desk";
 
 type StationState = {
   near: Station | null; // estação ao alcance (aparece a dica "E · ...")
